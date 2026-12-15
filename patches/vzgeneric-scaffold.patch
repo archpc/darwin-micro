@@ -846,7 +846,7 @@ index db1c4a020..9a6f8cb2b 100644
  
  void
 diff --git a/pexpert/arm/pe_serial.c b/pexpert/arm/pe_serial.c
-index a84808035..956668fd6 100644
+index a84808035..d20ba7764 100644
 --- a/pexpert/arm/pe_serial.c
 +++ b/pexpert/arm/pe_serial.c
 @@ -34,6 +34,15 @@
@@ -874,7 +874,7 @@ index a84808035..956668fd6 100644
  register_serial_functions(struct pe_serial_functions *fns)
  {
  	fns->next = gPESF;
-@@ -891,6 +900,115 @@ serial_hibernation_cleanup(void)
+@@ -891,6 +900,196 @@ serial_hibernation_cleanup(void)
   * @brief This array maps "compatible" strings from the devicetree identifying
   * different serial device drivers to their corresponding setup functions.
   */
@@ -891,6 +891,14 @@ index a84808035..956668fd6 100644
 +static uint64_t vz_txbuf_pa;
 +static uint32_t vz_index;
 +static bool vz_ready;
++static volatile struct vz_avail *vz_rx_avail;
++static volatile struct vz_used *vz_rx_used;
++static volatile uint16_t *vz_rx_notify;
++static uint8_t *vz_rxbuf;
++static uint16_t vz_rx_post;
++static uint16_t vz_rx_seen;
++static uint8_t vz_rx_fifo[256];
++static uint16_t vz_rx_head, vz_rx_tail, vz_rx_count;
 +
 +static void
 +vz_serial_init(void)
@@ -935,8 +943,61 @@ index a84808035..956668fd6 100644
 +	vz_index++;
 +}
 +
-+static unsigned int vz_serial_receive_ready(void) { return 0; }
-+static uint8_t vz_serial_receive_data(void) { return 0; }
++static void
++vz_rx_poll(void)
++{
++	if (vz_rx_avail == NULL || vz_rx_used == NULL || vz_rxbuf == NULL) {
++		return;
++	}
++	while (vz_rx_seen != vz_rx_used->idx) {
++		struct vz_used_elem e = vz_rx_used->ring[vz_rx_seen & 15];
++		vz_rx_seen++;
++		if (e.id >= 16) {
++			continue;
++		}
++		uint32_t len = e.len > 64 ? 64 : e.len;
++		for (uint32_t i = 0; i < len; i++) {
++			if (vz_rx_count < sizeof(vz_rx_fifo)) {
++				vz_rx_fifo[vz_rx_tail] = vz_rxbuf[e.id * 64 + i];
++				vz_rx_tail = (uint16_t)((vz_rx_tail + 1) & 255);
++				vz_rx_count++;
++			}
++		}
++		volatile struct vz_desc *rdesc = (volatile struct vz_desc *)((uintptr_t)vz_rx_avail - 256);
++		rdesc[e.id].addr = (uint64_t)(uintptr_t)(vz_rxbuf + e.id * 64);
++		rdesc[e.id].len = 64;
++		rdesc[e.id].flags = 2;
++		rdesc[e.id].next = 0;
++		vz_rx_avail->ring[vz_rx_post & 15] = (uint16_t)e.id;
++		__asm__ volatile("dmb ishst" ::: "memory");
++		vz_rx_post++;
++		vz_rx_avail->idx = vz_rx_post;
++		__asm__ volatile("dmb ishst\ndsb sy" ::: "memory");
++		if (vz_rx_notify) {
++			*vz_rx_notify = 0;
++		}
++	}
++}
++
++static unsigned int
++vz_serial_receive_ready(void)
++{
++	vz_rx_poll();
++	return vz_rx_count != 0;
++}
++
++static uint8_t
++vz_serial_receive_data(void)
++{
++	vz_rx_poll();
++	if (vz_rx_count == 0) {
++		return 0;
++	}
++	uint8_t c = vz_rx_fifo[vz_rx_head];
++	vz_rx_head = (uint16_t)((vz_rx_head + 1) & 255);
++	vz_rx_count--;
++	return c;
++}
 +static void vz_serial_enable_irq(void) { }
 +static bool vz_serial_disable_irq(void) { return false; }
 +static bool vz_serial_acknowledge_irq(void) { return false; }
@@ -983,6 +1044,26 @@ index a84808035..956668fd6 100644
 +		panic("vz serial: cannot map notify");
 +	}
 +	vz_notify = (volatile uint16_t *)notify_va;
++	if (SecureDTGetProperty(devicetree_node, "rx-ring-va", &prop, &size) != kSuccess || size != 8) {
++		panic("vz serial: missing rx-ring-va");
++	}
++	uintptr_t rx_ring = (uintptr_t)*(const uint64_t *)prop;
++	vz_rx_avail = (volatile struct vz_avail *)(rx_ring + 256);
++	vz_rx_used = (volatile struct vz_used *)(rx_ring + 292);
++	vz_rx_post = vz_rx_avail->idx;
++	vz_rx_seen = vz_rx_used->idx;
++	if (SecureDTGetProperty(devicetree_node, "rx-buf-va", &prop, &size) != kSuccess || size != 8) {
++		panic("vz serial: missing rx-buf-va");
++	}
++	vz_rxbuf = (uint8_t *)(uintptr_t)*(const uint64_t *)prop;
++	if (SecureDTGetProperty(devicetree_node, "rx-notify-pa", &prop, &size) != kSuccess || size != 8) {
++		panic("vz serial: missing rx-notify-pa");
++	}
++	vm_offset_t rx_notify_va = ml_io_map((vm_offset_t)*(const uint64_t *)prop, 4);
++	if (rx_notify_va == 0) {
++		panic("vz serial: cannot map rx notify");
++	}
++	vz_rx_notify = (volatile uint16_t *)rx_notify_va;
 +	register_serial_functions(&vz_serial_functions);
 +}
 +#endif /* ARM64_BOARD_CONFIG_VZGENERIC */
@@ -990,7 +1071,7 @@ index a84808035..956668fd6 100644
  static const struct {
  	const char *const compatible;
  	void(*const setup)(const DeviceTreeNode * const devicetree_node);
-@@ -904,6 +1022,9 @@ static const struct {
+@@ -904,6 +1103,9 @@ static const struct {
  #ifdef PL011_UART
  	{ .compatible = "arm,pl011", .setup = pl011_uart_setup },
  #endif // PL011_UART

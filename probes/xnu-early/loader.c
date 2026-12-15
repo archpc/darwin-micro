@@ -185,7 +185,8 @@ struct vring_avail { UINT16 flags; UINT16 idx; UINT16 ring[QN]; };
 struct vring_used_elem { UINT32 id; UINT32 len; };
 struct vring_used { UINT16 flags; UINT16 idx; struct vring_used_elem ring[QN]; };
 
-static int console_init(ConsoleDev *d, UINT64 ring_addr, UINT64 log_addr, UINT64 mark_addr, UINT64 *notify_out)
+static int console_init(ConsoleDev *d, UINT64 ring_addr, UINT64 log_addr, UINT64 mark_addr,
+    UINT64 rx_ring_addr, UINT64 rxbuf_addr, UINT64 *notify_out, UINT64 *notify_rx_out)
 {
     EFI_PCI_IO *io = d->io;
     UINT8 cb = d->common_bar; UINT64 co = d->common_off;
@@ -200,6 +201,27 @@ static int console_init(ConsoleDev *d, UINT64 ring_addr, UINT64 log_addr, UINT64
     mmio_write32(io, cb, co + 0x08, 1); mmio_write32(io, cb, co + 0x0c, 1);
     mmio_write8(io, cb, co + 0x14, 0x0b);
     if (!(mmio_read8(io, cb, co + 0x14) & 0x08)) return 0;
+    // Queue 0: receive buffers for virtio-console port 0.
+    mmio_write16(io, cb, co + 0x16, 0);
+    UINT16 qsize0 = mmio_read16(io, cb, co + 0x18);
+    if (qsize0 < QN) return 0;
+    mmio_write16(io, cb, co + 0x18, QN);
+    UINT16 notify_qoff0 = mmio_read16(io, cb, co + 0x1e);
+    struct vring_desc *rdesc = (struct vring_desc *)(UINTN)rx_ring_addr;
+    struct vring_avail *ravail = (struct vring_avail *)(UINTN)(rx_ring_addr + 256);
+    struct vring_used *rused = (struct vring_used *)(UINTN)(rx_ring_addr + USED_OFF);
+    for (int i = 0; i < QN; i++) {
+        rdesc[i].addr = rxbuf_addr + (UINT64)i * 64;
+        rdesc[i].len = 64;
+        rdesc[i].flags = 2; // VIRTQ_DESC_F_WRITE
+        rdesc[i].next = 0;
+        ravail->ring[i] = (UINT16)i;
+    }
+    ravail->flags = 0; ravail->idx = QN; rused->flags = 0; rused->idx = 0;
+    mmio_write64(io, cb, co + 0x20, rx_ring_addr);
+    mmio_write64(io, cb, co + 0x28, rx_ring_addr + 256);
+    mmio_write64(io, cb, co + 0x30, rx_ring_addr + USED_OFF);
+    mmio_write16(io, cb, co + 0x1c, 1);
     mmio_write16(io, cb, co + 0x16, 1);
     UINT16 qsize = mmio_read16(io, cb, co + 0x18);
     if (qsize < QN) return 0;
@@ -218,6 +240,9 @@ static int console_init(ConsoleDev *d, UINT64 ring_addr, UINT64 log_addr, UINT64
     mmio_write16(io, cb, co + 0x1c, 1);
     mmio_write8(io, cb, co + 0x14, 0x0f);
     *notify_out = d->notify_off + (UINT64)notify_qoff * d->notify_mult;
+    *notify_rx_out = d->notify_off + (UINT64)notify_qoff0 * d->notify_mult;
+    UINT16 rxq = 0;
+    d->io->MemWrite(d->io, W_U16, d->notify_bar, *notify_rx_out, 1, &rxq);
     return 1;
 }
 
@@ -277,7 +302,8 @@ static void dt_u64pair(struct dt *d, const char *name, UINT64 a, UINT64 b) { dt_
 static void dt_seed(struct dt *d, const char *name) { dt_prop_hdr(d, name, 256); for (int i = 0; i < 256; i++) d->base[d->off++] = (UINT8)(i * 37 + 11); }
 
 static UINT32 build_dt(UINT64 dt_pa, UINT64 base, UINT64 virt_base,
-    UINT64 ring_pa, UINT64 avail_pa, UINT64 used_pa, UINT64 txbuf_pa, UINT64 notify_abs, UINT64 root_pa, UINT64 root_len)
+    UINT64 ring_pa, UINT64 avail_pa, UINT64 used_pa, UINT64 txbuf_pa, UINT64 notify_abs, UINT64 root_pa, UINT64 root_len,
+    UINT64 rx_ring_pa, UINT64 rxbuf_pa, UINT64 notify_rx_abs)
 {
     struct dt d; d.base = (UINT8 *)(UINTN)dt_pa; d.off = 0;
     dt_node(&d, 1, 4);
@@ -321,7 +347,7 @@ static UINT32 build_dt(UINT64 dt_pa, UINT64 base, UINT64 virt_base,
     dt_str(&d, "interrupt-controller", "master");
     dt_u64pair(&d, "reg", 0, 0x20000);
     dt_u64pair(&d, "cpu-reg", 0x10000, 0x20000);
-    dt_node(&d, 9, 0);
+    dt_node(&d, 14, 0);
     dt_str(&d, "name", "vzconsole");
     dt_str(&d, "compatible", "vz,virtio-console");
     dt_u32p(&d, "AAPL,phandle", 1);
@@ -331,6 +357,11 @@ static UINT32 build_dt(UINT64 dt_pa, UINT64 base, UINT64 virt_base,
     dt_u64p(&d, "txbuf-va", virt_base + (txbuf_pa - base));
     dt_u64p(&d, "txbuf-pa", txbuf_pa);
     dt_u64p(&d, "notify-pa", notify_abs);
+    dt_u64p(&d, "rx-ring-va", virt_base + (rx_ring_pa - base));
+    dt_u64p(&d, "rx-used-va", virt_base + (rx_ring_pa + USED_OFF - base));
+    dt_u64p(&d, "rx-buf-va", virt_base + (rxbuf_pa - base));
+    dt_u64p(&d, "rx-buf-pa", rxbuf_pa);
+    dt_u64p(&d, "rx-notify-pa", notify_rx_abs);
     // defaults
     dt_node(&d, 2, 0);
     dt_str(&d, "name", "defaults");
@@ -491,9 +522,11 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     UINT64 boot_args_pa = base + 0x1000000ULL;
     UINT64 early_pa = base + 0x1010000ULL;
     UINT64 ring_pa = base + 0x1020000ULL;
+    UINT64 rx_ring_pa = ring_pa + 0x800ULL;
     UINT64 log_pa = base + 0x1030000ULL;
     UINT64 mark_pa = base + 0x1030100ULL;
     UINT64 txbuf_pa = base + 0x1030300ULL;
+    UINT64 rxbuf_pa = base + 0x1031000ULL;
     UINT64 dt_pa = base + 0x1040000ULL;
     UINT8 *log = (UINT8 *)(UINTN)log_pa;
     UINT8 *mark = (UINT8 *)(UINTN)mark_pa;
@@ -503,18 +536,21 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     for (unsigned i = 0; i < sizeof(mmsg) - 1; i++) mark[i] = (UINT8)mmsg[i];
     zero_mem((void *)(UINTN)ring_pa, 4096);
     zero_mem((void *)(UINTN)txbuf_pa, 64);
+    zero_mem((void *)(UINTN)rxbuf_pa, 1024);
 
     ConsoleDev dev; zero_mem(&dev, sizeof(dev));
     UINT64 notify = 0;
+    UINT64 notify_rx = 0;
     if (!find_console(&dev)) { logmsg("fail find console\n"); return 8; }
     logmsg("console found\n");
-    if (!console_init(&dev, ring_pa, log_pa, mark_pa, &notify)) { logmsg("fail console init\n"); return 9; }
+    if (!console_init(&dev, ring_pa, log_pa, mark_pa, rx_ring_pa, rxbuf_pa, &notify, &notify_rx)) { logmsg("fail console init\n"); return 9; }
     logmsg("console init\n"); loghex(notify);
     UINT32 bar_lo = 0, bar_hi = 0;
     pci_read32(dev.io, 0x10, &bar_lo);
     if ((bar_lo & 0x6) == 0x4) pci_read32(dev.io, 0x14, &bar_hi);
     UINT64 bar0 = ((UINT64)bar_hi << 32) | (bar_lo & ~0xfULL);
     UINT64 notify_abs = bar0 + notify;
+    UINT64 notify_rx_abs = bar0 + notify_rx;
     logmsg("bar0 "); loghex(bar0); logmsg("notify_abs "); loghex(notify_abs);
     loader_console_send(&dev, ring_pa, notify, 1);
     logmsg("loader tx done\n");
@@ -539,7 +575,8 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     if (root_len && root_pa + root_len > top_kernel_data) top_kernel_data = root_pa + root_len;
     wr64(ba, 32, top_kernel_data);
     UINT32 dt_len = build_dt(dt_pa, base, k.virt_base, ring_pa, ring_pa + 256,
-        ring_pa + USED_OFF, txbuf_pa, notify_abs, root_pa, (UINT64)root_len);
+        ring_pa + USED_OFF, txbuf_pa, notify_abs, root_pa, (UINT64)root_len,
+        rx_ring_pa, rxbuf_pa, notify_rx_abs);
     wr64(ba, 96, k.virt_base + (dt_pa - base));
     wr32(ba, 104, dt_len);
     logmsg("dt built "); loghex(dt_len);
