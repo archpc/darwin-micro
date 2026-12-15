@@ -1,0 +1,554 @@
+diff --git a/config/MASTER.arm64.vzgeneric b/config/MASTER.arm64.vzgeneric
+new file mode 100644
+index 000000000..8f11f43e8
+--- /dev/null
++++ b/config/MASTER.arm64.vzgeneric
+@@ -0,0 +1,37 @@
++#
++# VZGENERIC standalone Darwin configuration (Apple Virtualization.framework).
++#
++# This machine configuration deliberately does not inherit an Apple product
++# configuration.  The macOS SDK is a build-time source of headers and static
++# libraries only; it does not describe the runtime feature set of this kernel.
++#
++######################################################################
++#
++#  Standard configurations
++#
++######################################################################
++#  ARM_EXTRAS_BASE = [ bcm2711_arm ]
++#  KERNEL_BASE =     [ arm64 bsmall msgb_small config_embedded config_requires_u32_munging ARM_EXTRAS_BASE ]
++#  KERNEL_RELEASE =  [ KERNEL_BASE release ]
++#  KERNEL_DEV =      [ KERNEL_BASE development mach_assert ]
++#  KERNEL_DEBUG =    [ KERNEL_BASE debug mach_assert ]
++#
++#  BSD_BASE =        [ mach_bsd psynch config_proc_uuid_policy config_pthread_static ]
++#  FILESYS_BASE =    [ devfs fdesc config_hfs_static ]
++#  IOKIT_BASE =      [ iokit iokitcpp no_kernel_hid ]
++#  LIBKERN_BASE =    [ libkerncpp config_blocks crypto_sha2 config_crypto_bearssl zlib ]
++#  MACH_BASE =       [ mach importance_inheritance config_atm config_coalitions config_iosched config_telemetry ]
++#  SCHED_BASE =      [ config_sched_timeshare_core config_sched_deferred_ast ]
++#  SECURITY_BASE =   [ config_macf config_no_amfi ]
++#  VM_BASE =         [ vm_pressure_events memorystatus ]
++#
++#  RELEASE =         [ KERNEL_RELEASE BSD_BASE FILESYS_BASE IOKIT_BASE LIBKERN_BASE MACH_BASE SCHED_BASE SECURITY_BASE VM_BASE ]
++#  DEVELOPMENT =     [ KERNEL_DEV     BSD_BASE FILESYS_BASE IOKIT_BASE LIBKERN_BASE MACH_BASE SCHED_BASE SECURITY_BASE VM_BASE ]
++#  DEBUG =           [ KERNEL_DEBUG   BSD_BASE FILESYS_BASE IOKIT_BASE LIBKERN_BASE MACH_BASE SCHED_BASE SECURITY_BASE VM_BASE ]
++#
++######################################################################
++
++machine         "arm64"                        # <arm64>
++makeoptions     OSFMK_MACHINE = "arm64"        # <mach>
++
++options         VZGENERIC_ARM
+diff --git a/iokit/Kernel/arm/VZPlatformExpert.cpp b/iokit/Kernel/arm/VZPlatformExpert.cpp
+new file mode 100644
+index 000000000..b2b00fa07
+--- /dev/null
++++ b/iokit/Kernel/arm/VZPlatformExpert.cpp
+@@ -0,0 +1,84 @@
++#include <IOKit/IODeviceTreeSupport.h>
++#include <IOKit/IOLib.h>
++#include <IOKit/IOPlatformExpert.h>
++#include <libkern/c++/OSData.h>
++#include <machine/machine_routines.h>
++
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++
++extern "C" void bcm_wait_for_all_cpus(void);
++extern "C" void bcm_wait_for_all_cpus(void) {}
++
++#define super IODTPlatformExpert
++
++class VZPlatformExpert : public IODTPlatformExpert
++{
++	OSDeclareDefaultStructors(VZPlatformExpert);
++
++public:
++	bool start(IOService *provider) APPLE_KEXT_OVERRIDE;
++	int haltRestart(unsigned int type) APPLE_KEXT_OVERRIDE;
++	void processTopLevel(IORegistryEntry *rootEntry) APPLE_KEXT_OVERRIDE;
++	const char *deleteList(void) APPLE_KEXT_OVERRIDE;
++	const char *excludeList(void) APPLE_KEXT_OVERRIDE;
++};
++
++OSDefineMetaClassAndStructors(VZPlatformExpert, IODTPlatformExpert)
++
++bool
++VZPlatformExpert::start(IOService *provider)
++{
++	bool result = super::start(provider);
++	if (result) {
++		ml_set_max_cpus(1);
++	}
++	return result;
++}
++
++int
++VZPlatformExpert::haltRestart(unsigned int type)
++{
++	if (type != kPERestartCPU && type != kPEPanicRestartCPU &&
++	    type != kPEPanicRestartCPUNoCallouts) {
++		return super::haltRestart(type);
++	}
++
++	register UInt64 x0 __asm__("x0") = 0x84000008ULL; /* PSCI SYSTEM_OFF */
++	__asm__ volatile("hvc #0" : "+r"(x0) :: "memory");
++	for (;;) {
++		__asm__ volatile("wfe");
++	}
++}
++
++void
++VZPlatformExpert::processTopLevel(IORegistryEntry *rootEntry)
++{
++	IORegistryEntry *cpus = rootEntry->childFromPath("cpus", gIODTPlane);
++	if (cpus != nullptr) {
++		createNubs(this, IODTFindMatchingEntries(cpus, kIODTExclusive, nullptr));
++		cpus->release();
++	}
++
++	IORegistryEntry *soc = rootEntry->childFromPath("arm-io", gIODTPlane);
++	if (soc != nullptr) {
++		createNubs(this, IODTFindMatchingEntries(soc, kIODTExclusive, nullptr));
++		soc->release();
++	}
++
++	createNubs(this, IODTFindMatchingEntries(rootEntry, kIODTExclusive,
++	    "('chosen', 'cpus', 'defaults')"));
++}
++
++const char *
++VZPlatformExpert::deleteList(void)
++{
++	return "()";
++}
++
++const char *
++VZPlatformExpert::excludeList(void)
++{
++	return "('chosen', 'cpus', 'defaults')";
++}
++
++#endif /* ARM64_BOARD_CONFIG_VZGENERIC */
+diff --git a/iokit/KernelConfigTables.cpp b/iokit/KernelConfigTables.cpp
+index 857fff30e..f9d5ed750 100644
+--- a/iokit/KernelConfigTables.cpp
++++ b/iokit/KernelConfigTables.cpp
+@@ -34,7 +34,14 @@
+ 
+ const char * gIOKernelConfigTables =
+     "("
+-#if defined(ARM64_BOARD_CONFIG_BCM2711)
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++    "   {"
++    "     'IOClass'         = VZPlatformExpert;"
++    "     'IOProviderClass' = IOPlatformExpertDevice;"
++    "     'IONameMatch'     = 'device-tree';"
++    "     'IOProbeScore'    = 1000:32;"
++    "   },"
++#elif defined(ARM64_BOARD_CONFIG_BCM2711)
+     "   {"
+     "     'IOClass'         = BCM2711PlatformExpert;"
+     "     'IOProviderClass' = IOPlatformExpertDevice;"
+diff --git a/iokit/conf/files.arm64 b/iokit/conf/files.arm64
+index 2bfc2373a..bc8df7ede 100644
+--- a/iokit/conf/files.arm64
++++ b/iokit/conf/files.arm64
+@@ -5,6 +5,7 @@ iokit/Kernel/IOPMrootDomain.cpp    					optional iokitcpp
+ 
+ # SMP
+ iokit/Kernel/arm/AppleARMSMP.cpp    					optional iokitcpp
++iokit/Kernel/arm/VZPlatformExpert.cpp			optional iokitcpp
+ iokit/Kernel/arm/BCM2711PlatformExpert.cpp			optional iokitcpp
+ iokit/Kernel/arm/BCM2711CPU.cpp					optional iokitcpp
+ iokit/Kernel/arm/BCM2711InterruptController.cpp			optional iokitcpp
+diff --git a/makedefs/MakeInc.def b/makedefs/MakeInc.def
+index ee8e60d95..abecdd8c0 100644
+--- a/makedefs/MakeInc.def
++++ b/makedefs/MakeInc.def
+@@ -29,7 +29,7 @@ SUPPORTED_ARM64_MACHINE_CONFIGS = NONE
+ else ifneq ($(findstring _host,$(RC_ProjectName)),)
+ SUPPORTED_ARM64_MACHINE_CONFIGS = NONE
+ else
+-SUPPORTED_ARM64_MACHINE_CONFIGS = BCM2711 BCM2712 T6000 T6020 T6030 T6031 T6041 T6050 T8101 T8103 T8112 T8122 T8132 T8142 VMAPPLE
++SUPPORTED_ARM64_MACHINE_CONFIGS = BCM2711 VZGENERIC BCM2712 T6000 T6020 T6030 T6031 T6041 T6050 T8101 T8103 T8112 T8122 T8132 T8142 VMAPPLE
+ 
+ SPTM_ENABLED_SOCS_MacOSX = t6000 t8112 t6020 t8122 t6030 t6031 t6041 t6050 t8132 t8142
+ EXCLAVES_ENABLED_SOCS_MacOSX = t8142 t6050
+@@ -81,6 +81,7 @@ COMPONENT_IMPORT_LIST = $(filter-out $(COMPONENT),$(COMPONENT_LIST))
+ 
+ MACHINE_FLAGS_ARM64_T8101 = -DARM64_BOARD_CONFIG_T8101			-mcpu=apple-a14
+ MACHINE_FLAGS_ARM64_BCM2711 = -DARM64_BOARD_CONFIG_BCM2711 -DARM64_BOARD_CONFIG_BCM	-mcpu=cortex-a72
++MACHINE_FLAGS_ARM64_VZGENERIC = -DARM64_BOARD_CONFIG_VZGENERIC -DARM64_BOARD_CONFIG_BCM	-mcpu=apple-m1
+ MACHINE_FLAGS_ARM64_BCM2712 = -DARM64_BOARD_CONFIG_BCM2712 -DARM64_BOARD_CONFIG_BCM	-mcpu=cortex-a76
+ MACHINE_FLAGS_ARM64_T8103 = -DARM64_BOARD_CONFIG_T8103                  -mcpu=apple-a14
+ MACHINE_FLAGS_ARM64_T6000 = -DARM64_BOARD_CONFIG_T6000			-mcpu=apple-a14
+@@ -98,7 +99,7 @@ MACHINE_FLAGS_ARM64_VMAPPLE = -DARM64_BOARD_CONFIG_VMAPPLE              -march=a
+ 
+ # BCM2711 and BCM2712 are standalone Darwin targets. PLATFORM names the host
+ # SDK, while PLATFORM_FOR_CONFIG controls doconf and XNU's runtime policy.
+-ifneq ($(filter BCM2711 BCM2712,$(CURRENT_MACHINE_CONFIG)),)
++ifneq ($(filter BCM2711 BCM2712 VZGENERIC,$(CURRENT_MACHINE_CONFIG)),)
+ override PLATFORM_FOR_CONFIG := Darwin
+ export PLATFORM_FOR_CONFIG
+ endif
+@@ -361,7 +362,7 @@ else
+ 
+ ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG ?=
+ 
+-ifneq ($(filter BCM2711 BCM2712,$(CURRENT_MACHINE_CONFIG)),)
++ifneq ($(filter BCM2711 BCM2712 VZGENERIC,$(CURRENT_MACHINE_CONFIG)),)
+ export ARCH_STRING_FOR_CURRENT_MACHINE_CONFIG := arm64
+ endif
+ 
+@@ -460,7 +461,7 @@ ARM64_LINK_ADDR    = 0xfffffe0007004000
+ endif
+ 
+ # BCM2711 and BCM2712 use the embedded 4 KiB kernel virtual-address layout.
+-ifneq ($(filter BCM2711 BCM2712,$(CURRENT_MACHINE_CONFIG)),)
++ifneq ($(filter BCM2711 BCM2712 VZGENERIC,$(CURRENT_MACHINE_CONFIG)),)
+ ARM64_LARGE_MEMORY = 0
+ ARM64_PLKSEG_ADDR  = 0xfffffff004004000
+ ARM64_LINK_ADDR    = 0xfffffff007004000
+@@ -1171,7 +1172,7 @@ LD_KERNEL_LIBS	   = -lcc_kext
+ LD_KERNEL_ARCHIVES = $(LDFLAGS_KERNEL_SDK) -lfirehose_kernel
+ 
+ # Link binary support library
+-ifneq ($(filter-out NONE BCM2711 BCM2712,$(CURRENT_MACHINE_CONFIG)),)
++ifneq ($(filter-out NONE BCM2711 BCM2712 VZGENERIC,$(CURRENT_MACHINE_CONFIG)),)
+         LDFLAGS_KERNEL_ONLY += -rdynamic -Wl,-force_load,$(KDKROOT)/System/Library/KernelSupport/lib$(CURRENT_MACHINE_CONFIG).os.$(CURRENT_KERNEL_CONFIG).a
+ endif
+ 
+@@ -1209,7 +1210,7 @@ ifeq ($(EXCLAVES_ENABLED),1)
+   DOCONF_EXCLAVES := -exclaves
+ endif # !EXCLAVES_ENABLED
+ 
+-ifeq ($(filter BCM2711 BCM2712,$(CURRENT_MACHINE_CONFIG)),)
++ifeq ($(filter BCM2711 BCM2712 VZGENERIC,$(CURRENT_MACHINE_CONFIG)),)
+ ifneq ($(wildcard $(SDKROOT)/usr/local/lib/kernel/platform/libTightbeam.a),)
+ XNU_CONFIG_TIGHTBEAM := 1
+ TIGHTBEAM_IN_SDK := 1
+diff --git a/osfmk/conf/files.arm64 b/osfmk/conf/files.arm64
+index d99937e2c..19e088907 100644
+--- a/osfmk/conf/files.arm64
++++ b/osfmk/conf/files.arm64
+@@ -13,12 +13,12 @@ osfmk/arm/pmap/pmap_data.c		optional nos_arm_pmap
+ osfmk/arm/pmap/pmap_iommu.c		optional nos_arm_pmap
+ osfmk/arm/pmap/pmap_misc.c		optional nos_arm_pmap
+ osfmk/arm/pmap/pmap_ppl_interface.c	optional nos_arm_pmap
+-osfmk/arm/pmap/pmap.c			optional bcm2711_arm
+-osfmk/arm/pmap/pmap_cs.c		optional bcm2711_arm
+-osfmk/arm/pmap/pmap_data.c		optional bcm2711_arm
+-osfmk/arm/pmap/pmap_iommu.c		optional bcm2711_arm
+-osfmk/arm/pmap/pmap_misc.c		optional bcm2711_arm
+-osfmk/arm/pmap/pmap_ppl_interface.c	optional bcm2711_arm
++osfmk/arm/pmap/pmap.c			optional vzgeneric_arm
++osfmk/arm/pmap/pmap_cs.c		optional vzgeneric_arm
++osfmk/arm/pmap/pmap_data.c		optional vzgeneric_arm
++osfmk/arm/pmap/pmap_iommu.c		optional vzgeneric_arm
++osfmk/arm/pmap/pmap_misc.c		optional vzgeneric_arm
++osfmk/arm/pmap/pmap_ppl_interface.c	optional vzgeneric_arm
+ osfmk/arm/pmap/pmap.c			optional bcm2712_arm
+ osfmk/arm/pmap/pmap_cs.c		optional bcm2712_arm
+ osfmk/arm/pmap/pmap_data.c		optional bcm2712_arm
+@@ -55,7 +55,7 @@ osfmk/arm64/bcopy.s standard
+ osfmk/arm64/bzero.s standard
+ osfmk/arm/caches.c		standard
+ osfmk/arm64/caches_asm.s		optional nos_arm_asm
+-osfmk/arm64/caches_asm.s		optional bcm2711_arm
++osfmk/arm64/caches_asm.s		optional vzgeneric_arm
+ osfmk/arm64/caches_asm.s		optional bcm2712_arm
+ osfmk/arm64/copyio.c	standard
+ osfmk/arm64/cpu.c		standard
+@@ -66,8 +66,8 @@ osfmk/arm64/dbgwrap.c		standard
+ osfmk/arm/arm_timer.c		standard
+ osfmk/arm/arm_init.c	optional config_pmap_ppl
+ osfmk/arm64/arm_vm_init.c	optional config_pmap_ppl
+-osfmk/arm/arm_init.c	optional bcm2711_arm
+-osfmk/arm64/arm_vm_init.c	optional bcm2711_arm
++osfmk/arm/arm_init.c	optional vzgeneric_arm
++osfmk/arm64/arm_vm_init.c	optional vzgeneric_arm
+ osfmk/arm/arm_init.c	optional bcm2712_arm
+ osfmk/arm64/arm_vm_init.c	optional bcm2712_arm
+ osfmk/arm64/arm64_hypercall.c	standard
+@@ -78,10 +78,10 @@ osfmk/arm64/locore.s	optional nos_arm_asm
+ osfmk/arm64/iofilter_asm.s	optional nos_arm_asm
+ osfmk/arm64/iofilter.c	optional nos_arm_asm
+ osfmk/arm64/gxf_exceptions.s	optional nos_arm_asm
+-osfmk/arm64/locore.s	optional bcm2711_arm
+-osfmk/arm64/iofilter_asm.s	optional bcm2711_arm
+-osfmk/arm64/iofilter.c	optional bcm2711_arm
+-osfmk/arm64/gxf_exceptions.s	optional bcm2711_arm
++osfmk/arm64/locore.s	optional vzgeneric_arm
++osfmk/arm64/iofilter_asm.s	optional vzgeneric_arm
++osfmk/arm64/iofilter.c	optional vzgeneric_arm
++osfmk/arm64/gxf_exceptions.s	optional vzgeneric_arm
+ osfmk/arm64/locore.s	optional bcm2712_arm
+ osfmk/arm64/iofilter_asm.s	optional bcm2712_arm
+ osfmk/arm64/iofilter.c	optional bcm2712_arm
+@@ -91,9 +91,9 @@ osfmk/arm64/sleh.c			standard
+ osfmk/arm64/start.s	optional nos_arm_asm config_pmap_ppl
+ osfmk/arm64/pinst.s	optional nos_arm_asm
+ osfmk/arm64/cswitch.s	optional nos_arm_asm
+-osfmk/arm64/start.s	optional bcm2711_arm
+-osfmk/arm64/pinst.s	optional bcm2711_arm
+-osfmk/arm64/cswitch.s	optional bcm2711_arm
++osfmk/arm64/start.s	optional vzgeneric_arm
++osfmk/arm64/pinst.s	optional vzgeneric_arm
++osfmk/arm64/cswitch.s	optional vzgeneric_arm
+ osfmk/arm64/start.s	optional bcm2712_arm
+ osfmk/arm64/pinst.s	optional bcm2712_arm
+ osfmk/arm64/cswitch.s	optional bcm2712_arm
+@@ -104,9 +104,9 @@ osfmk/arm64/machine_routines.c		standard
+ osfmk/arm64/machine_routines_asm.s	optional nos_arm_asm
+ osfmk/arm64/machine_task.c		standard
+ osfmk/arm/machine_routines_apple.c	optional nos_arm_asm
+-osfmk/arm64/machine_routines_asm.s	optional bcm2711_arm
+-osfmk/arm/machine_routines_apple.c	optional bcm2711_arm
+-osfmk/arm64/machine_routines_bcm2711.c	optional bcm2711_arm
++osfmk/arm64/machine_routines_asm.s	optional vzgeneric_arm
++osfmk/arm/machine_routines_apple.c	optional vzgeneric_arm
++osfmk/arm64/machine_routines_bcm2711.c	optional vzgeneric_arm
+ osfmk/arm64/machine_routines_asm.s	optional bcm2712_arm
+ osfmk/arm/machine_routines_apple.c	optional bcm2712_arm
+ osfmk/arm64/machine_routines_bcm2712.c	optional bcm2712_arm
+@@ -119,7 +119,7 @@ osfmk/arm64/strncmp.s   standard
+ 
+ osfmk/arm/model_dep.c		standard
+ osfmk/arm64/pcb.c		optional nos_arm_asm
+-osfmk/arm64/pcb.c		optional bcm2711_arm
++osfmk/arm64/pcb.c		optional vzgeneric_arm
+ osfmk/arm64/pcb.c		optional bcm2712_arm
+ osfmk/arm/rtclock.c		standard
+ osfmk/arm64/status.c		standard
+diff --git a/pexpert/arm/pe_serial.c b/pexpert/arm/pe_serial.c
+index a84808035..f1aed0b3e 100644
+--- a/pexpert/arm/pe_serial.c
++++ b/pexpert/arm/pe_serial.c
+@@ -34,6 +34,15 @@
+ #include <kern/locks.h>
+ #include <os/atomic_private.h>
+ #endif /* PL011_UART */
++
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++bool
++serial_rx_wait_prepare(void)
++{
++	return false;
++}
++#endif /* ARM64_BOARD_CONFIG_VZGENERIC */
++
+ #if HIBERNATION
+ #include <machine/pal_hibernate.h>
+ #endif /* HIBERNATION */
+@@ -118,7 +127,7 @@ static uint32_t serial_irq_status = 0;
+  */
+ static bool disable_uart_irq = 0;
+ 
+-static void
++static void __attribute__((unused))
+ register_serial_functions(struct pe_serial_functions *fns)
+ {
+ 	fns->next = gPESF;
+@@ -891,6 +900,114 @@ serial_hibernation_cleanup(void)
+  * @brief This array maps "compatible" strings from the devicetree identifying
+  * different serial device drivers to their corresponding setup functions.
+  */
++
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++struct vz_desc { uint64_t addr; uint32_t len; uint16_t flags, next; };
++struct vz_avail { uint16_t flags, idx; uint16_t ring[16]; };
++struct vz_used_elem { uint32_t id, len; };
++struct vz_used { uint16_t flags, idx; struct vz_used_elem ring[16]; };
++static volatile struct vz_avail *vz_avail;
++static volatile struct vz_used *vz_used;
++static volatile uint16_t *vz_notify;
++static uint8_t *vz_txbuf;
++static uint64_t vz_txbuf_pa;
++static uint32_t vz_index;
++static bool vz_ready;
++
++static void
++vz_serial_init(void)
++{
++	if (vz_ready || vz_avail == NULL || vz_notify == NULL) {
++		return;
++	}
++	vz_index = vz_avail->idx;
++	vz_ready = true;
++}
++
++static unsigned int
++vz_serial_transmit_ready(void)
++{
++	return vz_ready ? 1 : 0;
++}
++
++static void
++vz_serial_transmit_data(uint8_t c)
++{
++	if (!vz_ready) {
++		return;
++	}
++	vz_txbuf[0] = c;
++	volatile struct vz_desc *desc = (volatile struct vz_desc *)((uintptr_t)vz_avail - 256);
++	desc[2].addr = vz_txbuf_pa;
++	desc[2].len = 1;
++	desc[2].flags = 0;
++	desc[2].next = 0;
++	uint16_t slot = (uint16_t)(vz_index & 15);
++	vz_avail->ring[slot] = 2;
++	__asm__ volatile("dmb ishst" ::: "memory");
++	vz_avail->idx = (uint16_t)(vz_index + 1);
++	__asm__ volatile("dmb ishst\ndsb sy" ::: "memory");
++	*vz_notify = 1;
++	for (volatile unsigned int i = 0; i < 2000000; i++) {
++		if (vz_used->idx >= (uint16_t)(vz_index + 1)) {
++			break;
++		}
++	}
++	vz_index++;
++}
++
++static unsigned int vz_serial_receive_ready(void) { return 0; }
++static uint8_t vz_serial_receive_data(void) { return 0; }
++static void vz_serial_enable_irq(void) { }
++static bool vz_serial_disable_irq(void) { return false; }
++static bool vz_serial_acknowledge_irq(void) { return false; }
++
++SECURITY_READ_ONLY_LATE(static struct pe_serial_functions) vz_serial_functions = {
++	.init = vz_serial_init,
++	.transmit_ready = vz_serial_transmit_ready,
++	.transmit_data = vz_serial_transmit_data,
++	.receive_ready = vz_serial_receive_ready,
++	.receive_data = vz_serial_receive_data,
++	.enable_irq = vz_serial_enable_irq,
++	.disable_irq = vz_serial_disable_irq,
++	.acknowledge_irq = vz_serial_acknowledge_irq,
++	.has_irq = false,
++	.device = SERIAL_VZ_CONSOLE
++};
++
++static void
++vz_serial_setup(const DeviceTreeNode *const devicetree_node)
++{
++	const void *prop;
++	unsigned int size;
++	if (SecureDTGetProperty(devicetree_node, "avail-va", &prop, &size) != kSuccess || size != 8) {
++		panic("vz serial: missing avail-va");
++	}
++	vz_avail = (volatile struct vz_avail *)(uintptr_t)*(const uint64_t *)prop;
++	if (SecureDTGetProperty(devicetree_node, "used-va", &prop, &size) != kSuccess || size != 8) {
++		panic("vz serial: missing used-va");
++	}
++	vz_used = (volatile struct vz_used *)(uintptr_t)*(const uint64_t *)prop;
++	if (SecureDTGetProperty(devicetree_node, "txbuf-va", &prop, &size) != kSuccess || size != 8) {
++		panic("vz serial: missing txbuf-va");
++	}
++	vz_txbuf = (uint8_t *)(uintptr_t)*(const uint64_t *)prop;
++	if (SecureDTGetProperty(devicetree_node, "txbuf-pa", &prop, &size) != kSuccess || size != 8) {
++		panic("vz serial: missing txbuf-pa");
++	}
++	vz_txbuf_pa = *(const uint64_t *)prop;
++	if (SecureDTGetProperty(devicetree_node, "notify-pa", &prop, &size) != kSuccess || size != 8) {
++		panic("vz serial: missing notify-pa");
++	}
++	vm_offset_t notify_va = ml_io_map((vm_offset_t)*(const uint64_t *)prop, 4);
++	if (notify_va == 0) {
++		panic("vz serial: cannot map notify");
++	}
++	vz_notify = (volatile uint16_t *)notify_va;
++	register_serial_functions(&vz_serial_functions);
++}
++#endif /* ARM64_BOARD_CONFIG_VZGENERIC */
++
+ static const struct {
+ 	const char *const compatible;
+ 	void(*const setup)(const DeviceTreeNode * const devicetree_node);
+@@ -904,6 +1021,9 @@ static const struct {
+ #ifdef PL011_UART
+ 	{ .compatible = "arm,pl011", .setup = pl011_uart_setup },
+ #endif // PL011_UART
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++	{ .compatible = "vz,virtio-console", .setup = vz_serial_setup },
++#endif
+ };
+ 
+ /**
+diff --git a/pexpert/pexpert/arm/protos.h b/pexpert/pexpert/arm/protos.h
+index f5c9fabc9..3d106e995 100644
+--- a/pexpert/pexpert/arm/protos.h
++++ b/pexpert/pexpert/arm/protos.h
+@@ -47,7 +47,8 @@ typedef enum serial_device {
+ 	SERIAL_APPLE_UART=0x1,
+ 	SERIAL_DOCKCHANNEL=0x2,
+ 	SERIAL_PL011_UART=0x4,
+-	SERIAL_DCC_UART=0x8
++	SERIAL_DCC_UART=0x8,
++	SERIAL_VZ_CONSOLE=0x10
+ } serial_device_t;
+ 
+ kern_return_t serial_irq_enable(serial_device_t device);
+diff --git a/pexpert/pexpert/arm64/Makefile b/pexpert/pexpert/arm64/Makefile
+index 259c76c64..dd83d5262 100644
+--- a/pexpert/pexpert/arm64/Makefile
++++ b/pexpert/pexpert/arm64/Makefile
+@@ -34,6 +34,7 @@ PRIVATE_KERNELFILES = \
+ 	H16.h \
+ 	H17.h \
+ 	BCM2711.h \
++	VZGENERIC.h \
+ 	BCM2712.h \
+ 	bcm_rng200.h \
+ 	VMAPPLE.h
+diff --git a/pexpert/pexpert/arm64/VZGENERIC.h b/pexpert/pexpert/arm64/VZGENERIC.h
+new file mode 100644
+index 000000000..439d51588
+--- /dev/null
++++ b/pexpert/pexpert/arm64/VZGENERIC.h
+@@ -0,0 +1,23 @@
++#ifndef _PEXPERT_ARM64_VZGENERIC_H
++#define _PEXPERT_ARM64_VZGENERIC_H
++
++#define NO_MONITOR 1
++#define NO_ECORE 1
++#define VZGENERIC 1
++/* Temporary scaffold: reuse generic ARM64/BCM code paths while VZ port matures. */
++#define BCM2711 1
++
++#define __ARM_ARCH__ 8
++#define __ARM_VMSA__ 8
++#define __ARM_VFP__ 4
++#define __ARM_COHERENT_CACHE__ 1
++#define __ARM_COHERENT_IO__ 1
++#define __ARM_IC_NOALIAS_ICACHE__ 1
++#define __ARM_DEBUG__ 7
++#define __ARM_ENABLE_SWAP__ 1
++#define __ARM_V8_CRYPTO_EXTENSIONS__ 1
++
++#define ARM_ARCH_TIMER 1
++#define PLATFORM_PANIC_LOG_DISABLED 1
++
++#endif /* _PEXPERT_ARM64_VZGENERIC_H */
+diff --git a/pexpert/pexpert/arm64/board_config.h b/pexpert/pexpert/arm64/board_config.h
+index 1305dbccb..281e7cbf8 100644
+--- a/pexpert/pexpert/arm64/board_config.h
++++ b/pexpert/pexpert/arm64/board_config.h
+@@ -135,6 +135,16 @@
+ #define NO_XNU_PLATFORM_ERROR_HANDLER  1
+ #endif  /* ARM64_BOARD_CONFIG_T8101 */
+ 
++#ifdef ARM64_BOARD_CONFIG_VZGENERIC
++#include <pexpert/arm64/VZGENERIC.h>
++
++#define MAX_L2_CLINE 6
++#define MAX_CPUS 4
++#define MAX_CPU_CLUSTERS 1
++
++#define NO_XNU_PLATFORM_ERROR_HANDLER 1
++#endif /* ARM64_BOARD_CONFIG_VZGENERIC */
++
+ #ifdef ARM64_BOARD_CONFIG_BCM2711
+ #include <pexpert/arm64/BCM2711.h>
+ 

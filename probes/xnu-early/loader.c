@@ -253,6 +253,86 @@ static void wr16(void *p, UINTN off, UINT16 v) { *(UINT16 *)((UINT8 *)p + off) =
 static void wr32(void *p, UINTN off, UINT32 v) { *(UINT32 *)((UINT8 *)p + off) = v; }
 static void wr64(void *p, UINTN off, UINT64 v) { *(UINT64 *)((UINT8 *)p + off) = v; }
 
+
+// ---- Minimal Apple device tree writer (depth-first packed format) ----
+struct dt { UINT8 *base; UINTN off; };
+static void dt_u32(struct dt *d, UINT32 v) { *(UINT32 *)(d->base + d->off) = v; d->off += 4; }
+static void dt_u64(struct dt *d, UINT64 v) { for (int i = 0; i < 8; i++) d->base[d->off++] = (UINT8)(v >> (8 * i)); }
+static void dt_bytes(struct dt *d, const void *p, UINTN n) { const UINT8 *b = p; for (UINTN i = 0; i < n; i++) d->base[d->off++] = b[i]; }
+static void dt_pad(struct dt *d) { while (d->off & 3) d->base[d->off++] = 0; }
+static void dt_node(struct dt *d, UINT32 props, UINT32 children) { dt_u32(d, props); dt_u32(d, children); }
+static void dt_prop_hdr(struct dt *d, const char *name, UINT32 len) {
+    UINT8 hdr[36]; for (int i = 0; i < 36; i++) hdr[i] = 0;
+    for (int i = 0; name[i] && i < 31; i++) hdr[i] = (UINT8)name[i];
+    *(UINT32 *)(hdr + 32) = len;
+    dt_bytes(d, hdr, 36);
+}
+static void dt_str(struct dt *d, const char *name, const char *v) {
+    UINT32 n = 0; while (v[n]) n++;
+    dt_prop_hdr(d, name, n + 1); dt_bytes(d, v, n + 1); dt_pad(d);
+}
+static void dt_u32p(struct dt *d, const char *name, UINT32 v) { dt_prop_hdr(d, name, 4); dt_u32(d, v); }
+static void dt_u64p(struct dt *d, const char *name, UINT64 v) { dt_prop_hdr(d, name, 8); dt_u64(d, v); }
+static void dt_u64pair(struct dt *d, const char *name, UINT64 a, UINT64 b) { dt_prop_hdr(d, name, 16); dt_u64(d, a); dt_u64(d, b); }
+static void dt_seed(struct dt *d, const char *name) { dt_prop_hdr(d, name, 256); for (int i = 0; i < 256; i++) d->base[d->off++] = (UINT8)(i * 37 + 11); }
+
+static UINT32 build_dt(UINT64 dt_pa, UINT64 base, UINT64 virt_base,
+    UINT64 ring_pa, UINT64 avail_pa, UINT64 used_pa, UINT64 txbuf_pa, UINT64 notify_abs)
+{
+    struct dt d; d.base = (UINT8 *)(UINTN)dt_pa; d.off = 0;
+    dt_node(&d, 1, 4);
+    dt_str(&d, "name", "device-tree");
+    // chosen + memory-map
+    dt_node(&d, 6, 1);
+    dt_str(&d, "name", "chosen");
+    dt_u32p(&d, "embedded-panic-log-size", 0x80000);
+    dt_u64p(&d, "dram-base", 0x70000000ULL);
+    dt_u64p(&d, "dram-size", 512ULL * 1024 * 1024);
+    dt_seed(&d, "random-seed");
+    dt_str(&d, "entropy-source", "none");
+    dt_node(&d, 2, 0);
+    dt_str(&d, "name", "memory-map");
+    dt_u64pair(&d, "RAMDisk", 0, 0);
+    // cpus
+    dt_node(&d, 1, 2);
+    dt_str(&d, "name", "cpus");
+    for (int cpu = 0; cpu < 2; cpu++) {
+        dt_node(&d, 12, 0);
+        dt_str(&d, "name", cpu == 0 ? "cpu0" : "cpu1");
+        dt_str(&d, "device_type", "cpu");
+        dt_str(&d, "compatible", "apple,vz-cpu");
+        dt_str(&d, "state", cpu == 0 ? "running" : "halted");
+        dt_u32p(&d, "reg", (UINT32)cpu);
+        dt_str(&d, "enable-method", "psci");
+        dt_u32p(&d, "timebase-frequency", 24000000);
+        dt_u32p(&d, "bus-frequency", 100000000);
+        dt_u32p(&d, "memory-frequency", 400000000);
+        dt_u32p(&d, "peripheral-frequency", 100000000);
+        dt_u32p(&d, "fixed-frequency", 24000000);
+        dt_u32p(&d, "clock-frequency", 2500000000U);
+    }
+    // arm-io + serial
+    dt_node(&d, 3, 1);
+    dt_str(&d, "name", "arm-io");
+    dt_str(&d, "device_type", "soc");
+    dt_u64pair(&d, "ranges", 0, 0x10000000ULL);
+    dt_node(&d, 9, 0);
+    dt_str(&d, "name", "vzconsole");
+    dt_str(&d, "compatible", "vz,virtio-console");
+    dt_u32p(&d, "AAPL,phandle", 1);
+    dt_u64p(&d, "ring-va", virt_base + (ring_pa - base));
+    dt_u64p(&d, "avail-va", virt_base + (avail_pa - base));
+    dt_u64p(&d, "used-va", virt_base + (used_pa - base));
+    dt_u64p(&d, "txbuf-va", virt_base + (txbuf_pa - base));
+    dt_u64p(&d, "txbuf-pa", txbuf_pa);
+    dt_u64p(&d, "notify-pa", notify_abs);
+    // defaults
+    dt_node(&d, 2, 0);
+    dt_str(&d, "name", "defaults");
+    dt_u32p(&d, "serial-device", 1);
+    return (UINT32)d.off;
+}
+
 struct loaded_kernel { UINT64 entry; UINT64 virt_base; UINT64 phys_base; UINT64 phys_end; };
 
 static int load_macho(const UINT8 *image, UINTN size, UINT64 kernel_phys_header, struct loaded_kernel *out)
@@ -391,6 +471,8 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     UINT64 ring_pa = base + 0x1020000ULL;
     UINT64 log_pa = base + 0x1030000ULL;
     UINT64 mark_pa = base + 0x1030100ULL;
+    UINT64 txbuf_pa = base + 0x1030300ULL;
+    UINT64 dt_pa = base + 0x1040000ULL;
     UINT8 *log = (UINT8 *)(UINTN)log_pa;
     UINT8 *mark = (UINT8 *)(UINTN)mark_pa;
     const char lmsg[] = "LOADER: entering XNU kernel\r\n";
@@ -398,6 +480,7 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     for (unsigned i = 0; i < sizeof(lmsg) - 1; i++) log[i] = (UINT8)lmsg[i];
     for (unsigned i = 0; i < sizeof(mmsg) - 1; i++) mark[i] = (UINT8)mmsg[i];
     zero_mem((void *)(UINTN)ring_pa, 4096);
+    zero_mem((void *)(UINTN)txbuf_pa, 64);
 
     ConsoleDev dev; zero_mem(&dev, sizeof(dev));
     UINT64 notify = 0;
@@ -430,8 +513,12 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     wr64(ba, 8, k.virt_base);
     wr64(ba, 16, k.phys_base);
     wr64(ba, 24, ram_end - k.phys_base);
-    wr64(ba, 32, boot_args_pa);
-    wr64(ba, 96, 0); wr32(ba, 104, 0);
+    wr64(ba, 32, base + 0x1100000ULL);
+    UINT32 dt_len = build_dt(dt_pa, base, k.virt_base, ring_pa, ring_pa + 256,
+        ring_pa + USED_OFF, txbuf_pa, notify_abs);
+    wr64(ba, 96, k.virt_base + (dt_pa - base));
+    wr32(ba, 104, dt_len);
+    logmsg("dt built "); loghex(dt_len);
     const char cmd[] = "debug=0x8 serial=3 -noprogress";
     for (unsigned i = 0; i < sizeof(cmd); i++) ba[108 + i] = (UINT8)cmd[i];
     wr64(ba, 1144, ram_end - k.phys_base);
@@ -450,7 +537,7 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     logmsg("exit bs ok\n");
     clean_range((UINT64)li->ImageBase, (UINT64)li->ImageBase + li->ImageSize);
     clean_range(base + 0x4000ULL, k.phys_end);
-    clean_range(base + 0x1000000ULL, base + 0x1050000ULL);
+    clean_range(base + 0x1000000ULL, base + 0x1060000ULL);
     __asm__ volatile("dsb sy\nic iallu\nisb" ::: "memory");
     jump_to_kernel(k.entry, boot_args_pa, early_pa);
     for (;;) { }
