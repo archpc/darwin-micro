@@ -52,6 +52,9 @@ binary plus `probes/userspace/tmux-pty-test.c` produced milestone 012.
 - `tmux new-session -d` works in the guest.
 - External `tmux ls` / `capture-pane` work with stdin/stdout redirected away
   from the serial console (`</dev/null >/tmp/out 2>&1`).
+- Pane workflow verified: `split-window` creates `%1`, `list-panes` reports
+  `%0:sh` and `%1:sh`, and `capture-pane -p -t t:0.1` returns `PANE1`;
+  `kill-server` succeeds.
 
 ## Known caveat
 
