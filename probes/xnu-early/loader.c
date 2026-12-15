@@ -535,7 +535,9 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     wr64(ba, 8, k.virt_base);
     wr64(ba, 16, k.phys_base);
     wr64(ba, 24, ram_end - k.phys_base);
-    wr64(ba, 32, base + 0x1100000ULL);
+    UINT64 top_kernel_data = base + 0x1100000ULL;
+    if (root_len && root_pa + root_len > top_kernel_data) top_kernel_data = root_pa + root_len;
+    wr64(ba, 32, top_kernel_data);
     UINT32 dt_len = build_dt(dt_pa, base, k.virt_base, ring_pa, ring_pa + 256,
         ring_pa + USED_OFF, txbuf_pa, notify_abs, root_pa, (UINT64)root_len);
     wr64(ba, 96, k.virt_base + (dt_pa - base));

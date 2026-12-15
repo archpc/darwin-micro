@@ -11,6 +11,61 @@ index 205a1f3e3..796005917 100644
  
  #if DEBUG_BSDINIT
  #define bsd_init_kprintf(x, ...) kprintf("bsd_init: " x, ## __VA_ARGS__)
+diff --git a/bsd/kern/kern_exec.c b/bsd/kern/kern_exec.c
+index 4baf14f44..5baf71b76 100644
+--- a/bsd/kern/kern_exec.c
++++ b/bsd/kern/kern_exec.c
+@@ -8127,6 +8127,7 @@ load_init_program(proc_t p)
+ 		printf("load_init_program: attempting to load %s\n", init_programs[i]);
+ 		error = load_init_program_at_path(p, (user_addr_t)scratch_addr, init_programs[i]);
+ 		if (!error) {
++			printf("load_init_program: %s exec succeeded\n", init_programs[i]);
+ 			return;
+ 		} else if (error != ENOENT) {
+ 			printf("load_init_program: failed loading %s: errno %d\n", init_programs[i], error);
+diff --git a/bsd/vfs/vfs_syscalls.c b/bsd/vfs/vfs_syscalls.c
+index be2a1ec45..463ceebf0 100644
+--- a/bsd/vfs/vfs_syscalls.c
++++ b/bsd/vfs/vfs_syscalls.c
+@@ -5399,7 +5399,11 @@ openat_internal(vfs_context_t ctx, user_addr_t path, int flags, int mode,
+ 	int cmode;
+ 	int error;
+ 
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++#endif
+ 	__open_data = kalloc_type(typeof(*__open_data), Z_WAITOK);
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++#endif
+ 	vap = &__open_data->va;
+ 	ndp = &__open_data->nd;
+ 
+@@ -5422,7 +5426,11 @@ openat_internal(vfs_context_t ctx, user_addr_t path, int flags, int mode,
+ 	NDINIT(ndp, LOOKUP, OP_OPEN, FOLLOW | AUDITVNPATH1,
+ 	    segflg, path, ctx);
+ 
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++#endif
+ 	error = open1at(ctx, ndp, flags, vap, NULL, NULL, retval, fd, AUTH_OPEN_NOAUTHFD);
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++#endif
+ 
+ out:
+ 	kfree_type(typeof(*__open_data), __open_data);
+@@ -5441,8 +5449,13 @@ int
+ open_nocancel(__unused proc_t p, struct open_nocancel_args *uap,
+     int32_t *retval)
+ {
+-	return openat_internal(vfs_context_current(), uap->path, uap->flags,
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++#endif
++	int e = openat_internal(vfs_context_current(), uap->path, uap->flags,
+ 	           uap->mode, AT_FDCWD, UIO_USERSPACE, retval, NULL, NULL);
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++#endif
++	return e;
+ }
+ 
+ int
 diff --git a/config/MASTER.arm64.vzgeneric b/config/MASTER.arm64.vzgeneric
 new file mode 100644
 index 000000000..8f11f43e8
@@ -414,10 +469,10 @@ index 756af5216..7c06407ca 100644
  		if ((pa >= ptov_table[i].pa) && (pa < (ptov_table[i].pa + ptov_table[i].len))) {
 diff --git a/osfmk/arm64/machine_routines_vz.c b/osfmk/arm64/machine_routines_vz.c
 new file mode 100644
-index 000000000..6b73a2aa4
+index 000000000..f731bcdbd
 --- /dev/null
 +++ b/osfmk/arm64/machine_routines_vz.c
-@@ -0,0 +1,151 @@
+@@ -0,0 +1,153 @@
 +// Minimal VZGenericPlatform GICv3 Group 1 + virtual timer PPI 27 support.
 +// Replaces the BCM2711 GICv2 machine_routines file for VZGENERIC.
 +#include <arm/rtclock.h>
@@ -457,6 +512,7 @@ index 000000000..6b73a2aa4
 +void bcm2711_gic_set_ipi_handler(ipi_handler_t handler);
 +static vm_offset_t gicd_va, gicr_va;
 +static bool gic_ready;
++volatile uint64_t vz_timer_count;
 +
 +static inline uint32_t gicd_read(uint32_t off) { return *(volatile uint32_t *)(gicd_va + off); }
 +static inline void gicd_write(uint32_t off, uint32_t v) { *(volatile uint32_t *)(gicd_va + off) = v; }
@@ -481,6 +537,7 @@ index 000000000..6b73a2aa4
 +		return;
 +	}
 +	if (intid == VZ_GIC_TIMER) {
++		vz_timer_count++;
 +		getCpuDatap()->cpu_decrementer = (uint32_t)-1;
 +		rtclock_intr(TRUE);
 +	} else if (intid == VZ_GIC_IPI) {
@@ -569,6 +626,50 @@ index 000000000..6b73a2aa4
 +
 +void ml_enable_monitor(void) {}
 +boolean_t ml_device_is_prod_fused(void) { return FALSE; }
+diff --git a/osfmk/arm64/proc_reg.h b/osfmk/arm64/proc_reg.h
+index 42439fe55..a4eebeccd 100644
+--- a/osfmk/arm64/proc_reg.h
++++ b/osfmk/arm64/proc_reg.h
+@@ -251,7 +251,7 @@
+ /* D-Cache. */
+ #define MMU_CLINE   6
+ 
+-#elif defined (BCM2711) || defined (BCM2712)
++#elif defined (BCM2711) || defined (BCM2712) || defined (VZGENERIC)
+ 
+ /* Cortex-A72 L1 instruction and data cache lines are 64 bytes. */
+ #define MMU_I_CLINE 6
+diff --git a/osfmk/arm64/start.s b/osfmk/arm64/start.s
+index 927bc7ddb..1b0fd903c 100644
+--- a/osfmk/arm64/start.s
++++ b/osfmk/arm64/start.s
+@@ -239,6 +239,26 @@ LEXT(ResetHandlerData)
+ 	.globl EXT(_start)
+ LEXT(_start)
+ 	ARM64_PROLOG
++#if defined(BCM2711)
++	// Disposable VZ EFI-to-XNU boundary probe: x1 points to a loader-owned,
++	// identity-mapped struct { data, avail, notify } for a prearmed virtio
++	// console TX queue (queue 1). Overwrite the first marker byte and ring it.
++	cbz		x1, 9f
++	ldr		x2, [x1]
++	mov		w3, #'X'
++	strb		w3, [x2]
++	ldr		x2, [x1, #8]
++	mov		w3, #1
++	strh		w3, [x2, #6]           // avail.ring[1] = descriptor 1
++	mov		w3, #2
++	strh		w3, [x2, #2]           // avail.idx = 2
++	dsb		sy
++	ldr		x2, [x1, #16]
++	mov		w3, #1
++	strh		w3, [x2]               // notify queue 1
++	dsb		sy
++9:
++#endif
+ 	b	EXT(start_first_cpu)
+ 
+ 
 diff --git a/osfmk/conf/files.arm64 b/osfmk/conf/files.arm64
 index d99937e2c..b5cde0fde 100644
 --- a/osfmk/conf/files.arm64
@@ -745,7 +846,7 @@ index db1c4a020..9a6f8cb2b 100644
  
  void
 diff --git a/pexpert/arm/pe_serial.c b/pexpert/arm/pe_serial.c
-index a84808035..f1aed0b3e 100644
+index a84808035..956668fd6 100644
 --- a/pexpert/arm/pe_serial.c
 +++ b/pexpert/arm/pe_serial.c
 @@ -34,6 +34,15 @@
@@ -773,7 +874,7 @@ index a84808035..f1aed0b3e 100644
  register_serial_functions(struct pe_serial_functions *fns)
  {
  	fns->next = gPESF;
-@@ -891,6 +900,114 @@ serial_hibernation_cleanup(void)
+@@ -891,6 +900,115 @@ serial_hibernation_cleanup(void)
   * @brief This array maps "compatible" strings from the devicetree identifying
   * different serial device drivers to their corresponding setup functions.
   */
@@ -813,19 +914,20 @@ index a84808035..f1aed0b3e 100644
 +	if (!vz_ready) {
 +		return;
 +	}
-+	vz_txbuf[0] = c;
++	uint16_t id = (uint16_t)(2 + (vz_index % 14));
++	vz_txbuf[id] = c;
 +	volatile struct vz_desc *desc = (volatile struct vz_desc *)((uintptr_t)vz_avail - 256);
-+	desc[2].addr = vz_txbuf_pa;
-+	desc[2].len = 1;
-+	desc[2].flags = 0;
-+	desc[2].next = 0;
++	desc[id].addr = vz_txbuf_pa + id;
++	desc[id].len = 1;
++	desc[id].flags = 0;
++	desc[id].next = 0;
 +	uint16_t slot = (uint16_t)(vz_index & 15);
-+	vz_avail->ring[slot] = 2;
++	vz_avail->ring[slot] = id;
 +	__asm__ volatile("dmb ishst" ::: "memory");
 +	vz_avail->idx = (uint16_t)(vz_index + 1);
 +	__asm__ volatile("dmb ishst\ndsb sy" ::: "memory");
 +	*vz_notify = 1;
-+	for (volatile unsigned int i = 0; i < 2000000; i++) {
++	for (volatile unsigned int i = 0; i < 200000; i++) {
 +		if (vz_used->idx >= (uint16_t)(vz_index + 1)) {
 +			break;
 +		}
@@ -888,7 +990,7 @@ index a84808035..f1aed0b3e 100644
  static const struct {
  	const char *const compatible;
  	void(*const setup)(const DeviceTreeNode * const devicetree_node);
-@@ -904,6 +1021,9 @@ static const struct {
+@@ -904,6 +1022,9 @@ static const struct {
  #ifdef PL011_UART
  	{ .compatible = "arm,pl011", .setup = pl011_uart_setup },
  #endif // PL011_UART
@@ -926,10 +1028,10 @@ index 259c76c64..dd83d5262 100644
  	VMAPPLE.h
 diff --git a/pexpert/pexpert/arm64/VZGENERIC.h b/pexpert/pexpert/arm64/VZGENERIC.h
 new file mode 100644
-index 000000000..439d51588
+index 000000000..98819168f
 --- /dev/null
 +++ b/pexpert/pexpert/arm64/VZGENERIC.h
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,24 @@
 +#ifndef _PEXPERT_ARM64_VZGENERIC_H
 +#define _PEXPERT_ARM64_VZGENERIC_H
 +
@@ -942,6 +1044,7 @@ index 000000000..439d51588
 +#define __ARM_ARCH__ 8
 +#define __ARM_VMSA__ 8
 +#define __ARM_VFP__ 4
++#define __ARM_PAN_AVAILABLE__ 1
 +#define __ARM_COHERENT_CACHE__ 1
 +#define __ARM_COHERENT_IO__ 1
 +#define __ARM_IC_NOALIAS_ICACHE__ 1
