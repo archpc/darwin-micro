@@ -1,3 +1,16 @@
+diff --git a/bsd/kern/bsd_init.c b/bsd/kern/bsd_init.c
+index 205a1f3e3..796005917 100644
+--- a/bsd/kern/bsd_init.c
++++ b/bsd/kern/bsd_init.c
+@@ -508,7 +508,7 @@ bsd_init(void)
+ 	check_for_failure_injection(XNU_STAGE_BSD_INIT_START);
+ #endif
+ 
+-#define DEBUG_BSDINIT 0
++#define DEBUG_BSDINIT 1
+ 
+ #if DEBUG_BSDINIT
+ #define bsd_init_kprintf(x, ...) kprintf("bsd_init: " x, ## __VA_ARGS__)
 diff --git a/config/MASTER.arm64.vzgeneric b/config/MASTER.arm64.vzgeneric
 new file mode 100644
 index 000000000..8f11f43e8
@@ -41,12 +54,149 @@ index 000000000..8f11f43e8
 +makeoptions     OSFMK_MACHINE = "arm64"        # <mach>
 +
 +options         VZGENERIC_ARM
+diff --git a/iokit/Kernel/IOStartIOKit.cpp b/iokit/Kernel/IOStartIOKit.cpp
+index 95553a027..7b85cf08c 100644
+--- a/iokit/Kernel/IOStartIOKit.cpp
++++ b/iokit/Kernel/IOStartIOKit.cpp
+@@ -179,7 +179,9 @@ StartIOKitMatching(void)
+ {
+ 	SOCD_TRACE_XNU(START_IOKIT, SOCD_TRACE_MODE_NONE);
+ 	assert(gRootNub != NULL);
++	IOLog("StartIOKitMatching: before startIOServiceMatching\n");
+ 	bool ok = gRootNub->startIOServiceMatching();
++	IOLog("StartIOKitMatching: after startIOServiceMatching ok=%d\n", ok);
+ 	if (__improbable(!ok)) {
+ 		panic("Failed to start IOService matching");
+ 	}
+diff --git a/iokit/Kernel/arm/VZCPU.cpp b/iokit/Kernel/arm/VZCPU.cpp
+new file mode 100644
+index 000000000..52191569f
+--- /dev/null
++++ b/iokit/Kernel/arm/VZCPU.cpp
+@@ -0,0 +1,117 @@
++#include <IOKit/IOCPU.h>
++#include <IOKit/IOLib.h>
++#include <IOKit/IOService.h>
++#include <libkern/c++/OSData.h>
++#include <libkern/c++/OSSymbol.h>
++#include <libkern/OSAtomic.h>
++#include <machine/machine_routines.h>
++
++#if defined(ARM64_BOARD_CONFIG_VZGENERIC)
++
++extern "C" vm_offset_t reset_vector_vaddr;
++
++#define super IOCPU
++
++class VZCPU : public IOCPU
++{
++	OSDeclareDefaultStructors(VZCPU);
++
++private:
++	UInt32 physicalID;
++	const OSSymbol *cpuName;
++
++public:
++	bool start(IOService *provider) APPLE_KEXT_OVERRIDE;
++	void initCPU(bool boot) APPLE_KEXT_OVERRIDE;
++	void quiesceCPU(void) APPLE_KEXT_OVERRIDE;
++	kern_return_t startCPU(vm_offset_t start_paddr, vm_offset_t arg_paddr) APPLE_KEXT_OVERRIDE;
++	void haltCPU(void) APPLE_KEXT_OVERRIDE;
++	void signalCPU(IOCPU *target) APPLE_KEXT_OVERRIDE;
++	const OSSymbol *getCPUName(void) APPLE_KEXT_OVERRIDE;
++};
++
++OSDefineMetaClassAndStructors(VZCPU, IOCPU)
++
++static bool
++vz_read_u32(IOService *provider, const char *name, UInt32 *value)
++{
++	OSData *data = OSDynamicCast(OSData, provider->getProperty(name));
++	if (data == nullptr || data->getLength() != sizeof(*value)) {
++		return false;
++	}
++	bcopy(data->getBytesNoCopy(), value, sizeof(*value));
++	return true;
++}
++
++bool
++VZCPU::start(IOService *provider)
++{
++	if (!super::start(provider)) {
++		return false;
++	}
++	if (!vz_read_u32(provider, "reg", &physicalID)) {
++		panic("VZCPU: CPU node has no reg property");
++	}
++	int logicalID = ml_get_cpu_number(physicalID);
++	if (logicalID < 0) {
++		panic("VZCPU: unknown physical CPU %u", physicalID);
++	}
++	setCPUNumber((UInt32)logicalID);
++	cpuName = OSSymbol::withCStringNoCopy("VZCPU");
++	const ml_topology_cpu_t *topology = &ml_get_topology_info()->cpus[logicalID];
++	ml_processor_info_t processorInfo = {};
++	processorInfo.cpu_id = static_cast<cpu_id_t>(this);
++	processorInfo.phys_id = topology->phys_id;
++	processorInfo.log_id = topology->cpu_id;
++	processorInfo.cluster_id = topology->cluster_id;
++	processorInfo.cluster_type = topology->cluster_type;
++	processorInfo.l2_cache_id = topology->l2_cache_id;
++	processorInfo.l2_cache_size = topology->l2_cache_size;
++	processorInfo.l3_cache_id = topology->l3_cache_id;
++	processorInfo.l3_cache_size = topology->l3_cache_size;
++	perfmon_interrupt_handler_func pmiHandler;
++	kern_return_t result = ml_processor_register(&processorInfo,
++	    &machProcessor, &ipi_handler, &pmiHandler);
++	if (result != KERN_SUCCESS) {
++		panic("VZCPU: ml_processor_register(%d) failed: %d", logicalID, result);
++	}
++	IOLog("VZCPU: registered CPU %d (MPIDR 0x%x)\n", logicalID, physicalID);
++	if (logicalID == ml_get_boot_cpu_number()) {
++		IOService::publishResource("VZCPUBootRegistered", kOSBooleanTrue);
++	}
++	IOLog("VZCPU: before ml_cpu_init_completed (cpus=%u)\n", ml_get_cpu_count());
++	ml_cpu_init_completed();
++	IOLog("VZCPU: after ml_cpu_init_completed\n");
++	IOService::cpusRunning();
++	IOLog("VZCPU: after cpusRunning\n");
++	IOService::publishResource(gIOAllCPUInitializedKey, kOSBooleanTrue);
++	IOLog("VZCPU: after publish gIOAllCPUInitializedKey\n");
++	registerService();
++	IOLog("VZCPU: after registerService\n");
++	return true;
++}
++
++void
++VZCPU::initCPU(__unused bool boot)
++{
++	IOLog("VZCPU: initCPU(boot=%u)\n", boot ? 1u : 0u);
++	setCPUState(kIOCPUStateRunning);
++}
++
++kern_return_t
++VZCPU::startCPU(__unused vm_offset_t start_paddr, __unused vm_offset_t arg_paddr)
++{
++	return KERN_SUCCESS;
++}
++
++void VZCPU::signalCPU(IOCPU *target __unused) { }
++void VZCPU::quiesceCPU(void) { }
++void VZCPU::haltCPU(void) { }
++
++const OSSymbol *
++VZCPU::getCPUName(void)
++{
++	return cpuName;
++}
++
++#endif /* ARM64_BOARD_CONFIG_VZGENERIC */
 diff --git a/iokit/Kernel/arm/VZPlatformExpert.cpp b/iokit/Kernel/arm/VZPlatformExpert.cpp
 new file mode 100644
-index 000000000..b2b00fa07
+index 000000000..e89fee5a7
 --- /dev/null
 +++ b/iokit/Kernel/arm/VZPlatformExpert.cpp
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,88 @@
 +#include <IOKit/IODeviceTreeSupport.h>
 +#include <IOKit/IOLib.h>
 +#include <IOKit/IOPlatformExpert.h>
@@ -77,10 +227,14 @@ index 000000000..b2b00fa07
 +bool
 +VZPlatformExpert::start(IOService *provider)
 +{
++	IOLog("VZPlatformExpert: start begin\n");
 +	bool result = super::start(provider);
++	IOLog("VZPlatformExpert: super start returned %d\n", result);
 +	if (result) {
 +		ml_set_max_cpus(1);
++		IOService::publishResource("IORTC", kOSBooleanTrue);
 +	}
++	IOLog("VZPlatformExpert: start end\n");
 +	return result;
 +}
 +
@@ -132,10 +286,10 @@ index 000000000..b2b00fa07
 +
 +#endif /* ARM64_BOARD_CONFIG_VZGENERIC */
 diff --git a/iokit/KernelConfigTables.cpp b/iokit/KernelConfigTables.cpp
-index 857fff30e..f9d5ed750 100644
+index 857fff30e..0a62ca87f 100644
 --- a/iokit/KernelConfigTables.cpp
 +++ b/iokit/KernelConfigTables.cpp
-@@ -34,7 +34,14 @@
+@@ -34,7 +34,20 @@
  
  const char * gIOKernelConfigTables =
      "("
@@ -147,19 +301,26 @@ index 857fff30e..f9d5ed750 100644
 +    "     'IONameMatch'     = 'device-tree';"
 +    "     'IOProbeScore'    = 1000:32;"
 +    "   },"
++    "   {"
++    "     'IOClass'         = VZCPU;"
++    "     'IOProviderClass' = IOPlatformDevice;"
++    "     'IONameMatch'     = 'apple,vz-cpu';"
++    "     'IOProbeScore'    = 1000:32;"
++    "   },"
 +#elif defined(ARM64_BOARD_CONFIG_BCM2711)
      "   {"
      "     'IOClass'         = BCM2711PlatformExpert;"
      "     'IOProviderClass' = IOPlatformExpertDevice;"
 diff --git a/iokit/conf/files.arm64 b/iokit/conf/files.arm64
-index 2bfc2373a..bc8df7ede 100644
+index 2bfc2373a..eebd432f1 100644
 --- a/iokit/conf/files.arm64
 +++ b/iokit/conf/files.arm64
-@@ -5,6 +5,7 @@ iokit/Kernel/IOPMrootDomain.cpp    					optional iokitcpp
+@@ -5,6 +5,8 @@ iokit/Kernel/IOPMrootDomain.cpp    					optional iokitcpp
  
  # SMP
  iokit/Kernel/arm/AppleARMSMP.cpp    					optional iokitcpp
 +iokit/Kernel/arm/VZPlatformExpert.cpp			optional iokitcpp
++iokit/Kernel/arm/VZCPU.cpp					optional iokitcpp
  iokit/Kernel/arm/BCM2711PlatformExpert.cpp			optional iokitcpp
  iokit/Kernel/arm/BCM2711CPU.cpp					optional iokitcpp
  iokit/Kernel/arm/BCM2711InterruptController.cpp			optional iokitcpp
@@ -229,8 +390,187 @@ index ee8e60d95..abecdd8c0 100644
  ifneq ($(wildcard $(SDKROOT)/usr/local/lib/kernel/platform/libTightbeam.a),)
  XNU_CONFIG_TIGHTBEAM := 1
  TIGHTBEAM_IN_SDK := 1
+diff --git a/osfmk/arm64/arm_vm_init.c b/osfmk/arm64/arm_vm_init.c
+index 756af5216..7c06407ca 100644
+--- a/osfmk/arm64/arm_vm_init.c
++++ b/osfmk/arm64/arm_vm_init.c
+@@ -382,6 +382,9 @@ SECURITY_READ_ONLY_LATE(static boolean_t)               kva_active = FALSE;
+ vm_map_address_t
+ phystokv(pmap_paddr_t pa)
+ {
++	void *ra = __builtin_return_address(0);
++	__asm__ volatile("" :: "r"(ra));
++	if (pa == 0) panic("phystokv pa=0 caller=%p", ra);
+ 
+ 	for (size_t i = 0; (i < PTOV_TABLE_SIZE) && (ptov_table[i].len != 0); i++) {
+ 		if ((pa >= ptov_table[i].pa) && (pa < (ptov_table[i].pa + ptov_table[i].len))) {
+@@ -398,7 +401,6 @@ phystokv(pmap_paddr_t pa)
+ vm_map_address_t
+ phystokv_range(pmap_paddr_t pa, vm_size_t *max_len)
+ {
+-
+ 	vm_size_t len;
+ 	for (size_t i = 0; (i < PTOV_TABLE_SIZE) && (ptov_table[i].len != 0); i++) {
+ 		if ((pa >= ptov_table[i].pa) && (pa < (ptov_table[i].pa + ptov_table[i].len))) {
+diff --git a/osfmk/arm64/machine_routines_vz.c b/osfmk/arm64/machine_routines_vz.c
+new file mode 100644
+index 000000000..6b73a2aa4
+--- /dev/null
++++ b/osfmk/arm64/machine_routines_vz.c
+@@ -0,0 +1,151 @@
++// Minimal VZGenericPlatform GICv3 Group 1 + virtual timer PPI 27 support.
++// Replaces the BCM2711 GICv2 machine_routines file for VZGENERIC.
++#include <arm/rtclock.h>
++#include <arm/cpu_data_internal.h>
++#include <arm/machine_routines.h>
++#include <arm64/proc_reg.h>
++#include <kern/debug.h>
++#include <pexpert/pexpert.h>
++#include <machine/machine_routines.h>
++#include <stdint.h>
++#include <stdbool.h>
++#include <arm64/bcm2711_interrupt.h>
++
++#define VZ_GICD_PA         0x10000000ULL
++#define VZ_GICR_PA         0x10010000ULL
++#define VZ_GICR_SGI_OFF    0x10000ULL
++
++#define GICD_CTLR          0x0000
++#define GICR_WAKER         0x0014
++#define GICR_IGROUPR0      0x0080
++#define GICR_ISENABLER0    0x0100
++#define GICR_ICENABLER0    0x0180
++#define GICR_ICPENDR0      0x0280
++#define GICR_IPRIORITYR    0x0400
++#define GICR_ICFGR1        0x0c04
++
++#define VZ_GIC_TIMER       27u
++#define VZ_GIC_IPI         0u
++#define VZ_GIC_MAX_CPUS    8u
++#define VZ_GIC_MAX_INTIDS  1020u
++
++typedef bool (*bcm2711_irq_dispatch_t)(void *, uint32_t);
++static bcm2711_irq_dispatch_t gic_dispatch;
++static void *gic_dispatch_target;
++static ipi_handler_t gic_ipi_handler;
++static volatile uint8_t *gic_ipi_seen;
++void bcm2711_gic_set_ipi_handler(ipi_handler_t handler);
++static vm_offset_t gicd_va, gicr_va;
++static bool gic_ready;
++
++static inline uint32_t gicd_read(uint32_t off) { return *(volatile uint32_t *)(gicd_va + off); }
++static inline void gicd_write(uint32_t off, uint32_t v) { *(volatile uint32_t *)(gicd_va + off) = v; }
++static inline uint32_t gicr_read(uint32_t off) { return *(volatile uint32_t *)(gicr_va + off); }
++static inline void gicr_write(uint32_t off, uint32_t v) { *(volatile uint32_t *)(gicr_va + off) = v; }
++static inline uint8_t *gicr_byte(uint32_t off) { return (uint8_t *)(gicr_va + off); }
++
++static inline void icc_sre_set(uint64_t v) { __asm__ volatile("msr S3_0_C12_C12_5, %0" :: "r"(v) : "memory"); }
++static inline void icc_pmr_set(uint64_t v) { __asm__ volatile("msr S3_0_C4_C6_0, %0" :: "r"(v) : "memory"); }
++static inline void icc_bpr1_set(uint64_t v) { __asm__ volatile("msr S3_0_C12_C12_3, %0" :: "r"(v) : "memory"); }
++static inline void icc_igrpen1_set(uint64_t v) { __asm__ volatile("msr S3_0_C12_C12_7, %0" :: "r"(v) : "memory"); }
++static inline uint64_t icc_iar1_get(void) { uint64_t v; __asm__ volatile("mrs %0, S3_0_C12_C12_0" : "=r"(v)); return v; }
++static inline void icc_eoir1_set(uint64_t v) { __asm__ volatile("msr S3_0_C12_C12_1, %0" :: "r"(v) : "memory"); }
++
++static void
++vz_gic_handle_irq(__unused void *target, __unused void *refCon,
++    __unused void *nub, __unused int source)
++{
++	uint64_t iar = icc_iar1_get();
++	uint32_t intid = (uint32_t)(iar & 0x3ffu);
++	if (intid == 1023u) {
++		return;
++	}
++	if (intid == VZ_GIC_TIMER) {
++		getCpuDatap()->cpu_decrementer = (uint32_t)-1;
++		rtclock_intr(TRUE);
++	} else if (intid == VZ_GIC_IPI) {
++		if (gic_ipi_seen) {
++			*gic_ipi_seen = 1;
++		}
++		ipi_handler_t h = __atomic_load_n(&gic_ipi_handler, __ATOMIC_ACQUIRE);
++		if (h) {
++			h();
++		}
++	} else if (gic_dispatch) {
++		(void)gic_dispatch(gic_dispatch_target, intid);
++	}
++	__asm__ volatile("dsb sy" ::: "memory");
++	icc_eoir1_set(iar);
++	__asm__ volatile("isb" ::: "memory");
++}
++
++void
++bcm2711_gic_init_cpu(void)
++{
++	if (!gic_ready) {
++		return;
++	}
++	// Per-CPU (single boot CPU) setup: route SGI 0 + virtual timer PPI 27.
++	gicr_write(GICR_IGROUPR0, 0xffffffffu);
++	gicr_write(GICR_ICENABLER0, 0xffffffffu);
++	gicr_write(GICR_ICPENDR0, 0xffffffffu);
++	uint8_t *prio = gicr_byte(GICR_IPRIORITYR);
++	for (int i = 0; i < 32; i++) {
++		prio[i] = 0xa0;
++	}
++	prio[VZ_GIC_TIMER] = 0x60;
++	*(volatile uint32_t *)(gicr_va + GICR_ICFGR1) &= ~(3u << 22); // PPI 27 level
++	gicr_write(GICR_ISENABLER0, (1u << VZ_GIC_IPI) | (1u << VZ_GIC_TIMER));
++	icc_sre_set(1);
++	icc_pmr_set(0xff);
++	icc_bpr1_set(0);
++	icc_igrpen1_set(1);
++	__asm__ volatile("dsb sy\n\tisb" ::: "memory");
++	ml_install_interrupt_handler(NULL, 0, NULL, vz_gic_handle_irq, NULL);
++}
++
++void
++bcm2711_gic_init(vm_offset_t distributor_base, vm_offset_t cpu_interface_base)
++{
++	__unused vm_offset_t unused = cpu_interface_base;
++	if (gic_ready) {
++		bcm2711_gic_init_cpu();
++		return;
++	}
++	gicd_va = ml_io_map(VZ_GICD_PA, 0x10000);
++	gicr_va = ml_io_map(VZ_GICR_PA, 0x20000);
++	if (gicd_va == 0 || gicr_va == 0) {
++		panic("VZ GICv3: cannot map distributor/redistributor");
++	}
++	__unused vm_offset_t db = distributor_base;
++	(void)db;
++	gic_ready = true;
++	uint32_t ctl = gicd_read(GICD_CTLR);
++	gicd_write(GICD_CTLR, ctl | 0x3u);
++	uint32_t waker = gicr_read(GICR_WAKER);
++	gicr_write(GICR_WAKER, waker & ~2u);
++	for (int i = 0; i < 1000000; i++) {
++		if (!(gicr_read(GICR_WAKER) & 4u)) {
++			break;
++		}
++	}
++	__asm__ volatile("dsb sy" ::: "memory");
++	bcm2711_gic_init_cpu();
++}
++
++void bcm2711_gic_send_ipi(uint32_t physical_cpu) { (void)physical_cpu; }
++void bcm2711_gic_set_ipi_handler(ipi_handler_t handler) { __atomic_store_n(&gic_ipi_handler, handler, __ATOMIC_RELEASE); }
++uint32_t bcm2711_gic_ipi_seen_mask(void) { return 0; }
++uint32_t bcm2711_gic_intid_count(void) { return VZ_GIC_MAX_INTIDS; }
++uint32_t bcm2711_gic_current_cpu(void) { return getCpuDatap()->cpu_number; }
++void bcm2711_gic_validate_cpu(void) { }
++void bcm2711_gic_set_dispatch(bcm2711_irq_dispatch_t dispatch, void *target) { gic_dispatch_target = target; __atomic_store_n(&gic_dispatch, dispatch, __ATOMIC_RELEASE); }
++bool bcm2711_gic_configure(const struct bcm2711_irq_spec *spec) { (void)spec; return false; }
++void bcm2711_gic_mask(uint32_t intid) { (void)intid; }
++void bcm2711_gic_unmask(uint32_t intid) { (void)intid; }
++void bcm2711_gic_set_pending(uint32_t intid, bool pending) { (void)intid; (void)pending; }
++bool bcm2711_gic_is_pending(uint32_t intid) { (void)intid; return false; }
++bool bcm2711_gic_is_enabled(uint32_t intid) { (void)intid; return false; }
++
++void ml_enable_monitor(void) {}
++boolean_t ml_device_is_prod_fused(void) { return FALSE; }
 diff --git a/osfmk/conf/files.arm64 b/osfmk/conf/files.arm64
-index d99937e2c..19e088907 100644
+index d99937e2c..b5cde0fde 100644
 --- a/osfmk/conf/files.arm64
 +++ b/osfmk/conf/files.arm64
 @@ -13,12 +13,12 @@ osfmk/arm/pmap/pmap_data.c		optional nos_arm_pmap
@@ -309,7 +649,7 @@ index d99937e2c..19e088907 100644
 -osfmk/arm64/machine_routines_bcm2711.c	optional bcm2711_arm
 +osfmk/arm64/machine_routines_asm.s	optional vzgeneric_arm
 +osfmk/arm/machine_routines_apple.c	optional vzgeneric_arm
-+osfmk/arm64/machine_routines_bcm2711.c	optional vzgeneric_arm
++osfmk/arm64/machine_routines_vz.c	optional vzgeneric_arm
  osfmk/arm64/machine_routines_asm.s	optional bcm2712_arm
  osfmk/arm/machine_routines_apple.c	optional bcm2712_arm
  osfmk/arm64/machine_routines_bcm2712.c	optional bcm2712_arm
@@ -322,6 +662,88 @@ index d99937e2c..19e088907 100644
  osfmk/arm64/pcb.c		optional bcm2712_arm
  osfmk/arm/rtclock.c		standard
  osfmk/arm64/status.c		standard
+diff --git a/osfmk/kern/startup.c b/osfmk/kern/startup.c
+index c77dc7ec4..36b50778e 100644
+--- a/osfmk/kern/startup.c
++++ b/osfmk/kern/startup.c
+@@ -803,7 +803,9 @@ kernel_bootstrap_thread(void)
+ 
+ #ifdef  IOKIT
+ 	kernel_bootstrap_log("PE_init_iokit");
++	kprintf("startup: before PE_init_iokit\n");
+ 	PE_init_iokit();
++	kprintf("startup: after PE_init_iokit\n");
+ #endif
+ 
+ 	assert(ml_get_interrupts_enabled() == FALSE);
+@@ -909,6 +911,7 @@ kernel_bootstrap_thread(void)
+ #ifdef  IOKIT
+ 	kernel_bootstrap_log("PE_lockdown_iokit");
+ 	PE_lockdown_iokit();
++	printf("startup: after PE_lockdown_iokit\n");
+ #endif
+ 	/*
+ 	 * max_cpus must be nailed down by the time PE_lockdown_iokit() finishes,
+@@ -922,14 +925,21 @@ kernel_bootstrap_thread(void)
+ #endif
+ 
+ #if defined(ARM64_BOARD_CONFIG_BCM)
++	kprintf("startup: before bcm_wait_for_all_cpus\n");
+ 	bcm_wait_for_all_cpus();
++	printf("startup: after bcm_wait_for_all_cpus\n");
++	kprintf("startup: after bcm_wait_for_all_cpus\n");
+ #endif
+ 
+ 	/*
+ 	 *	Start the user bootstrap.
+ 	 */
+ #ifdef  MACH_BSD
++	kprintf("startup: before bsd_init\n");
++	printf("startup: before bsd_init\n");
+ 	bsd_init();
++	printf("startup: after bsd_init\n");
++	kprintf("startup: after bsd_init\n");
+ #endif
+ 
+ 
+diff --git a/pexpert/arm/pe_identify_machine.c b/pexpert/arm/pe_identify_machine.c
+index c71842cf9..154fa81b7 100644
+--- a/pexpert/arm/pe_identify_machine.c
++++ b/pexpert/arm/pe_identify_machine.c
+@@ -188,7 +188,7 @@ vm_offset_t     gPicCPUBase;
+ vm_offset_t     gTimerBase;
+ vm_offset_t     gSocPhys;
+ 
+-#if defined(ARM64_BOARD_CONFIG_BCM2711)
++#if defined(ARM64_BOARD_CONFIG_BCM2711) || defined(ARM64_BOARD_CONFIG_VZGENERIC)
+ #include <arm64/bcm2711_interrupt.h>
+ #elif defined(ARM64_BOARD_CONFIG_BCM2712)
+ #include <arm64/bcm2712_interrupt.h>
+@@ -259,7 +259,7 @@ pe_arm_init_interrupts(void *args)
+ 		if (!pe_arm_map_interrupt_controller()) {
+ 			return 0;
+ 		}
+-#if defined(ARM64_BOARD_CONFIG_BCM2711)
++#if defined(ARM64_BOARD_CONFIG_BCM2711) || defined(ARM64_BOARD_CONFIG_VZGENERIC)
+ 		bcm2711_gic_init(gPicBase, gPicCPUBase);
+ #elif defined(ARM64_BOARD_CONFIG_BCM2712)
+ 		bcm2712_gic_init(gPicBase, gPicCPUBase);
+diff --git a/pexpert/arm/pe_init.c b/pexpert/arm/pe_init.c
+index db1c4a020..9a6f8cb2b 100644
+--- a/pexpert/arm/pe_init.c
++++ b/pexpert/arm/pe_init.c
+@@ -401,8 +401,11 @@ PE_init_iokit(void)
+ #endif
+ 	}
+ 
++	printf("PE_init_iokit: before InitIOKit\n");
+ 	InitIOKit(PE_state.deviceTreeHead);
++	printf("PE_init_iokit: before ConfigureIOKit\n");
+ 	ConfigureIOKit();
++	printf("PE_init_iokit: after ConfigureIOKit\n");
+ }
+ 
+ void
 diff --git a/pexpert/arm/pe_serial.c b/pexpert/arm/pe_serial.c
 index a84808035..f1aed0b3e 100644
 --- a/pexpert/arm/pe_serial.c

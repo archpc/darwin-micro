@@ -290,13 +290,12 @@ static UINT32 build_dt(UINT64 dt_pa, UINT64 base, UINT64 virt_base,
     dt_u64p(&d, "dram-size", 512ULL * 1024 * 1024);
     dt_seed(&d, "random-seed");
     dt_str(&d, "entropy-source", "none");
-    dt_node(&d, 2, 0);
+    dt_node(&d, 1, 0);
     dt_str(&d, "name", "memory-map");
-    dt_u64pair(&d, "RAMDisk", 0, 0);
     // cpus
-    dt_node(&d, 1, 2);
+    dt_node(&d, 1, 1);
     dt_str(&d, "name", "cpus");
-    for (int cpu = 0; cpu < 2; cpu++) {
+    for (int cpu = 0; cpu < 1; cpu++) {
         dt_node(&d, 12, 0);
         dt_str(&d, "name", cpu == 0 ? "cpu0" : "cpu1");
         dt_str(&d, "device_type", "cpu");
@@ -312,10 +311,15 @@ static UINT32 build_dt(UINT64 dt_pa, UINT64 base, UINT64 virt_base,
         dt_u32p(&d, "clock-frequency", 2500000000U);
     }
     // arm-io + serial
-    dt_node(&d, 3, 1);
+    dt_node(&d, 3, 2);
     dt_str(&d, "name", "arm-io");
     dt_str(&d, "device_type", "soc");
     dt_u64pair(&d, "ranges", 0, 0x10000000ULL);
+    dt_node(&d, 4, 0);
+    dt_str(&d, "name", "gic");
+    dt_str(&d, "interrupt-controller", "master");
+    dt_u64pair(&d, "reg", 0, 0x20000);
+    dt_u64pair(&d, "cpu-reg", 0x10000, 0x20000);
     dt_node(&d, 9, 0);
     dt_str(&d, "name", "vzconsole");
     dt_str(&d, "compatible", "vz,virtio-console");
