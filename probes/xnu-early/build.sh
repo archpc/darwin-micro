@@ -2,7 +2,7 @@
 # Build the VZ EFI loader and an ESP image with a Mach-O XNU kernel.
 set -eu
 cd "$(dirname -- "$0")"
-KERNEL=${KERNEL:-/Users/sein/Code/darwin-micro-work/xnu/BUILD/obj/DEVELOPMENT_ARM64_BCM2711/kernel.development.bcm2711}
+KERNEL=${KERNEL:-/Users/sein/Code/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric}
 ROOT_IMAGE=${ROOT_IMAGE:-/Users/sein/Code/darwin-micro-work/build/root/console.hfs}
 [ -f "$KERNEL" ] || { echo "missing kernel: $KERNEL" >&2; exit 1; }
 mkdir -p build
