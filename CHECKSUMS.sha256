@@ -17,3 +17,6 @@ ff6c569e4f616b0111fd731bda88f224f2c4147d3c02aa91e08a06e556341101  probes/efi-con
 
 # VZ GICv3 Group 1 + virtual timer PPI 27 EFI probe.
 10b3af0010b71f6c3fc4655d49b249303f2e74c6940a4d133477310c53a9b8f9  probes/efi-irq/build/BOOTAA64.EFI
+
+# VZ EFI-loader -> XNU entry boundary probe loader.
+ab392949367bae1feb805d10f6317c8ce9fc3ceada606874007c7c4c7ad0b7bd  probes/xnu-early/build/BOOTAA64.EFI
