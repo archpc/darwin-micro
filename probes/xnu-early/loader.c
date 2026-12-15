@@ -493,9 +493,10 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     logmsg("read ok\n"); loghex(ksize);
     kf->Close(kf);
 
-    // 2. Reserve a 64 MiB destination window, 16 MiB aligned.
+    // 2. Reserve an 80 MiB destination window so the 16 MiB-aligned base
+    // still has 64 MiB of usable space for kernel + root ramdisk.
     EFI_PHYSICAL_ADDRESS dest = 0;
-    if (alloc_pages(0, 1, 16384, &dest) != 0 || !dest) { logmsg("fail alloc dest\n"); return 7; }
+    if (alloc_pages(0, 1, 20480, &dest) != 0 || !dest) { logmsg("fail alloc dest\n"); return 7; }
     logmsg("dest alloc\n"); loghex(dest);
     UINT64 base = ((UINT64)dest + 0xffffffULL) & ~0xffffffULL;
     UINT64 ram_end = 0x70000000ULL + 512ULL * 1024 * 1024;
@@ -506,11 +507,11 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
         EFI_FILE_PROTOCOL_PREFIX *rf = 0;
         static const CHAR16 rpath[] = L"\\EFI\\BOOT\\ROOT.HFS";
         if (root->Open(root, (void **)&rf, (CHAR16 *)rpath, 1, 0) == 0 && rf) {
-            UINTN rsize = 16 * 1024 * 1024;
+            UINTN rsize = 32 * 1024 * 1024;
             if (rf->Read(rf, &rsize, (void *)(UINTN)root_pa) == 0) {
                 root_len = rsize;
                 logmsg("root image "); loghex(root_len);
-            }
+            } else { logmsg("fail root read\n"); }
             rf->Close(rf);
         } else {
             logmsg("no root image\n");
