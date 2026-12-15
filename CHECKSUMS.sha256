@@ -14,3 +14,6 @@ c45e677102f1ababa36c3727978164337c3aac1eeba71b01469d307d4dd40c90  swift-DEVELOPM
 
 # VZ virtio-console + timer/PSCI EFI probe payload (probes/efi-console/build.sh).
 ff6c569e4f616b0111fd731bda88f224f2c4147d3c02aa91e08a06e556341101  probes/efi-console/build/BOOTAA64.EFI
+
+# VZ GICv3 Group 1 + virtual timer PPI 27 EFI probe.
+b7931a79c5a582b1058ac8ce879026764c779af832ce845c27bdfef5e3a58f53  probes/efi-irq/build/BOOTAA64.EFI

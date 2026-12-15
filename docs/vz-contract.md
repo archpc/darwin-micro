@@ -58,3 +58,14 @@ Trace captured over virtio-console from `BOOTAA64.EFI` under VZGenericPlatform:
   with correct MPIDR/affinity arguments, do not treat as CPU OFF/ON.
 - Virtio console: dev features `0x30000000/0x5`, FEATURES_OK `0x0b`,
   num_queues=4, queue size 256, notify_off=1, DRIVER_OK `0x0f`, TX used_idx=1.
+
+## GICv3 / timer IRQ probe result (2026-12-15)
+
+`probes/efi-irq` (same EFI console + PCI probe, plus exception setup):
+
+- `ICC_SRE_EL1` reads back `0x7`; `GICD_CTLR` `0x52 -> 0x53`.
+- GICR WAKER ChildrenAsleep clears; `GICR_ISENABLER0 = 0x08000000` (PPI 27 only).
+- With `CNTV_TVAL_EL0=2400000` (100 ms at 24 MHz) and Group 1 IRQ unmasked, the
+  EL1 vector handler receives INTID `0x1b` (27), count 1.
+- Disabling CNTP timer before arming was required to stop UEFI's own physical
+  timer (PPI 30) from firing first.
