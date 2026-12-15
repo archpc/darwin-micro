@@ -1,0 +1,11 @@
+abstract = "Experimental Darwin/mu runtime plugin"
+author = "Darwin/mu"
+version = 0.1
+
+[servicesConfig]
+loadAtBoot = false
+runAtLoad = false
+defaultArguments = []
+
+[[servicesConfig.services]]
+type = "runtime"
