@@ -1,0 +1,148 @@
+{
+  "release": "macOS 26.4",
+  "manifest": "https://github.com/apple-oss-distributions/distribution-macOS/blob/9c3c91eadd7417bc51c2d6c7bdaf8ce7dd902101/release.json",
+  "manifest_file": "apple-release.json",
+  "manifest_sha256": "ac388322fa0b514cb84f1afd095163135620d328466c1db99d6bfc36fee43ff6",
+  "projects": [
+    {
+      "project": "AvailabilityVersions",
+      "tag": "AvailabilityVersions-157.2",
+      "commit": "149b1777f3e8c2133042d8e188f72e3adf6a7110"
+    },
+    {
+      "project": "Libc",
+      "tag": "Libc-1752.100.10",
+      "commit": "71bbe350ab79eef58113991d817ccc6165061a64"
+    },
+    {
+      "project": "Libsystem",
+      "tag": "Libsystem-1356",
+      "commit": "c23b51183e46e613375dc7639fb4bf11fbf59ba8"
+    },
+    {
+      "project": "dyld",
+      "tag": "dyld-1376.6",
+      "commit": "e9da5ae571b4191dcdbcfd827363f19847c84561"
+    },
+    {
+      "project": "hfs",
+      "tag": "hfs-715.100.10",
+      "commit": "d1bac2f062e6e9c0dfcce302d9aacb10173d0eea"
+    },
+    {
+      "project": "libclosure",
+      "tag": "libclosure-96",
+      "commit": "3668b0837f47be3cc1c404fb5e360f4ff178ca13"
+    },
+    {
+      "project": "libdispatch",
+      "tag": "libdispatch-1542.100.32",
+      "commit": "701f4d1a24ae9c6863901bbbb22624b7d1b87321"
+    },
+    {
+      "project": "libmalloc",
+      "tag": "libmalloc-812.100.31",
+      "commit": "c49dafa25f1efe8607701ae6014a663ad2ee437f"
+    },
+    {
+      "project": "libplatform",
+      "tag": "libplatform-375.100.10",
+      "commit": "2512ffd8bb5c6caff3c8ea83331ab8a0adc820c3"
+    },
+    {
+      "project": "libpthread",
+      "tag": "libpthread-539.100.4",
+      "commit": "1f4f5265b319111142f1bf3a27d4484ef5a98314"
+    },
+    {
+      "project": "xnu",
+      "tag": "xnu-12377.101.15",
+      "commit": "5c306bec31e314fa4d8bbdafb2f6f5a6b7e7b291"
+    },
+    {
+      "project": "shell_cmds",
+      "tag": "shell_cmds-329",
+      "commit": "298787009e5432c5e4c378a077f98267077e3495"
+    },
+    {
+      "project": "Libinfo",
+      "tag": "Libinfo-600",
+      "commit": "39b70c515baee5b609e7e91693edbd934b6845a1"
+    },
+    {
+      "project": "zsh",
+      "tag": "zsh-118",
+      "commit": "666e91a595af505ef61d5f9b87df7a014a4937c6"
+    },
+    {
+      "project": "ncurses",
+      "tag": "ncurses-79",
+      "commit": "1d2f7b26157890a542d967be0d1236e7a97f8f5b"
+    },
+    {
+      "project": "file_cmds",
+      "tag": "file_cmds-479",
+      "commit": "659a8a301e2acf0343f8b8673a154a2ca4d07084"
+    },
+    {
+      "project": "text_cmds",
+      "tag": "text_cmds-199",
+      "commit": "592aaf8a50aa5810ee8183df20f0ba48bb23aa7e"
+    },
+    {
+      "project": "less",
+      "tag": "less-50",
+      "commit": "7e433f3600da2e29d802e3a791a04843485fdd87"
+    },
+    {
+      "project": "vim",
+      "tag": "vim-167",
+      "commit": "d38ae1b4db1eef337df2578c5a8930f295367cf5"
+    },
+    {
+      "project": "libutil",
+      "tag": "libutil-73",
+      "commit": "0f4264d617b0a94d8905521fa444e2aa215f0a4d"
+    },
+    {
+      "project": "adv_cmds",
+      "tag": "adv_cmds-237",
+      "commit": "6bed8737a34dbb54782a18f47dccf933a9967a12"
+    }
+  ],
+  "deferred_projects": [
+    {
+      "project": "expat",
+      "tag": "expat-45",
+      "commit": "7e3db8d338fc840348119d3a877eef2e7b41928b"
+    }
+  ],
+  "build_support": [
+    {
+      "project": "CoreOSMakefiles",
+      "tag": "CoreOSMakefiles-79",
+      "commit": "dd036d45463d8da87347347c01337b385f12c61c",
+      "note": "Legacy Xcode configuration helper; absent from the macOS 26.4 release manifest."
+    }
+  ],
+  "external_projects": [
+    {
+      "project": "bearssl",
+      "commit": "7bea48e5e850ab4cafbe68d3765cdaba13a86d6f",
+      "note": "Explicit standalone digest provider, not an Apple release component."
+    },
+    {
+      "project": "openlibm",
+      "commit": "9fbeafcd4f1b6ef6aa3946c1c8faead50f38a94d",
+      "note": "v0.8.7 portable math routines for the standalone userspace runtime."
+    }
+  ],
+  "retired_projects": [
+    {
+      "project": "launchd",
+      "tag": "launchd-258.25",
+      "commit": "613b191503acf5c7feb576ac25d3952091a60d40",
+      "note": "Retained source history; replaced by script-driven init and excluded from active builds."
+    }
+  ]
+}
