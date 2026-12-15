@@ -1,0 +1,11 @@
+# Pinned acquisition inputs. Verify with: shasum -a 256 -c CHECKSUMS.sha256
+# (files live outside the repository; paths are recorded for provenance)
+
+# Historical, removed before the VZGenericPlatform pivot; kept for provenance only.
+90ed319cd1ba6e23d1eefcee89fa1b10743f4cf60b85208ae52aa9f45543c7aa  Kernel_Debug_Kit_26.5_build_25F71.dmg
+
+# Swift development toolchain used by the retired Embedded Swift BCM2711 loader.
+c45e677102f1ababa36c3727978164337c3aac1eeba71b01469d307d4dd40c90  swift-DEVELOPMENT-SNAPSHOT-2026-08-30-a-osx.pkg
+
+# First VZ EFI probe payload (rebuilt by probes/efi-hello/build.sh).
+9575096e7c2cf2c04ec3b7deb82435ec1b38ee364a381e0c88bc7d7a8bf8b63c  probes/efi-hello/build/BOOTAA64.EFI

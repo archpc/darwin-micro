@@ -1,0 +1,18 @@
+# Local toolchains and vendor downloads: fetched/recreated, never committed.
+toolchain/
+*.dmg
+*.pkg
+*.tar.xz
+
+# Build output and probe state.
+build/
+build-*.log
+*.log
+.DS_Store
+vars.bin
+*.img
+!probes/**/build.sh
+
+# Compiled host binaries and EFI payloads.
+/host/vzprobe/vzprobe
+probes/**/build/

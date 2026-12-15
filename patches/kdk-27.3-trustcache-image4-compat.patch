@@ -1,0 +1,12 @@
+--- a/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/platform/TrustCache/Image4.h
++++ b/System/Library/Frameworks/Kernel.framework/Versions/A/PrivateHeaders/platform/TrustCache/Image4.h
+@@ -98,7 +98,8 @@
+  * not to support it. In either case, we don't have access to the header files, so we create
+  * dummy abstract versions of the required types.
+  */
+-typedef uint8_t Img4Runtime_t;
++#include <img4/firmware.h>
++typedef img4_runtime_t Img4Runtime_t;
+ typedef uint8_t TCImage4StaticBuffer_t;
+ typedef uint32_t TCImage4PayloadType_t;
+ typedef uint16_t TCImage4ContextType_t;

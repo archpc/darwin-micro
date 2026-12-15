@@ -1,0 +1,58 @@
+diff --git a/support/console-build.py b/support/console-build.py
+index 9ae0c57..8ff4ac2 100644
+--- a/support/console-build.py
++++ b/support/console-build.py
+@@ -2,6 +2,7 @@
+ """Build the script-driven init and release-matched console shell."""
+ import argparse
+ import json
++import os
+ from pathlib import Path
+ import subprocess
+ 
+@@ -9,7 +10,7 @@ OBJECTS = {}
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ BUILD = ROOT / 'build/console'
+-SDK = Path('/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk')
++SDK = Path(os.environ.get('DARWIN_SDK', '/Library/Developer/CommandLineTools/SDKs/MacOSX27.3.sdk'))
+ SH = ROOT / 'shell_cmds/sh'
+ COMMANDS = json.loads((ROOT / 'support/shell-commands.json').read_text())
+ 
+diff --git a/support/runtime.mk b/support/runtime.mk
+index 9f1baa6..5678340 100644
+--- a/support/runtime.mk
++++ b/support/runtime.mk
+@@ -93,7 +93,8 @@ libdyld: headers
+ 	xcodebuild -project $(PROJECT_DIR)/dyld/dyld.xcodeproj -target libdyld.dylib \
+ 	    -configuration Release $(XCODE_SETTINGS) RC_ProjectSourceVersion=$(RUNTIME_DYLD_VERSION) \
+ 	    DYLD_ARM64_FEATURES= MACH_O_TYPE=staticlib OTHER_LDFLAGS= \
+-	    OTHER_CFLAGS='$$(inherited) $(RUNTIME_FLAGS) -DDYLD_NO_VPROC=1 -DPRIVATE -I$(PROJECT_DIR)/xnu/osfmk -I$(PROJECT_DIR)/dyld/mach_o'
++	    OTHER_CFLAGS='$$(inherited) $(RUNTIME_FLAGS) -DDYLD_NO_VPROC=1 -DPRIVATE -I$(PROJECT_DIR)/dyld/include -I$(PROJECT_DIR)/xnu/osfmk -I$(PROJECT_DIR)/dyld/mach_o' \
++	    OTHER_CPLUSPLUSFLAGS='$$(inherited) -include $(PROJECT_DIR)/dyld/include/mach-o/dyld.h'
+ 
+ libsyscall-full: RUNTIME = libsyscall-full
+ libsyscall-full: headers
+@@ -122,7 +123,8 @@ dyld: headers
+ 	xcodebuild -project $(PROJECT_DIR)/dyld/dyld.xcodeproj -target dyld \
+ 	    -configuration Release $(XCODE_SETTINGS) RC_ProjectSourceVersion=$(RUNTIME_DYLD_VERSION) \
+ 	    DYLD_ARM64_FEATURES= RUNTIME_DYLD_ARCHIVE_DIR=$(PROJECT_DIR)/build/dyld-libs \
+-	    OTHER_CFLAGS='$$(inherited) $(RUNTIME_FLAGS) -DDYLD_NO_AMFI=1 -DDYLD_NO_SANDBOX=1 -DDYLD_USE_BEARSSL=1 -I$(PROJECT_DIR)/bearssl/inc -DPRIVATE -I$(PROJECT_DIR)/xnu/osfmk'
++	    OTHER_CFLAGS='$$(inherited) $(RUNTIME_FLAGS) -DDYLD_NO_AMFI=1 -DDYLD_NO_SANDBOX=1 -DDYLD_USE_BEARSSL=1 -I$(PROJECT_DIR)/bearssl/inc -DPRIVATE -I$(PROJECT_DIR)/dyld/include -I$(PROJECT_DIR)/xnu/osfmk' \
++	    OTHER_CPLUSPLUSFLAGS='$$(inherited) -include $(PROJECT_DIR)/dyld/include/mach-o/dyld.h'
+ 
+ dyld-archives:
+ 	$(MAKE) -f $(PROJECT_DIR)/support/runtime.mk libsyscall
+diff --git a/support/session-build.py b/support/session-build.py
+index 41bb517..1fa578e 100644
+--- a/support/session-build.py
++++ b/support/session-build.py
+@@ -8,7 +8,7 @@ import subprocess
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ BUILD = ROOT / 'build/session'
+-SDK = '/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk'
++SDK = os.environ.get('DARWIN_SDK', '/Library/Developer/CommandLineTools/SDKs/MacOSX27.3.sdk')
+ FLAGS = f'-Os -mcpu=cortex-a72 -fno-stack-check -mmacosx-version-min=26.4 -isysroot {SDK} -include {ROOT}/support/runtime-compat.h -DTARGET_OS_EXCLAVEKIT=0'
+ ENV = {**os.environ, 'CC': 'xcrun clang', 'CFLAGS': FLAGS}
+ BUILD.mkdir(parents=True, exist_ok=True)
