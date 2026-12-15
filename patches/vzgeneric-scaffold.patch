@@ -68,10 +68,10 @@ index be2a1ec45..463ceebf0 100644
  int
 diff --git a/config/MASTER.arm64.vzgeneric b/config/MASTER.arm64.vzgeneric
 new file mode 100644
-index 000000000..8f11f43e8
+index 000000000..d179fd2f4
 --- /dev/null
 +++ b/config/MASTER.arm64.vzgeneric
-@@ -0,0 +1,37 @@
+@@ -0,0 +1,40 @@
 +#
 +# VZGENERIC standalone Darwin configuration (Apple Virtualization.framework).
 +#
@@ -109,6 +109,9 @@ index 000000000..8f11f43e8
 +makeoptions     OSFMK_MACHINE = "arm64"        # <mach>
 +
 +options         VZGENERIC_ARM
++
++options         pty
++options         ptmx
 diff --git a/iokit/Kernel/IOStartIOKit.cpp b/iokit/Kernel/IOStartIOKit.cpp
 index 95553a027..7b85cf08c 100644
 --- a/iokit/Kernel/IOStartIOKit.cpp
