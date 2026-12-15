@@ -3,6 +3,7 @@
 set -eu
 cd "$(dirname -- "$0")"
 KERNEL=${KERNEL:-/Users/sein/Code/darwin-micro-work/xnu/BUILD/obj/DEVELOPMENT_ARM64_BCM2711/kernel.development.bcm2711}
+ROOT_IMAGE=${ROOT_IMAGE:-/Users/sein/Code/darwin-micro-work/build/root/console.hfs}
 [ -f "$KERNEL" ] || { echo "missing kernel: $KERNEL" >&2; exit 1; }
 mkdir -p build
 clang -target aarch64-unknown-windows -ffreestanding -fno-stack-protector \
@@ -19,6 +20,7 @@ VOL=/Volumes/EFI
 mkdir -p "$VOL/EFI/BOOT"
 COPYFILE_DISABLE=1 cp build/BOOTAA64.EFI "$VOL/EFI/BOOT/BOOTAA64.EFI"
 COPYFILE_DISABLE=1 cp "$KERNEL" "$VOL/EFI/BOOT/KERNEL.MACHO"
+if [ -f "$ROOT_IMAGE" ]; then COPYFILE_DISABLE=1 cp "$ROOT_IMAGE" "$VOL/EFI/BOOT/ROOT.HFS"; fi
 rm -f "$VOL/EFI/BOOT/._"*
 sync
 diskutil unmount "$VOL" >/dev/null 2>&1 || true

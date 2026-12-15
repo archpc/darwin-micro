@@ -277,7 +277,7 @@ static void dt_u64pair(struct dt *d, const char *name, UINT64 a, UINT64 b) { dt_
 static void dt_seed(struct dt *d, const char *name) { dt_prop_hdr(d, name, 256); for (int i = 0; i < 256; i++) d->base[d->off++] = (UINT8)(i * 37 + 11); }
 
 static UINT32 build_dt(UINT64 dt_pa, UINT64 base, UINT64 virt_base,
-    UINT64 ring_pa, UINT64 avail_pa, UINT64 used_pa, UINT64 txbuf_pa, UINT64 notify_abs)
+    UINT64 ring_pa, UINT64 avail_pa, UINT64 used_pa, UINT64 txbuf_pa, UINT64 notify_abs, UINT64 root_pa, UINT64 root_len)
 {
     struct dt d; d.base = (UINT8 *)(UINTN)dt_pa; d.off = 0;
     dt_node(&d, 1, 4);
@@ -290,8 +290,9 @@ static UINT32 build_dt(UINT64 dt_pa, UINT64 base, UINT64 virt_base,
     dt_u64p(&d, "dram-size", 512ULL * 1024 * 1024);
     dt_seed(&d, "random-seed");
     dt_str(&d, "entropy-source", "none");
-    dt_node(&d, 1, 0);
+    dt_node(&d, 2, 0);
     dt_str(&d, "name", "memory-map");
+    dt_u64pair(&d, "RAMDisk", root_pa, root_len);
     // cpus
     dt_node(&d, 1, 1);
     dt_str(&d, "name", "cpus");
@@ -460,7 +461,6 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     if (kf->Read(kf, &ksize, (void *)(UINTN)src) != 0) { logmsg("fail read\n"); return 6; }
     logmsg("read ok\n"); loghex(ksize);
     kf->Close(kf);
-    root->Close(root);
 
     // 2. Reserve a 64 MiB destination window, 16 MiB aligned.
     EFI_PHYSICAL_ADDRESS dest = 0;
@@ -468,6 +468,24 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     logmsg("dest alloc\n"); loghex(dest);
     UINT64 base = ((UINT64)dest + 0xffffffULL) & ~0xffffffULL;
     UINT64 ram_end = 0x70000000ULL + 512ULL * 1024 * 1024;
+    // Optional ramdisk root image (HFS+) copied into the identity window.
+    UINT64 root_pa = base + 0x2000000ULL;
+    UINTN root_len = 0;
+    {
+        EFI_FILE_PROTOCOL_PREFIX *rf = 0;
+        static const CHAR16 rpath[] = L"\\EFI\\BOOT\\ROOT.HFS";
+        if (root->Open(root, (void **)&rf, (CHAR16 *)rpath, 1, 0) == 0 && rf) {
+            UINTN rsize = 16 * 1024 * 1024;
+            if (rf->Read(rf, &rsize, (void *)(UINTN)root_pa) == 0) {
+                root_len = rsize;
+                logmsg("root image "); loghex(root_len);
+            }
+            rf->Close(rf);
+        } else {
+            logmsg("no root image\n");
+        }
+    }
+    root->Close(root);
 
     // 3. Prepare prearmed virtio-console state inside the destination window.
     UINT64 boot_args_pa = base + 0x1000000ULL;
@@ -519,11 +537,11 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     wr64(ba, 24, ram_end - k.phys_base);
     wr64(ba, 32, base + 0x1100000ULL);
     UINT32 dt_len = build_dt(dt_pa, base, k.virt_base, ring_pa, ring_pa + 256,
-        ring_pa + USED_OFF, txbuf_pa, notify_abs);
+        ring_pa + USED_OFF, txbuf_pa, notify_abs, root_pa, (UINT64)root_len);
     wr64(ba, 96, k.virt_base + (dt_pa - base));
     wr32(ba, 104, dt_len);
     logmsg("dt built "); loghex(dt_len);
-    const char cmd[] = "debug=0x8 serial=3 -noprogress";
+    const char cmd[] = "debug=0x8 serial=3 -noprogress rd=md0";
     for (unsigned i = 0; i < sizeof(cmd); i++) ba[108 + i] = (UINT8)cmd[i];
     wr64(ba, 1144, ram_end - k.phys_base);
 
@@ -542,6 +560,7 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     clean_range((UINT64)li->ImageBase, (UINT64)li->ImageBase + li->ImageSize);
     clean_range(base + 0x4000ULL, k.phys_end);
     clean_range(base + 0x1000000ULL, base + 0x1060000ULL);
+    if (root_len) clean_range(root_pa, root_pa + root_len);
     __asm__ volatile("dsb sy\nic iallu\nisb" ::: "memory");
     jump_to_kernel(k.entry, boot_args_pa, early_pa);
     for (;;) { }
