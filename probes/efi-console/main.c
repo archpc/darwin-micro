@@ -86,7 +86,7 @@ static EFI_GUID pci_io_guid = {
 };
 
 static EFI_SYSTEM_TABLE *g_st;
-static char g_log[2048];
+static char g_log[2048] __attribute__((aligned(16)));
 static unsigned g_log_len;
 
 static void append(const char *s)
@@ -131,7 +131,6 @@ static void checkpoint_val(const char *prefix, UINT64 v)
 #define USED_OFF 292
 static unsigned char g_ring[4096] __attribute__((aligned(4096)));
 static unsigned char g_ring_rx[4096] __attribute__((aligned(4096)));
-static char g_tx[64] __attribute__((aligned(16)));
 
 struct vring_desc { UINT64 addr; UINT32 len; UINT16 flags; UINT16 next; };
 struct vring_avail { UINT16 flags; UINT16 idx; UINT16 ring[QN]; };
@@ -301,7 +300,7 @@ static int setup_and_send(ConsoleDev *d)
     struct vring_desc *desc = (struct vring_desc *)g_ring;
     struct vring_avail *avail = (struct vring_avail *)(g_ring + 256);
     struct vring_used *used = (struct vring_used *)(g_ring + USED_OFF);
-    desc[0].addr = (UINT64)(UINTN)g_tx;
+    desc[0].addr = (UINT64)(UINTN)g_log;
     desc[0].len = 0;
     desc[0].flags = 0;
     desc[0].next = 0;
@@ -318,9 +317,7 @@ static int setup_and_send(ConsoleDev *d)
     status = mmio_read8(io, cb, co + 0x14);
     checkpoint_val("driver_ok_status=", status);
 
-    const char *msg = "DARWIN-MU-VZ-CONSOLE-OK\r\n";
-    unsigned len = 0;
-    while (msg[len]) { g_tx[len] = msg[len]; len++; }
+    unsigned len = g_log_len;
     desc[0].len = len;
     avail->ring[0] = 0;
     __asm__ volatile("dmb ishst" ::: "memory");
@@ -354,6 +351,35 @@ static int setup_and_send(ConsoleDev *d)
     return used_idx != 0;
 }
 
+
+static UINT64 read_sysreg_cntfrq(void)
+{
+    UINT64 v;
+    __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(v));
+    return v;
+}
+static UINT64 read_sysreg_cntvct(void)
+{
+    UINT64 v;
+    __asm__ volatile("mrs %0, cntvct_el0" : "=r"(v));
+    return v;
+}
+static UINT64 read_current_el(void)
+{
+    UINT64 v;
+    __asm__ volatile("mrs %0, CurrentEL" : "=r"(v));
+    return (v >> 2) & 3;
+}
+static UINT64 hvc_call(UINT64 fn, UINT64 a1, UINT64 a2, UINT64 a3)
+{
+    register UINT64 x0 __asm__("x0") = fn;
+    register UINT64 x1 __asm__("x1") = a1;
+    register UINT64 x2 __asm__("x2") = a2;
+    register UINT64 x3 __asm__("x3") = a3;
+    __asm__ volatile("hvc #0" : "+r"(x0) : "r"(x1), "r"(x2), "r"(x3) : "memory");
+    return x0;
+}
+
 EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
 {
     (void)ImageHandle;
@@ -369,6 +395,17 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     dev.notify_bar = 0; dev.notify_off = 0; dev.notify_mult = 0;
     dev.device_bar = 0; dev.device_off = 0; dev.io = 0;
     if (!find_console(&dev)) { checkpoint("probe abort: no console"); return 2; }
+    checkpoint_val("current_el=", read_current_el());
+    UINT64 frq = read_sysreg_cntfrq();
+    UINT64 t1 = read_sysreg_cntvct();
+    for (volatile int i = 0; i < 1000000; i++) { }
+    UINT64 t2 = read_sysreg_cntvct();
+    checkpoint_val("cntfrq_el0=", frq);
+    checkpoint_val("cntvct_delta=", t2 - t1);
+    UINT64 psci_ver = hvc_call(0x84000000ULL, 0, 0, 0);
+    checkpoint_val("psci_version=", psci_ver);
+    UINT64 aff1 = hvc_call(0x84000004ULL, 1, 0, 0);
+    checkpoint_val("psci_affinity_info_cpu1=", aff1);
     if (!setup_and_send(&dev)) checkpoint("probe abort: tx not consumed");
     else checkpoint("DARWIN-MU-VZ-CONSOLE-TX-COMPLETE");
     if (SystemTable->RuntimeServices && SystemTable->RuntimeServices->ResetSystem) {

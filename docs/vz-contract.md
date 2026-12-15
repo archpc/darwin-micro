@@ -47,3 +47,14 @@ FreeBSD-vz, cloud-boot) plus local probes.
   `IOVirtIOTransport`/`PDArmPCI` logic for virtio-pci and ECAM.
 - EFI loader synthesizes Apple device tree and `boot_args`; kernel console via
   virtio-console.
+
+## Local EFI probe results (2026-12-15)
+
+Trace captured over virtio-console from `BOOTAA64.EFI` under VZGenericPlatform:
+
+- `CurrentEL=1`, `CNTFRQ_EL0=0x16e3600` (24 MHz), `CNTVCT_EL0` advances.
+- `PSCI_VERSION` over HVC returns `0x00010001` (PSCI 1.1).
+- `PSCI_AFFINITY_INFO(cpu1)` returned `0xffffffff` (-1); needs investigation
+  with correct MPIDR/affinity arguments, do not treat as CPU OFF/ON.
+- Virtio console: dev features `0x30000000/0x5`, FEATURES_OK `0x0b`,
+  num_queues=4, queue size 256, notify_off=1, DRIVER_OK `0x0f`, TX used_idx=1.
