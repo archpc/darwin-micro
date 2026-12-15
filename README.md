@@ -2,46 +2,74 @@
 
 Minimal, source-built ARM64 Darwin distribution targeting **Apple
 Virtualization.framework** (`VZGenericPlatformConfiguration` +
-`VZEFIBootLoader`) and eventual native Apple Container integration.
+`VZEFIBootLoader`) with tmux as the primary userspace interface and an
+isolated experimental path toward native Apple Container integration.
 
-Standing constraints:
+## Standing constraints
 
-- Apple-native, hardware-assisted virtualization only. No QEMU, no BCM2711 /
-  Raspberry Pi target, no software CPU emulation, no alternate hypervisor.
+- Apple-native, hardware-assisted virtualization only. No QEMU, no
+  Raspberry Pi/BCM2711 target, no software CPU emulation, no alternative
+  hypervisor or runtime.
 - Retain Honk's macOS 27.3 SDK, Xcode 27.3 and KDK 27.3.
-- `toolchain/` is local-only and gitignored. Acquisition scripts, checksums and
-  patches are committed.
-- Experimental VZ work stays separate from any installed Apple Container runtime.
+- `toolchain/` is local-only and gitignored. Acquisition scripts, checksums,
+  patches and verified evidence are committed.
+- Experimental Apple Container work stays separate from the installed runtime.
 
-## Status (working EFI console probe)
+## Verified baseline
 
-- `probes/efi-hello`: minimal EFI app; proved EFI handoff and arbitrary payload
-  execution via `DARWIN-MU-EFI-PROBE-OK` in the host EFI variable store.
-- `probes/efi-console`: walks `EFI_PCI_IO` handles, finds modern virtio-console
-  `1af4:1043`, negotiates `VIRTIO_F_VERSION_1`, programs TX queue 1, transmits.
-  Host `vzprobe` serial log shows `DARWIN-MU-VZ-CONSOLE-OK`; EFI variable trace
-  records `driver_ok_status=0x0f`, `used_idx=1`.
-- VZ has no PL011; UEFI `ConOut` is not the serial port. Console is
-  virtio-console PCI only. See `docs/vz-contract.md`.
+- Source-built XNU (`VZGENERIC`) boots via `VZGenericPlatform` +
+  `VZEFIBootLoader` to a writable 16 MiB HFS+ RAM root, launchd/PID 1, and
+  zsh (`darwin#`).
+- Virtio-console TX/RX, GICv3/PPI 27 timer, single-core CPU 0, AF_UNIX
+  sockets (socketpair + pathname), PTYs, `forkpty`, `SCM_RIGHTS`, select and
+  kqueue/kevent verified in-guest.
+- Custom runtime `libSystem` wrappers and stack-check/memset shims are built
+  reproducibly from `probes/userspace/` by `scripts/build-libsystem.sh`.
+- tmux `next-3.9` with the minimal Darwin kqueue patch
+  (`patches/tmux-allow-kqueue-darwin.patch`) is built reproducibly by
+  `scripts/build-tmux.sh`; detached sessions, panes, capture-pane, kill-server
+  and PTY-backed interactive attach/detach are verified (milestone 012).
+  Direct foreground tmux on `/dev/console` remains a known nonblocking
+  compatibility defect.
+- `scripts/build-image.sh` produces `build/darwin-mu-vz.img` (16 MiB root,
+  VZ EFI loader + kernel + root) with printed SHA-256.
+- Milestones 001–013 are preserved in `~/Desktop/darwin-mu/`; serial logs live
+  under `host/vzprobe/`.
+
+## Baseline measurements (milestone 013)
+
+- Boot to `darwin#`: 2.33–2.34 s (3 runs, wall clock via host harness).
+- Idle host `vzprobe` RSS: ~12.0 MB.
+- Kernel: 11,510,816 bytes; rootfs: 16,777,216 bytes; image: 64,000,000 bytes.
+- Root tree: 368 files (~11 MB content).
 
 ## Layout
 
-- `host/vzprobe/` — Swift VZ host harness (VZGenericPlatform, EFIBootLoader,
-  virtio-blk, virtio-console serial, EFI variable store).
-- `probes/efi-hello/` — minimal UEFI executable probe.
-- `scripts/acquire-toolchain.sh` — recreate local SDK/KDK copies from host 27.3.
-- `patches/` — KDK 27.3 header shim and retired BCM2711 27.3 compatibility work.
-- `docs/` — decisions, toolchain versions, provenance.
-- `CHECKSUMS.sha256` — pinned download and probe hashes.
+- `support/` and `userspace/` — consolidated build pipeline and minimal
+  userspace sources.
+- `probes/xnu-early/` — VZ EFI loader and ESP builder; default kernel is now
+  `VZGENERIC`.
+- `probes/userspace/` — probe sources and custom runtime wrapper sources.
+- `scripts/` — toolchain acquisition, LibSystem/image/tmux builds, milestone
+  reporting.
+- `host/vzprobe/` — Swift Virtualization.framework host harness.
+- `patches/` — XNU VZGENERIC scaffold and tmux kqueue patch.
+- `docs/` — decisions, VZ contract, tmux patch rationale, Apple Container
+  guest-contract notes, toolchain provenance.
+
+## Build
+
+```sh
+scripts/build-libsystem.sh    # rebuild custom libSystem from committed wrappers
+scripts/build-image.sh        # build HFS root + EFI VZ image and print SHA-256
+scripts/build-tmux.sh         # pinned tmux source + kqueue patch
+```
 
 ## Immediate next steps
 
-1. Bare-metal GICv3 Group 1 / virtual timer PPI 27 / PSCI HVC probe after
-   `ExitBootServices` (no KDK; validates the VZGENERIC interrupt model).
-2. Add `VZGENERIC` XNU machine config from source (nos_arm_pmap/nos_arm_asm),
-   platform expert/CPU, GICv3, PSCI, EFI loader with synthesized Apple device
-   tree + boot_args, and virtio-console early output.
-3. Add virtio-pci block/entropy and minimal HFS/ramdisk root; then userspace
-   (zsh, PTYs, AF_UNIX, socketpair, tmux).
-4. Prototype Apple Container runtime plugin + Darwin guest agent over vsock
-   (separate from installed runtime).
+1. Implement the isolated experimental Apple Container runtime plugin
+   (`config.toml` runtime service, `bin/` binary) and Darwin/µ guest control
+   channel; keep installed runtime untouched.
+2. Add guest storage/mount/exec/attach coverage and practical command-line
+   workload verification.
+3. Complete final dependency closure/KDK audit and 0.1.0 packaging.
