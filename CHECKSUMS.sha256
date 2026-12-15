@@ -9,3 +9,6 @@ c45e677102f1ababa36c3727978164337c3aac1eeba71b01469d307d4dd40c90  swift-DEVELOPM
 
 # First VZ EFI probe payload (rebuilt by probes/efi-hello/build.sh).
 9575096e7c2cf2c04ec3b7deb82435ec1b38ee364a381e0c88bc7d7a8bf8b63c  probes/efi-hello/build/BOOTAA64.EFI
+
+# VZ virtio-console EFI probe payload (probes/efi-console/build.sh).
+448f49bcaa3503cd3bf0258cc0eaaacdf225bb1d22149bd4f0f947233d064a87  probes/efi-console/build/BOOTAA64.EFI

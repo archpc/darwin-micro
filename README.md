@@ -13,18 +13,16 @@ Standing constraints:
   patches are committed.
 - Experimental VZ work stays separate from any installed Apple Container runtime.
 
-## Status (first executable probe)
+## Status (working EFI console probe)
 
-`probes/efi-hello` is a 2.5 KiB `BOOTAA64.EFI` that runs under
-`VZGenericPlatform + VZEFIBootLoader` and writes an EFI variable. The host
-`vzprobe` runner booted it and the host-side variable store contains
-`DARWIN-MU-EFI-PROBE-OK`. This proves EFI handoff and arbitrary EFI payload
-execution on VZ.
-
-VZ exposes **no PL011 UART** for the generic platform (console is virtio-console
-PCI). The first probe therefore proves execution via the EFI variable store, not
-serial output. Next: an EFI virtio-console driver or loader-owned transport for
-early console.
+- `probes/efi-hello`: minimal EFI app; proved EFI handoff and arbitrary payload
+  execution via `DARWIN-MU-EFI-PROBE-OK` in the host EFI variable store.
+- `probes/efi-console`: walks `EFI_PCI_IO` handles, finds modern virtio-console
+  `1af4:1043`, negotiates `VIRTIO_F_VERSION_1`, programs TX queue 1, transmits.
+  Host `vzprobe` serial log shows `DARWIN-MU-VZ-CONSOLE-OK`; EFI variable trace
+  records `driver_ok_status=0x0f`, `used_idx=1`.
+- VZ has no PL011; UEFI `ConOut` is not the serial port. Console is
+  virtio-console PCI only. See `docs/vz-contract.md`.
 
 ## Layout
 
@@ -38,10 +36,12 @@ early console.
 
 ## Immediate next steps
 
-1. Extend the EFI probe with virtio-pci console output and verify `vzprobe`
-   receives output over the configured serial port.
-2. Inventory XNU platform abstractions and reusable Darnix / PureDarwin /
-   HakiOS work for a generic-VZ ARM64 platform port (GICv3, generic timer,
-   virtio-pci block/console/entropy, no PL011, no Apple HVC services).
-3. Establish whether the proprietary KDK `lib*.os.*.a` archive dependency can be
-   removed for a standalone generic platform.
+1. Bare-metal GICv3 Group 1 / virtual timer PPI 27 / PSCI HVC probe after
+   `ExitBootServices` (no KDK; validates the VZGENERIC interrupt model).
+2. Add `VZGENERIC` XNU machine config from source (nos_arm_pmap/nos_arm_asm),
+   platform expert/CPU, GICv3, PSCI, EFI loader with synthesized Apple device
+   tree + boot_args, and virtio-console early output.
+3. Add virtio-pci block/entropy and minimal HFS/ramdisk root; then userspace
+   (zsh, PTYs, AF_UNIX, socketpair, tmux).
+4. Prototype Apple Container runtime plugin + Darwin guest agent over vsock
+   (separate from installed runtime).

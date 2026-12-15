@@ -1,0 +1,49 @@
+# VZGenericPlatform hardware and boot contract
+
+Sources: external public VZ surveys (9front-on-VZ, VirelaiOS, netbsd-vz,
+FreeBSD-vz, cloud-boot) plus local probes.
+
+## Machine
+
+| Resource | Value |
+|---|---|
+| RAM base | `0x70000000` |
+| PCI ECAM | `0x40000000` |
+| PCI MMIO window | `0x50000000 - 0x6ffdffff` |
+| GICv3 distributor | `0x10000000` |
+| GICv3 redistributor | `0x10010000` |
+| PL031 RTC | `0x20050000` |
+| UART | none (no PL011) |
+| Console | virtio-console PCI `1af4:1043`, modern only |
+| Primary IRQs | Group 1 IRQ; virtual timer PPI 27; per-slot INTx SPI 32+slot |
+| Timer frequency | 24 MHz |
+| Secondary CPUs | PSCI over HVC |
+
+## EFI
+
+- `VZEFIBootLoader` uses a GPT disk with one ESP (`C12A7328-...`), FAT32, and
+  `\EFI\BOOT\BOOTAA64.EFI`.
+- Fresh variable store has no boot entries; removable path is used.
+- UEFI `ConOut` is not routed to the virtio-console serial port. With no GPU
+  configured it has no observable target.
+- `efi_main` returning re-enters the ESP image; use
+  `ResetSystem(EfiResetShutdown)` for deterministic single-run probes.
+
+## Virtio console (local probe result)
+
+- Device `1af4:1043`, BAR0 64-bit, firmware-assigned, accessed through
+  `EFI_PCI_IO_PROTOCOL`.
+- Negotiate `VIRTIO_F_VERSION_1` only. TX queue is queue 1 (`1af4:1043`
+  reported `num_queues=4`, `queue_size=256`, notify offset 0x4...).
+- `probes/efi-console` sends successfully while UEFI Boot Services are active:
+  host `vzprobe` serial log received `DARWIN-MU-VZ-CONSOLE-OK`, and the EFI
+  variable trace records `driver_ok_status=0x0f`, `used_idx=1`.
+
+## XNU port direction
+
+- New standalone `VZGENERIC` ARM64 machine config, plain arm64, no PPL/SPTM.
+- Source pmap and asm (`nos_arm_pmap`, `nos_arm_asm`), no KDK `lib*.os.*.a`.
+- Reuse HakiOS GenericARM PE/CPU, GICv3 Group 1, PSCI HVC; PureDarwin
+  `IOVirtIOTransport`/`PDArmPCI` logic for virtio-pci and ECAM.
+- EFI loader synthesizes Apple device tree and `boot_args`; kernel console via
+  virtio-console.
