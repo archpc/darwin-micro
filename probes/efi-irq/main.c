@@ -7,6 +7,7 @@ typedef unsigned char UINT8;
 typedef unsigned short UINT16;
 typedef unsigned int UINT32;
 typedef unsigned long long UINT64;
+typedef signed long long INT64;
 typedef unsigned short CHAR16;
 typedef unsigned long long UINTN;
 typedef void *EFI_HANDLE;
@@ -454,6 +455,10 @@ __asm__(
     "el1_bad:\n"
     " wfe\n"
     " b el1_bad\n"
+    ".global mu_secondary_spin\n"
+    "mu_secondary_spin:\n"
+    " wfe\n"
+    " b mu_secondary_spin\n"
 );
 
 extern char el1_vectors[];
@@ -540,6 +545,41 @@ static UINT64 gic_timer_test(void)
     return g_irq_count;
 }
 
+
+static UINT64 read_mpidr(void)
+{
+    UINT64 v; __asm__ volatile("mrs %0, mpidr_el1" : "=r"(v)); return v;
+}
+static void clean_dcache_line(UINT64 addr)
+{
+    __asm__ volatile("dc civac, %0" :: "r"(addr) : "memory");
+    __asm__ volatile("dsb sy\nisb" ::: "memory");
+}
+extern char mu_secondary_spin[];
+static void psci_smp_probe(void)
+{
+    UINT64 mpidr = read_mpidr();
+    checkpoint_val("mpidr_el1=", mpidr);
+    UINT64 cpu1 = (mpidr & ~0xffULL) | ((mpidr & 0xffULL) + 1ULL);
+    UINT64 st0 = hvc_call(0xC4000004ULL, 1, 0, 0);
+    checkpoint_val("affinity_info_1=", st0);
+    UINT64 stm = hvc_call(0xC4000004ULL, cpu1, 0, 0);
+    checkpoint_val("affinity_info_mpidr1=", stm);
+    UINT64 entry = (UINT64)(UINTN)mu_secondary_spin;
+    clean_dcache_line(entry);
+    checkpoint_val("psci_entry=", entry);
+    UINT64 r1 = hvc_call(0xC4000003ULL, 1, entry, 0x1234);
+    checkpoint_val("cpu_on_aff1=", r1);
+    if ((INT64)r1 < 0) {
+        UINT64 r2 = hvc_call(0xC4000003ULL, cpu1, entry, 0x1234);
+        checkpoint_val("cpu_on_mpidr1=", r2);
+    }
+    UINT64 st1 = hvc_call(0xC4000004ULL, 1, 0, 0);
+    checkpoint_val("affinity_info_1_after=", st1);
+    UINT64 stm1 = hvc_call(0xC4000004ULL, cpu1, 0, 0);
+    checkpoint_val("affinity_info_mpidr1_after=", stm1);
+}
+
 EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
 {
     (void)ImageHandle;
@@ -569,6 +609,7 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     g_irq_count = 0; g_irq_intid = 0;
     UINT64 irq_count = gic_timer_test();
     checkpoint_val("gic_irq_count=", irq_count);
+    psci_smp_probe();
     if (!setup_and_send(&dev)) checkpoint("probe abort: tx not consumed");
     else checkpoint("DARWIN-MU-VZ-CONSOLE-TX-COMPLETE");
     if (SystemTable->RuntimeServices && SystemTable->RuntimeServices->ResetSystem) {

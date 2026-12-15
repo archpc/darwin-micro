@@ -69,3 +69,12 @@ Trace captured over virtio-console from `BOOTAA64.EFI` under VZGenericPlatform:
   EL1 vector handler receives INTID `0x1b` (27), count 1.
 - Disabling CNTP timer before arming was required to stop UEFI's own physical
   timer (PPI 30) from firing first.
+
+## PSCI CPU_ON probe result (2026-12-15)
+
+- CPU0 `MPIDR_EL1 = 0x80000000`; `AFFINITY_INFO(1)` = 1 (OFF) before start.
+- `CPU_ON(0xC4000003, target=1, entry=0x8e5877f8, ctx=0x1234)` returns 0.
+- `AFFINITY_INFO(1)` = 2 (ON_PENDING); `AFFINITY_INFO(0x80000001)` = 0 (ON).
+- Target affinity is the full MPIDR value (`0x80000001` for CPU1).
+- Secondary entry is a physical address in the identity-mapped EFI image; code
+  cache cleaned with `dc civac` before CPU_ON.
