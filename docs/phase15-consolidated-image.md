@@ -30,9 +30,10 @@ state, GUI, `virtio-blk`, or multi-principal behavior was touched.
 
 ## Assembled root tree
 
-Root tree staging is at `/Users/sein/Code/phase15-final-image/artifacts/root-tree`
-(a copy of `/Users/sein/Code/phase15-guest/darwin-mu/build/root/console-tree`
-with the following changes; modes preserved, 433 public entries):
+Root tree staging is archived in `~/Archive/Code/phase15-final-image.tar.zst`
+at `artifacts/root-tree` (a copy of `~/Archive/Code/phase15-guest.tar.zst`
+at `darwin-mu/build/root/console-tree` with the following changes; modes
+preserved, 433 public entries):
 
 | Path | Action | Bytes | SHA-256 |
 |---|---|---:|---|
@@ -65,11 +66,15 @@ changed. The canonical command used (build 1; builds 2 and 3 differ only in
 build dir and mtime-varied input paths):
 
 ```sh
-cd /Users/sein/Code/darwin-micro
+cd ~/Code/darwin-micro
+# Extract the archived Phase 1.5 workspaces into a scratch directory first:
+#   mkdir -p /tmp/phase15
+#   tar --zstd -xf ~/Archive/Code/phase15-final-image.tar.zst -C /tmp/phase15
+#   tar --zstd -xf ~/Archive/Code/phase15-serial.tar.zst -C /tmp/phase15
 scripts/deterministic/build-deterministic-full.sh \
-  --build-dir /Users/sein/Code/phase15-final-image/artifacts/build1 \
-  --root-tree /Users/sein/Code/phase15-final-image/artifacts/root-tree \
-  --kernel /Users/sein/Code/phase15-serial/darwin-mu/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric \
+  --build-dir /tmp/phase15/phase15-final-image/artifacts/build1 \
+  --root-tree /tmp/phase15/phase15-final-image/artifacts/root-tree \
+  --kernel /tmp/phase15/phase15-serial/darwin-mu/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric \
   --loader /Users/sein/Code/darwin-micro/probes/xnu-early/loader.c \
   --root-size 32m
 ```
@@ -210,7 +215,8 @@ Command (workspace-local copy of the Phase 1.5 gate script with an explicit
 actual-gap floor added; one VM; disposable image and fresh vars copies):
 
 ```sh
-cd /Users/sein/Code/phase15-final-image
+# After extracting ~/Archive/Code/phase15-final-image.tar.zst to /tmp/phase15:
+cd /tmp/phase15/phase15-final-image
 python3 scripts/sustained_gate.py --run-name sustained-gate \
   --image /Users/sein/Code/darwin-micro/build/darwin-mu-vz.img \
   --writes 12000 --interval 0.16 --burst-every 500 --burst-size 300 \
@@ -252,7 +258,7 @@ gap between actual host writes (and still 0.16 s planned pacing).
 ## Canonical image and rollback
 
 ```sh
-cp /Users/sein/Code/phase15-final-image/artifacts/build1/esp.img \
+cp /tmp/phase15/phase15-final-image/artifacts/build1/esp.img \
    /Users/sein/Code/darwin-micro/build/darwin-mu-vz.img
 ```
 
@@ -291,7 +297,7 @@ not modified. Research acceptance tag `phase1-accepted-e00c4fd` and branch
 
 ## Evidence map
 
-- Workspace: `/Users/sein/Code/phase15-final-image/` — `REPORT.md`,
+- Workspace: archived at `~/Archive/Code/phase15-final-image.tar.zst` — `REPORT.md`,
   `results.json`, `SHA256SUMS`, `artifacts/` (assembled tree, three builds,
   derived PTY test image), `evidence/` (build, boot suite, shell, tmux, d9,
   pty), `logs/` (build logs, gate raw serial/events/writes, test logs),

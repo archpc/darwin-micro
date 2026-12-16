@@ -17,8 +17,9 @@ next task builds the consolidated image from these units.
 | Deterministic image tooling | `scripts/deterministic/{build-deterministic-full.sh,content-manifest.py,determinize.py,build-esp.py,root-image.py,check-mode-equality.py,validate-image.py,validate-host.py,run-vz.py,run-suite.py}`, `docs/deterministic-images.md` | `dbb5088` |
 | Core hardening + optional guest port | `darwin9-research` branch `phase1-core` fast-forwarded to `e220db1`; optional port at `phase1/src/port/darwin-mu` (no host default change) | `e220db1` |
 
-The Phase 1.5 candidate artifacts remain read-only references under
-`/Users/sein/Code/phase15-{serial,guest,tmux,repro-sticky}`. Kernel source is
+The Phase 1.5 candidate artifacts remain read-only references in the archived
+workspaces `~/Archive/Code/phase15-{serial,guest,tmux,repro-sticky}.tar.zst`.
+Kernel source is
 not tracked in `darwin-micro`; the serial patch files plus contract document
 are the canonical units.
 
@@ -115,7 +116,7 @@ present. `diff`, `du`, `date`, `expr`, `tar` and `sync` remain absent; empty
 
 ## Core reconcile status
 
-`darwin9-phase1` branch `phase1-core` was fast-forwarded from `e00c4fd` to
+`darwin9-research` branch `phase1-core` was fast-forwarded from `e00c4fd` to
 `e220db1` (`phase15-reconciled`; contains hardening `39274b8` and optional
 Darwin/µ guest port `050d666`). Verification from the `phase1` worktree:
 `make test` passed `TEST SUMMARY: pass=87 fail=0` and
@@ -138,10 +139,10 @@ default changed. Rust remains experimental/unpromoted.
   (SHA `21ab5416…`) reproduce the verified patched `pe_serial.c` SHA `352276cc…`.
 - tmux patch dry-run (`patch --dry-run -p1`) applied cleanly to the extracted
   official 3.8a archive.
-- Core `make test` in `/Users/sein/Code/darwin9-phase1/phase1`: 87 + 131 checks
-  passed, 0 failed.
-- Working trees clean except pre-existing untracked artifacts
-  (`darwin9-phase1/.gitignore`).
+- Core `make test` in `~/Code/darwin9-research` (branch `phase1-core`,
+  `phase1/`): 87 + 131 checks passed, 0 failed.
+- Working trees clean except pre-existing untracked artifacts from the retired
+  Phase 1 worktree (historical `.gitignore`, preserved in the project archive).
 
 ## Remaining ceilings (unchanged)
 
