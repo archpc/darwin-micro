@@ -1,4 +1,9 @@
-# Next bring-up milestones
+# Next bring-up milestones (historical BCM2711/BCM2712 notes)
+
+> Historical archived notes from the retired Raspberry Pi work. They are kept
+> for provenance and do not describe the active Apple Virtualization.framework
+> Darwin/µ target. The active release status and limitations are in README.md
+> and docs/release-0.1.0.md.
 
 The baseline is script-driven PID 1 at `/sbin/launchd`, `/etc/rc` policy, and
 networking/sockets disabled on both boards. The user confirmed the Pi 5 console

@@ -1,0 +1,18 @@
+$ /bin/uname -a
+Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64
+[rc=0]
+
+$ mkdir /tmp/mu && echo hi > /tmp/mu/f && cat /tmp/mu/f && rm -rf /tmp/mu
+hi
+[rc=0]
+
+$ test ! -e /tmp/mu && echo MU_FILE_CLEAN
+MU_FILE_CLEAN
+[rc=0]
+
+$ printf 'b\na\n' | sort
+a
+b
+[rc=0]
+
+MU_WORKLOAD_OK

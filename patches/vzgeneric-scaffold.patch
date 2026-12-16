@@ -109,6 +109,181 @@ index fc9803ec0..37c870019 100644
  
  	return 0;
  }
+diff --git a/bsd/kern/vz_socket_stubs.c b/bsd/kern/vz_socket_stubs.c
+new file mode 100644
+index 000000000..f79bef16f
+--- /dev/null
++++ b/bsd/kern/vz_socket_stubs.c
+@@ -0,0 +1,169 @@
++/* Minimal VZGENERIC socket stubs: AF_UNIX-only baseline. */
++long vz_sock_stub_0(void) __asm__("_cfil_sock_connected_pending_verdict");
++long vz_sock_stub_0(void) { return 0; }
++long vz_sock_stub_1(void) __asm__("_droptap_input_mbuf");
++long vz_sock_stub_1(void) { return 0; }
++long vz_sock_stub_2(void) __asm__("_droptap_output_mbuf");
++long vz_sock_stub_2(void) { return 0; }
++long vz_sock_stub_3(void) __asm__("_droptap_total_tap_count");
++long vz_sock_stub_3(void) { return 0; }
++long vz_sock_stub_4(void) __asm__("_fill_socketinfo");
++long vz_sock_stub_4(void) { return 0; }
++long vz_sock_stub_5(void) __asm__("_ifioctllocked");
++long vz_sock_stub_5(void) { return 0; }
++long vz_sock_stub_6(void) __asm__("_in6_finalize_cksum");
++long vz_sock_stub_6(void) { return 0; }
++long vz_sock_stub_7(void) __asm__("_in_finalize_cksum");
++long vz_sock_stub_7(void) { return 0; }
++long vz_sock_stub_8(void) __asm__("_in_pcbinit");
++long vz_sock_stub_8(void) { return 0; }
++long vz_sock_stub_9(void) __asm__("_inet6_cksum");
++long vz_sock_stub_9(void) { return 0; }
++char vz_sock_stub_10[1024] __asm__("_inet6domain_s") = {0};
++long vz_sock_stub_11(void) __asm__("_inet_cksum");
++long vz_sock_stub_11(void) { return 0; }
++char vz_sock_stub_12[1024] __asm__("_inetdomain_s") = {0};
++long vz_sock_stub_13(void) __asm__("_inp_clear_awdl_unrestricted");
++long vz_sock_stub_13(void) { return 0; }
++long vz_sock_stub_14(void) __asm__("_inp_clear_intcoproc_allowed");
++long vz_sock_stub_14(void) { return 0; }
++long vz_sock_stub_15(void) __asm__("_inp_decr_sndbytes_total");
++long vz_sock_stub_15(void) { return 0; }
++long vz_sock_stub_16(void) __asm__("_inp_get_awdl_unrestricted");
++long vz_sock_stub_16(void) { return 0; }
++long vz_sock_stub_17(void) __asm__("_inp_get_intcoproc_allowed");
++long vz_sock_stub_17(void) { return 0; }
++long vz_sock_stub_18(void) __asm__("_inp_incr_sndbytes_total");
++long vz_sock_stub_18(void) { return 0; }
++long vz_sock_stub_19(void) __asm__("_inp_incr_sndbytes_unsent");
++long vz_sock_stub_19(void) { return 0; }
++long vz_sock_stub_20(void) __asm__("_inp_set_awdl_unrestricted");
++long vz_sock_stub_20(void) { return 0; }
++long vz_sock_stub_21(void) __asm__("_inp_set_intcoproc_allowed");
++long vz_sock_stub_21(void) { return 0; }
++long vz_sock_stub_22(void) __asm__("_inp_set_nocellular");
++long vz_sock_stub_22(void) { return 0; }
++long vz_sock_stub_23(void) __asm__("_inp_set_noconstrained");
++long vz_sock_stub_23(void) { return 0; }
++long vz_sock_stub_24(void) __asm__("_inp_set_noexpensive");
++long vz_sock_stub_24(void) { return 0; }
++long vz_sock_stub_25(void) __asm__("_inp_update_policy");
++long vz_sock_stub_25(void) { return 0; }
++long vz_sock_stub_26(void) __asm__("_inpcb_timer_sched");
++long vz_sock_stub_26(void) { return 0; }
++long vz_sock_stub_27(void) __asm__("_iptap_init");
++long vz_sock_stub_27(void) { return 0; }
++long vz_sock_stub_28(void) __asm__("_kern_control_init");
++long vz_sock_stub_28(void) { return 0; }
++char vz_sock_stub_29[1024] __asm__("_ndrvdomain_s") = {0};
++long vz_sock_stub_30(void) __asm__("_necp_set_socket_domain_attributes");
++long vz_sock_stub_30(void) { return 0; }
++char vz_sock_stub_31[1024] __asm__("_net_api_stats") = {0};
++long vz_sock_stub_32(void) __asm__("_net_str_id_find_internal");
++long vz_sock_stub_32(void) { return 0; }
++long vz_sock_stub_33(void) __asm__("_net_str_id_first_last");
++long vz_sock_stub_33(void) { return 0; }
++long vz_sock_stub_34(void) __asm__("_net_thread_marks_none");
++long vz_sock_stub_34(void) { return 0; }
++long vz_sock_stub_35(void) __asm__("_net_thread_marks_pop");
++long vz_sock_stub_35(void) { return 0; }
++long vz_sock_stub_36(void) __asm__("_net_thread_marks_push");
++long vz_sock_stub_36(void) { return 0; }
++long vz_sock_stub_37(void) __asm__("_net_thread_unmarks_pop");
++long vz_sock_stub_37(void) { return 0; }
++long vz_sock_stub_38(void) __asm__("_net_thread_unmarks_push");
++long vz_sock_stub_38(void) { return 0; }
++long vz_sock_stub_39(void) __asm__("_net_wake_pkt_debug");
++long vz_sock_stub_39(void) { return 0; }
++long vz_sock_stub_40(void) __asm__("_nstat_pcb_event");
++long vz_sock_stub_40(void) { return 0; }
++long vz_sock_stub_41(void) __asm__("_raw_ctlinput");
++long vz_sock_stub_41(void) { return 0; }
++char vz_sock_stub_42[1024] __asm__("_raw_usrreqs") = {0};
++long vz_sock_stub_43(void) __asm__("_restricted_in_port_init");
++long vz_sock_stub_43(void) { return 0; }
++char vz_sock_stub_44[1024] __asm__("_routedomain_s") = {0};
++long vz_sock_stub_45(void) __asm__("_rtioctl");
++long vz_sock_stub_45(void) { return 0; }
++long vz_sock_stub_46(void) __asm__("_sbtoxsockbuf_n");
++long vz_sock_stub_46(void) { return 0; }
++long vz_sock_stub_47(void) __asm__("_sbtoxsockstat_n");
++long vz_sock_stub_47(void) { return 0; }
++long vz_sock_stub_48(void) __asm__("_set_tcp_stream_priority");
++long vz_sock_stub_48(void) { return 0; }
++long vz_sock_stub_49(void) __asm__("_sflt_accept");
++long vz_sock_stub_49(void) { return 0; }
++long vz_sock_stub_50(void) __asm__("_sflt_attach_internal");
++long vz_sock_stub_50(void) { return 0; }
++long vz_sock_stub_51(void) __asm__("_sflt_bind");
++long vz_sock_stub_51(void) { return 0; }
++long vz_sock_stub_52(void) __asm__("_sflt_connectin");
++long vz_sock_stub_52(void) { return 0; }
++long vz_sock_stub_53(void) __asm__("_sflt_connectout");
++long vz_sock_stub_53(void) { return 0; }
++long vz_sock_stub_54(void) __asm__("_sflt_data_in");
++long vz_sock_stub_54(void) { return 0; }
++long vz_sock_stub_55(void) __asm__("_sflt_data_out");
++long vz_sock_stub_55(void) { return 0; }
++long vz_sock_stub_56(void) __asm__("_sflt_getpeername");
++long vz_sock_stub_56(void) { return 0; }
++long vz_sock_stub_57(void) __asm__("_sflt_getsockname");
++long vz_sock_stub_57(void) { return 0; }
++long vz_sock_stub_58(void) __asm__("_sflt_getsockopt");
++long vz_sock_stub_58(void) { return 0; }
++long vz_sock_stub_59(void) __asm__("_sflt_initsock");
++long vz_sock_stub_59(void) { return 0; }
++long vz_sock_stub_60(void) __asm__("_sflt_ioctl");
++long vz_sock_stub_60(void) { return 0; }
++long vz_sock_stub_61(void) __asm__("_sflt_listen");
++long vz_sock_stub_61(void) { return 0; }
++long vz_sock_stub_62(void) __asm__("_sflt_notify");
++long vz_sock_stub_62(void) { return 0; }
++long vz_sock_stub_63(void) __asm__("_sflt_setsockopt");
++long vz_sock_stub_63(void) { return 0; }
++long vz_sock_stub_64(void) __asm__("_sflt_termsock");
++long vz_sock_stub_64(void) { return 0; }
++long vz_sock_stub_65(void) __asm__("_so_get_netsvc_marking_level");
++long vz_sock_stub_65(void) { return 0; }
++long vz_sock_stub_66(void) __asm__("_so_get_opportunistic");
++long vz_sock_stub_66(void) { return 0; }
++long vz_sock_stub_67(void) __asm__("_so_inc_recv_data_stat");
++long vz_sock_stub_67(void) { return 0; }
++long vz_sock_stub_68(void) __asm__("_so_set_default_traffic_class");
++long vz_sock_stub_68(void) { return 0; }
++long vz_sock_stub_69(void) __asm__("_so_set_net_service_type");
++long vz_sock_stub_69(void) { return 0; }
++long vz_sock_stub_70(void) __asm__("_so_set_opportunistic");
++long vz_sock_stub_70(void) { return 0; }
++long vz_sock_stub_71(void) __asm__("_so_set_tcdbg");
++long vz_sock_stub_71(void) { return 0; }
++long vz_sock_stub_72(void) __asm__("_so_set_traffic_class");
++long vz_sock_stub_72(void) { return 0; }
++long vz_sock_stub_73(void) __asm__("_soflow_detach");
++long vz_sock_stub_73(void) { return 0; }
++long vz_sock_stub_74(void) __asm__("_soflow_free_flow");
++long vz_sock_stub_74(void) { return 0; }
++long vz_sock_stub_75(void) __asm__("_soflow_get_flow");
++long vz_sock_stub_75(void) { return 0; }
++long vz_sock_stub_76(void) __asm__("_sogetopt_tcdbg");
++long vz_sock_stub_76(void) { return 0; }
++long vz_sock_stub_77(void) __asm__("_sotc_by_netservicetype");
++long vz_sock_stub_77(void) { return 0; }
++long vz_sock_stub_78(void) __asm__("_sotoxsocket_n");
++long vz_sock_stub_78(void) { return 0; }
++long vz_sock_stub_79(void) __asm__("_tcp_do_autorcvbuf");
++long vz_sock_stub_79(void) { return 0; }
++long vz_sock_stub_80(void) __asm__("_tcp_notify_ack_active");
++long vz_sock_stub_80(void) { return 0; }
++long vz_sock_stub_81(void) __asm__("_tcp_notsent_lowat_check");
++long vz_sock_stub_81(void) { return 0; }
++long vz_sock_stub_82(void) __asm__("_tcptv_persmin_val");
++long vz_sock_stub_82(void) { return 0; }
++long vz_sock_stub_83(void) __asm__("_tracker_action");
++long vz_sock_stub_83(void) { return 0; }
++long vz_sock_stub_84(void) __asm__("_tracker_lookup");
++long vz_sock_stub_84(void) { return 0; }
++long vz_sock_stub_85(void) __asm__("_vsockdomain_s");
++long vz_sock_stub_85(void) { return 0; }
++long vz_sock_stub_86(void) __asm__("_wake_packet_log_handle");
++long vz_sock_stub_86(void) { return 0; }
 diff --git a/bsd/net/net_stubs.c b/bsd/net/net_stubs.c
 index 8b649a89c..e3c25b10e 100644
 --- a/bsd/net/net_stubs.c
@@ -370,10 +545,10 @@ index 000000000..52191569f
 +#endif /* ARM64_BOARD_CONFIG_VZGENERIC */
 diff --git a/iokit/Kernel/arm/VZPlatformExpert.cpp b/iokit/Kernel/arm/VZPlatformExpert.cpp
 new file mode 100644
-index 000000000..e89fee5a7
+index 000000000..bc8c5943c
 --- /dev/null
 +++ b/iokit/Kernel/arm/VZPlatformExpert.cpp
-@@ -0,0 +1,88 @@
+@@ -0,0 +1,112 @@
 +#include <IOKit/IODeviceTreeSupport.h>
 +#include <IOKit/IOLib.h>
 +#include <IOKit/IOPlatformExpert.h>
@@ -387,12 +562,24 @@ index 000000000..e89fee5a7
 +
 +#define super IODTPlatformExpert
 +
++static bool
++vz_name(char *name, int maxLength, const char *value)
++{
++	if (name == nullptr || maxLength <= 0) {
++		return false;
++	}
++	strlcpy(name, value, (size_t)maxLength);
++	return true;
++}
++
 +class VZPlatformExpert : public IODTPlatformExpert
 +{
 +	OSDeclareDefaultStructors(VZPlatformExpert);
 +
 +public:
 +	bool start(IOService *provider) APPLE_KEXT_OVERRIDE;
++	bool getMachineName(char *name, int maxLength) APPLE_KEXT_OVERRIDE;
++	bool getModelName(char *name, int maxLength) APPLE_KEXT_OVERRIDE;
 +	int haltRestart(unsigned int type) APPLE_KEXT_OVERRIDE;
 +	void processTopLevel(IORegistryEntry *rootEntry) APPLE_KEXT_OVERRIDE;
 +	const char *deleteList(void) APPLE_KEXT_OVERRIDE;
@@ -413,6 +600,18 @@ index 000000000..e89fee5a7
 +	}
 +	IOLog("VZPlatformExpert: start end\n");
 +	return result;
++}
++
++bool
++VZPlatformExpert::getMachineName(char *name, int maxLength)
++{
++	return vz_name(name, maxLength, "arm64");
++}
++
++bool
++VZPlatformExpert::getModelName(char *name, int maxLength)
++{
++	return vz_name(name, maxLength, "VZGeneric");
 +}
 +
 +int

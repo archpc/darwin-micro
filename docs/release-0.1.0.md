@@ -1,0 +1,86 @@
+# Darwin/µ 0.1.0 release notes and evidence audit
+
+## Release summary
+
+Darwin/µ 0.1.0 is a minimal ARM64 Darwin guest booted through Apple
+Virtualization.framework (`VZGenericPlatformConfiguration` +
+`VZEFIBootLoader`) with source-built XNU, a writable 16 MiB HFS+ RAM root,
+PID 1/launchd, zsh, core shell utilities, PTY/AF_UNIX/libSystem support, tmux,
+and an isolated experimental Apple Container runtime plugin using the verified
+serial guest channel.
+
+The release fixes the confirmed review findings:
+
+- `uname -a` now exits 0 and prints the complete `Darwin ... arm64` line.
+  Root cause: VZPlatformExpert inherited model/machine queries that returned
+  false, making `hw.machine` return `EINVAL`. Fixed in
+  `patches/vzgeneric-scaffold.patch` and rebuilt cleanly.
+- Workload success is now final: `MU_WORKLOAD_OK` is emitted only after all
+  commands return exit status 0. The historical partial milestone-014
+  transcript is rejected by `scripts/check-transcript.py`.
+- Kernel provenance is clean: `scripts/build-kernel.sh` builds from pinned
+  base `0c7ff3823a5e7bc45a6a703fb9484691bfa7b1da` plus the tracked patch; no
+  `-dirty` kernel banner.
+- CPU topology matches: host requests one CPU and guest registers CPU 0.
+- Verification defaults are clean: fresh EFI variable state, read-only disk
+  attachment, validated timeouts, and enforced timeout-stop completion.
+- Raw performance evidence replaces the unbacked marker-only claim:
+  `release/0.1.0/evidence/benchmark.json` contains 20 fresh-state runs.
+
+## Milestone reconciliation
+
+Historical numbered reports and immutable snapshots remain in
+`~/Desktop/darwin-mu/`. They are historical evidence, not retroactive
+release evidence. Known anomalies in the historical set:
+
+| Milestone | Historical evidence | 0.1.0 status |
+|---|---|---|
+| 001 | EFI-to-XNU boundary marker with disposable BCM2711 payload | Historical boundary proof; retained |
+| 002 | VZGENERIC kernel kprintf over virtio-console | Historical |
+| 003 | Single-core VZGENERIC boot progress | Historical |
+| 004 | Ramdisk root mount progress | Historical (incomplete boot) |
+| 005 | PID 1, writable RAM root, shell prompt | Historical; reproduced by current image |
+| 006 | Console RX/TX and echo | Historical; reproduced |
+| 007 | PTY probing | Historical; reproduced |
+| 008 | Userspace probe suite | Historical; reproduced |
+| 009 | AF_UNIX socketpair | Historical; reproduced |
+| 010 | AF_UNIX pathname sockets | Historical; reproduced |
+| 011 | libSystem socket wrappers | Historical; reproduced |
+| 012 | tmux PTY session, pane capture, kill-server | Historical; retained |
+| 013 | Baseline marker; historical timing claim lacked raw per-run log | Superseded by 20-run raw benchmark |
+| 014 | Partial workload transcript: `uname` sysctl failure, marker before workload, no __MU_RC markers | Superseded by fresh-state verified workload in `release/0.1.0/evidence/workload.log` |
+
+## Verified 0.1.0 artifacts
+
+- Kernel: `build/kernel.development.vzgeneric`, built by
+  `scripts/build-kernel.sh` (pinned XNU commit and patch; SHA-256 in
+  `release/0.1.0/receipt.json`).
+- Image: `build/darwin-mu-vz.img`, 64,000,000 bytes.
+- Host harness: `host/vzprobe/vzprobe`.
+- Runtime plugin: `experiments/apple-container-runtime/darwin-mu-runtime/bin/darwin-mu-runtime`.
+- Verification: `scripts/verify-release.sh` runs unit/integration tests,
+  fresh-state workload, transcript validation, 20 fresh-state benchmark
+  boots, and plugin serial self-test.
+
+## Apple Container integration boundary
+
+The plugin implements the runtime service XPC routes for a serial-controlled
+Darwin guest: endpoint creation, bootstrap/state/statistics, process
+create/start/wait/kill/resize, stop/shutdown, and clean. It returns explicit
+unsupported errors for vsock `dial`, file copy and disk snapshot, and does not
+claim host mounts or guest networking. The installed Apple Container runtime
+and `/opt/homebrew` install root are untouched. Full CLI E2E requires a
+separate trial apiserver/launchd namespace, which was not authorized from the
+gateway-hosted shell; this is documented as an external environment blocker,
+not as a passing integration claim.
+
+## Known limitations / nonblocking defects
+
+- Serial transport has a 180-character command envelope.
+- Image builds through `hdiutil`/`diskutil` are functionally reproducible but
+  not yet byte-identical due host-generated timestamps and filesystem IDs;
+  kernel clean builds are deterministic from the pinned commit and patch.
+- Direct foreground tmux on `/dev/console` remains a nonblocking compatibility
+  defect.
+- Historical evidence and earlier launchd/XPC launchd bootstrap are constrained
+  by host policy; no production host state was modified.

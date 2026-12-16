@@ -1,0 +1,24 @@
+{
+  "clean_builds": [
+    {
+      "build": 1,
+      "xnu_commit": "fe7b2b36b8e01a8e17efb7bcdde305e45053cfdf",
+      "patch_sha256": "ab3f3c39e420c4f4e8664427e54714a8c0dad2cb6e33c4124867e3649d7c3ef6",
+      "kernel_sha256": "807e1cd22ab7b6b205b16c3441683207d29a9c8fe9878b9407b912641a984be4",
+      "build_dir": "/Users/sein/.hermes/cache/scratch/xnu-clean.6d8UHO",
+      "summary": "evidence/kernel-build-1.out",
+      "log": "evidence/kernel-build-1.log"
+    },
+    {
+      "build": 2,
+      "xnu_commit": "fe7b2b36b8e01a8e17efb7bcdde305e45053cfdf",
+      "patch_sha256": "ab3f3c39e420c4f4e8664427e54714a8c0dad2cb6e33c4124867e3649d7c3ef6",
+      "kernel_sha256": "807e1cd22ab7b6b205b16c3441683207d29a9c8fe9878b9407b912641a984be4",
+      "build_dir": "/Users/sein/.hermes/cache/scratch/xnu-clean.uTgSZ6",
+      "summary": "evidence/kernel-build-2.out",
+      "log": "evidence/kernel-build-2.log"
+    }
+  ],
+  "byte_identical": true,
+  "kernel_sha256": "807e1cd22ab7b6b205b16c3441683207d29a9c8fe9878b9407b912641a984be4"
+}

@@ -1,53 +1,72 @@
 # Experimental Apple Container runtime plugin (Darwin/µ)
 
-Isolated scaffold for a future Darwin/µ runtime plugin. Nothing here modifies
-the installed Apple Container runtime or install root.
+Isolated runtime plugin implementation for Darwin/µ. Nothing here modifies the
+installed Apple Container runtime, install root, or host launchd services.
 
 ## Layout
 
 ```
-experiments/apple-container-runtime/darwin-mu/
-├── config.toml          # runtime service descriptor (TOML)
-└── README.md
+experiments/apple-container-runtime/
+├── darwin-mu/                 # Python serial controller used for guest tests
+│   ├── config.toml
+│   └── bin/darwin-mu
+├── darwin-mu-cli/             # trial CLI plugin descriptor
+└── darwin-mu-runtime/         # runtime service plugin (Swift/XPC)
+    ├── config.toml
+    ├── Sources/main.swift
+    └── bin/darwin-mu-runtime  # built by scripts/build-plugin.sh
 ```
 
-The plugin binary will live at `bin/` beside `config.toml` and must expose the
-XPC routes documented in `docs/apple-container.md`:
+`scripts/build-plugin.sh` compiles `darwin-mu-runtime` for arm64. The binary is
+a launchd-managed XPC service that implements the Apple Container 1.7.1 runtime
+routes:
 
-- createEndpoint / bootstrap / state / stop / shutdown / statistics / dial
-- createProcess / start / kill / resize / wait / exec
-- copyIn / copyOut / snapshotDisk / clean
+- `createEndpoint`, `bootstrap`, `state`, `statistics`, `stop`, `shutdown`
+- `createProcess`, `start`, `wait`, `kill`, `resize`
+- `clean`; unimplemented optional routes return explicit unsupported errors
+  (`dial`, `copyIn`, `copyOut`, `snapshotDisk`)
 
-## Planned Darwin/µ implementation
+The runtime boots `build/darwin-mu-vz.img` through the existing `vzprobe`
+Virtualization.framework harness, using fresh EFI state and a read-only image
+attachment. Guest commands use a serial-console marker protocol with real
+guest exit statuses; init/exec processes inherit Container API stdio file
+descriptors. `sandbox` state is returned with the bundle's `config.json`.
 
-1. Host-side Swift plugin process (separate from installed container runtime)
-   creates a VZ virtual machine using the committed `darwin-mu-vz.img` and
-   `VZGenericPlatformConfiguration` + `VZEFIBootLoader`.
-2. Guest control channel over virtio-vsock (Darwin/µ kernel support to be
-   added) or an interim virtio-console protocol for experiments.
-3. Implement lifecycle first (createEndpoint, bootstrap, state, stop,
-   shutdown), then process create/start/wait/exec and interactive attach.
-4. Add virtio-blk/HFS+ or ext4 storage, virtiofs mounts and vmnet/virtio-net
-   only where required by demonstrated workloads.
-5. Keep all experimental plugin installation under a separate trial directory
-   until verified; never modify the installed container runtime.
+## Invocation and verification
 
-## Isolated trial root
-
-`container` honors `CONTAINER_INSTALL_ROOT` (see upstream
-`Sources/ContainerPlugin/InstallRoot.swift`), so the experimental plugin can be
-tested under a private trial root without touching the installed runtime:
+The launchd job label is
+`com.apple.container.runtime.darwin-mu-runtime.<uuid>` and the launch arguments
+are the Apple Container plugin contract:
 
 ```sh
-TRIAL=$PWD/build/container-trial
-mkdir -p "$TRIAL/libexec/container-plugins"
-ln -s "$PWD/experiments/apple-container-runtime/darwin-mu" \
-  "$TRIAL/libexec/container-plugins/darwin-mu"
-CONTAINER_INSTALL_ROOT="$TRIAL" container --help
+experiments/apple-container-runtime/darwin-mu-runtime/bin/darwin-mu-runtime \
+  start --root <bundle> --uuid <uuid>
 ```
 
-The plugin's runtime service descriptor is `config.toml`; its executable must
-eventually be at `bin/` beside that file.
+A deterministic self-test exercises the plugin's own serial guest engine and
+runtime route handlers:
 
-Current state: contract and scaffold only; no plugin binary is wired or
-installed.
+```sh
+scripts/build-plugin.sh
+experiments/apple-container-runtime/darwin-mu-runtime/bin/darwin-mu-runtime selftest
+# route handler self-test against a temporary bundle/config.json:
+experiments/apple-container-runtime/darwin-mu-runtime/bin/darwin-mu-runtime \
+  selftest-routes --root <temp-bundle> --uuid mu-test-routes
+```
+
+## Current limitations and isolation
+
+- Transport is the verified serial console, not virtio-vsock; `dial` and
+  guest networking are not implemented.
+- Guest filesystem copy and host mounts are not implemented; the Darwin guest
+  uses its built-in 16 MiB HFS+ RAM root.
+- The plugin does not alter `/opt/homebrew/libexec/container-plugins` or the
+  installed runtime. Trial pod discovery is supported via `CONTAINER_INSTALL_ROOT`.
+  Because the installed apiserver registers the fixed
+  `com.apple.container.apiserver` Mach service, full CLI end-to-end testing
+  requires an independently provisioned apiserver/launchd namespace (or a
+  separately authorized maintenance window); the plugin self-test and XPC
+  protocol implementation are verified without touching the installed runtime.
+- XPC launchd registration was not exercised from the gateway-hosted shell:
+  launchctl bootstrap is intentionally blocked there. This is an environment
+  privilege boundary, not a plugin build failure.

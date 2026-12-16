@@ -15,4 +15,8 @@ vars.bin
 
 # Compiled host binaries and EFI payloads.
 /host/vzprobe/vzprobe
+experiments/apple-container-runtime/darwin-mu-runtime/bin/
 probes/**/build/
+
+# Release evidence is intentionally tracked.
+!release/**/*.log

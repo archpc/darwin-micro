@@ -15,9 +15,10 @@ Containerization 0.54.0 (`baf212e5a8e432e539beee325050aa26443a154d`).
 - Host/guest RPC uses vsock; Linux guest expects `/proc`, cgroups, namespaces,
   pivot_root, capabilities, binfmt_misc, overlayfs and netlink inside the
   guest. These Linux assumptions do not exist in Darwin/µ.
-- `container` supports runtime plugins discovered from the user plugin
-  directory, selected per container (`--runtime` / runtime handler). The
-  plugin speaks the runtime XPC routes and launches the VM/runtime process.
+- `container` supports runtime plugins discovered under
+  `<install-root>/libexec/container-plugins` (or app-bundle plugins), selected
+  per container (`--runtime` / runtime handler). The plugin speaks the runtime
+  XPC routes and launches the VM/runtime process.
 - VZ configuration exposes EFI boot (`VZEFIBootLoader`), generic platform
   (`VZGenericPlatformConfiguration`), virtio devices, and multiple directory
   shares.
@@ -37,3 +38,21 @@ Containerization 0.54.0 (`baf212e5a8e432e539beee325050aa26443a154d`).
 4. First milestone: boot the committed Darwin/µ image through the plugin and
    execute a command, then add attach/detach, persistent storage, mounts and
    networking incrementally.
+
+## 0.1.0 implementation status
+
+`experiments/apple-container-runtime/darwin-mu-runtime/` implements an
+isolated Swift/XPC runtime service (`scripts/build-plugin.sh`). It implements
+the runtime lifecycle routes used by a container run (`createEndpoint`,
+`bootstrap`, `state`, `statistics`, `createProcess`, `start`, `wait`, `kill`,
+`resize`, `stop`, `shutdown`, `clean`), launches the verified
+Virtualization.framework guest through `vzprobe`, and executes guest commands
+over the serial console with real exit statuses. It does not implement vsock
+`dial`, file copy, disk snapshots, host mounts, or guest networking; those
+routes return explicit unsupported errors rather than stubbing success.
+
+The plugin is kept out of the installed `/opt/homebrew/libexec/container-plugins`
+root. Full CLI end-to-end execution against the installed apiserver would
+require restarting or separately provisioning `com.apple.container.apiserver`,
+which is outside the no-installed-runtime-modification constraint; the
+plugin self-test and protocol build are verified independently.

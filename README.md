@@ -2,8 +2,8 @@
 
 Minimal, source-built ARM64 Darwin distribution targeting **Apple
 Virtualization.framework** (`VZGenericPlatformConfiguration` +
-`VZEFIBootLoader`) with tmux as the primary userspace interface and an
-isolated experimental path toward native Apple Container integration.
+`VZEFIBootLoader`), with a script-driven userspace, tmux, and an isolated
+experimental Apple Container runtime plugin.
 
 ## Standing constraints
 
@@ -14,62 +14,102 @@ isolated experimental path toward native Apple Container integration.
 - `toolchain/` is local-only and gitignored. Acquisition scripts, checksums,
   patches and verified evidence are committed.
 - Experimental Apple Container work stays separate from the installed runtime.
+- Guest CPU topology is single-core (CPU 0); the host harness requests exactly
+  one CPU, matching the kernel and guest logs.
 
-## Verified baseline
+## Verified 0.1.0 baseline
 
 - Source-built XNU (`VZGENERIC`) boots via `VZGenericPlatform` +
   `VZEFIBootLoader` to a writable 16 MiB HFS+ RAM root, launchd/PID 1, and
   zsh (`darwin#`).
+- The clean kernel is built by `scripts/build-kernel.sh` from pinned base
+  `0c7ff3823a5e7bc45a6a703fb9484691bfa7b1da` plus
+  `patches/vzgeneric-scaffold.patch`; the kernel banner has no dirty suffix
+  and reports the applied VZGenericPlatform commit. The VZ platform expert
+  supplies `arm64`/`VZGeneric` machine/model names so `uname -a` exits 0 with
+  full output.
 - Virtio-console TX/RX, GICv3/PPI 27 timer, single-core CPU 0, AF_UNIX
   sockets (socketpair + pathname), PTYs, `forkpty`, `SCM_RIGHTS`, select and
-  kqueue/kevent verified in-guest.
-- Custom runtime `libSystem` wrappers and stack-check/memset shims are built
-  reproducibly from `probes/userspace/` by `scripts/build-libsystem.sh`.
+  kqueue/kevent are verified in-guest.
+- The host harness uses fresh EFI state by default, requires an explicit
+  `--reuse-vars` to reuse an existing store, attaches the disk read-only by
+  default (`--writable-disk` opt-in), validates timeout arguments, and
+  enforces timeout-stop completion.
+- The serial guest controller boots fresh state, uses a marker protocol that
+  returns real guest exit statuses, and emits `MU_WORKLOAD_OK` only after all
+  workload checks pass. `scripts/check-transcript.py` rejects the historical
+  partial milestone-014 transcript (`Invalid argument`, premature marker, no
+  exit statuses).
+- The isolated Apple Container runtime plugin lives under
+  `experiments/apple-container-runtime/darwin-mu-runtime/` and is built by
+  `scripts/build-plugin.sh`. It implements the 0.1.0 serial-control subset of
+  the Apple Container 1.7.1 runtime XPC contract; unsupported routes return
+  explicit errors. See its README for the exact boundary.
 - tmux `next-3.9` with the minimal Darwin kqueue patch
   (`patches/tmux-allow-kqueue-darwin.patch`) is built reproducibly by
   `scripts/build-tmux.sh`; detached sessions, panes, capture-pane, kill-server
   and PTY-backed interactive attach/detach are verified (milestone 012).
   Direct foreground tmux on `/dev/console` remains a known nonblocking
   compatibility defect.
-- `scripts/build-image.sh` produces `build/darwin-mu-vz.img` (16 MiB root,
-  VZ EFI loader + kernel + root) with printed SHA-256.
-- Milestones 001–013 are preserved in `~/Desktop/darwin-mu/`; serial logs live
-  under `host/vzprobe/`.
 
-## Baseline measurements (milestone 013)
+## 0.1.0 measurements (raw evidence in `release/0.1.0/evidence/`)
 
-- Boot to `darwin#`: 2.33–2.34 s (3 runs, wall clock via host harness).
-- Idle host `vzprobe` RSS: ~12.0 MB.
-- Kernel: 11,510,816 bytes; rootfs: 16,777,216 bytes; image: 64,000,000 bytes.
-- Root tree: 368 files (~11 MB content).
+- 20/20 consecutive fresh-state boots reached `darwin#` with rc=0 `uname -a`:
+  median 2.346 s, p95 2.352 s, min 2.338 s, max 2.357 s (host wall clock).
+- Idle host `vzprobe` RSS while at the prompt: 12,400 KiB.
+- Kernel: 11,510,928 bytes; rootfs: 16,777,216 bytes; EFI image:
+  64,000,000 bytes; root tree: 368 files (10,834,150 bytes content).
+  Two independent clean kernel builds are byte-identical
+  (SHA-256 `807e1cd22ab7b6b205b16c3441683207d29a9c8fe9878b9407b912641a984be4`).
+- Workload transcript: `uname -a` rc=0 and full `Darwin ... arm64` output,
+  file write/read/remove round trip, cleanup check, and sort pipeline all
+  rc=0 with final `MU_WORKLOAD_OK`.
+- Plugin serial/runtime-route self-tests: `PLUGIN_SELFTEST_RC=0` and
+  `PLUGIN_ROUTES_RC=0` against a temporary bundle with real guest `uname -a`.
+- Historical milestones 001–014 remain in `~/Desktop/darwin-mu/` and are
+  preserved as historical evidence; milestone 014's original report is
+  superseded by the verified fresh-state workload above (its transcript
+  contained the `uname`/sysctl failure and a marker before the workload).
 
 ## Layout
 
 - `support/` and `userspace/` — consolidated build pipeline and minimal
   userspace sources.
-- `probes/xnu-early/` — VZ EFI loader and ESP builder; default kernel is now
-  `VZGENERIC`.
+- `probes/xnu-early/` — VZ EFI loader and ESP builder.
 - `probes/userspace/` — probe sources and custom runtime wrapper sources.
-- `scripts/` — toolchain acquisition, LibSystem/image/tmux builds, milestone
-  reporting.
+- `scripts/` — toolchain acquisition, kernel/LibSystem/image/tmux/plugin
+  builds, workload checks, benchmarks, release verification.
 - `host/vzprobe/` — Swift Virtualization.framework host harness.
 - `patches/` — XNU VZGENERIC scaffold and tmux kqueue patch.
-- `docs/` — decisions, VZ contract, tmux patch rationale, Apple Container
-  guest-contract notes, toolchain provenance.
+- `docs/` — decisions, VZ contract, tmux rationale, Apple Container notes,
+  provenance and release notes.
+- `release/0.1.0/` — release evidence and receipts.
+- `tests/` — native guest, transcript, harness and plugin regression tests.
 
-## Build
+## Build and verify
 
 ```sh
+scripts/build-kernel.sh       # clean pinned XNU + patch -> build/kernel.development.vzgeneric
+scripts/build-image.sh        # HFS root + EFI VZ image -> build/darwin-mu-vz.img
 scripts/build-libsystem.sh    # rebuild custom libSystem from committed wrappers
-scripts/build-image.sh        # build HFS root + EFI VZ image and print SHA-256
 scripts/build-tmux.sh         # pinned tmux source + kqueue patch
+scripts/build-plugin.sh       # Swift/XPC Apple Container runtime plugin
+bash host/vzprobe/build.sh    # signed Virtualization.framework harness
+scripts/verify-release.sh     # tests, workload, transcript check, 20 boots, plugin selftest
 ```
 
-## Immediate next steps
+## Known limitations
 
-1. Implement the isolated experimental Apple Container runtime plugin
-   (`config.toml` runtime service, `bin/` binary) and Darwin/µ guest control
-   channel; keep installed runtime untouched.
-2. Add guest storage/mount/exec/attach coverage and practical command-line
-   workload verification.
-3. Complete final dependency closure/KDK audit and 0.1.0 packaging.
+- Apple Container plugin transport is the serial console; `dial`, `copyIn`,
+  `copyOut`, `snapshotDisk`, host mounts, and guest networking are not
+  implemented and return explicit unsupported errors.
+- Full `container run --runtime` CLI execution against the installed
+  apiserver requires a separate trial apiserver/launchd namespace; the
+  installed runtime is intentionally left untouched. Launchd/XPC bootstrap is
+  also restricted inside the gateway-hosted shell; self-test and protocol
+  build are verified without it.
+- The HFS/FAT image build currently produces a functionally identical but not
+  byte-identical image across runs because Apple's `hdiutil`/`diskutil`
+  stamp current volume/file times and random identifiers; the kernel itself
+  is built reproducibly from the pinned commit and patch.
+- Direct foreground tmux on `/dev/console` remains a nonblocking defect.

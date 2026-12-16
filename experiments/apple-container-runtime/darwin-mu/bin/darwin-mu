@@ -1,48 +1,97 @@
 #!/usr/bin/env python3
-"""Experimental Darwin/mu serial guest controller used by the plugin experiment.
+"""Darwin/mu serial guest controller.
 
-This is the first guest communication boundary: it boots the VZ image with the
-existing vzprobe harness and executes commands through the serial zsh console.
-It is intentionally separate from the installed Apple Container runtime.
+Boots the Virtualization.framework image through vzprobe, runs commands through
+the guest serial shell, and returns the real guest exit status for each command.
+The default path uses fresh EFI state and a read-only disk attachment. It is
+intentionally separate from the installed Apple Container runtime.
 """
 import argparse
+import json
 import os
 import re
+import secrets
+import select
 import subprocess
 import sys
+import tempfile
 import time
-import select
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 DEFAULT_IMAGE = os.path.join(ROOT, "build", "darwin-mu-vz.img")
-DEFAULT_VARS = os.path.join(ROOT, "host", "vzprobe", "vars.bin")
 VZPROBE = os.path.join(ROOT, "host", "vzprobe", "vzprobe")
+
+ANSI_RE = re.compile(rb"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07]*(?:\x07|\x1b\\)|[@-Z\\-_])")
+
+
+def clean_text(data):
+    data = ANSI_RE.sub(b"", data)
+    text = data.decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "")
+    return "".join(ch for ch in text if ch in "\n\t" or ord(ch) >= 32)
 
 
 class VM:
-    def __init__(self, image, vars_path, timeout=10):
+    def __init__(self, image=DEFAULT_IMAGE, vars_path=None, *, boot_timeout=15,
+                 reuse_vars=False, writable_disk=False, workload_timeout=20):
+        if not os.path.isfile(image):
+            raise ValueError(f"image does not exist: {image}")
+        if not os.path.isfile(VZPROBE):
+            raise ValueError(f"vzprobe does not exist: {VZPROBE}")
+        self._tmp = None
+        if vars_path is None:
+            self._tmp = tempfile.TemporaryDirectory(prefix="darwin-mu-")
+            vars_path = os.path.join(self._tmp.name, "vars.bin")
+        elif os.path.exists(vars_path) and not reuse_vars:
+            raise ValueError(f"EFI variable store exists: {vars_path} (use a fresh path or reuse_vars)")
+        self.image = image
+        self.vars_path = vars_path
         self.buf = b""
+        self.raw = bytearray()
+        self._err = tempfile.TemporaryFile()
+        args = [VZPROBE]
+        if reuse_vars:
+            args.append("--reuse-vars")
+        if writable_disk:
+            args.append("--writable-disk")
+        args += [image, vars_path, str(workload_timeout)]
         self.p = subprocess.Popen(
-            [VZPROBE, image, vars_path, str(timeout)],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self._err,
         )
-        self._read_until(b"darwin# ", timeout=timeout)
+        ready = self._read_until(b"darwin# ", timeout=boot_timeout)
+        if ready is None:
+            err = self._stderr_tail()
+            self.stop()
+            raise RuntimeError("guest did not reach the shell prompt" + (f": {err}" if err else ""))
 
-    def _read_until(self, marker, timeout=10):
+    def _stderr_tail(self):
+        try:
+            self._err.seek(0)
+            return clean_text(self._err.read()).strip()
+        except Exception:
+            return ""
+
+    def _fill(self, timeout):
+        r, _, _ = select.select([self.p.stdout], [], [], min(0.05, max(0.0, timeout)))
+        if r:
+            chunk = os.read(self.p.stdout.fileno(), 4096)
+            if not chunk:
+                return False
+            self.buf += chunk
+            self.raw += chunk
+            return True
+        if self.p.poll() is not None:
+            return False
+        return True
+
+    def _read_until(self, marker, timeout=15):
         end = time.monotonic() + timeout
         while time.monotonic() < end:
-            r, _, _ = select.select([self.p.stdout], [], [], 0.05)
-            if r:
-                c = os.read(self.p.stdout.fileno(), 4096)
-                if not c:
-                    break
-                self.buf += c
-            elif self.p.poll() is not None:
-                break
             if marker in self.buf:
                 i = self.buf.index(marker) + len(marker)
                 out, self.buf = self.buf[:i], self.buf[i:]
                 return out
+            if not self._fill(end - time.monotonic()):
+                break
         return None
 
     def _read_re(self, pattern, timeout=15):
@@ -54,60 +103,154 @@ class VM:
                 i = m.end()
                 out, self.buf = self.buf[:i], self.buf[i:]
                 return out, m
-            r, _, _ = select.select([self.p.stdout], [], [], 0.05)
-            if r:
-                c = os.read(self.p.stdout.fileno(), 4096)
-                if not c:
-                    break
-                self.buf += c
-            elif self.p.poll() is not None:
+            if not self._fill(end - time.monotonic()):
                 break
         return None, None
 
-    def run(self, cmd, timeout=15):
-        if len(cmd) > 180:
-            raise ValueError("serial line too long for console RX FIFO")
-        sent = (cmd + "; echo __MU_RC=$?\r").encode()
-        self.p.stdin.write(sent)
+    def run(self, cmd, timeout=20):
+        if not cmd or len(cmd) > 180:
+            raise ValueError("serial command must be 1-180 characters for the console RX FIFO")
+        nonce = secrets.token_hex(4)
+        begin = f"__MU_BEGIN_{nonce}"
+        marker = f"__MU_RC_{nonce}"
+        # Echoed input contains printf format strings with %s, not the runtime
+        # marker. Capture only bytes emitted between the runtime begin/end lines.
+        payload = (
+            f"printf '\\n__MU_BEGIN_%s\\n' '{nonce}'; {cmd}; __mu_rc=$?; "
+            f"printf '\\n__MU_RC_%s=%d\\n' '{nonce}' \"$__mu_rc\"\r"
+        )
+        if len(payload) > 180:
+            raise ValueError("serial command envelope exceeds 180 characters for the console RX FIFO")
+        self.p.stdin.write(payload.encode())
         self.p.stdin.flush()
-        chunk, m = self._read_re(rb"__MU_RC=(\d+)", timeout=timeout)
+        chunk, m = self._read_re((marker + r"=(\d+)").encode(), timeout=timeout)
         if chunk is None:
-            raise RuntimeError("timeout waiting for command completion")
+            err = self._stderr_tail()
+            raise RuntimeError("timeout waiting for command completion" + (f": {err}" if err else ""))
         rc = int(m.group(1))
-        # Strip echo and marker noise, keep the command output.
-        text = chunk.replace(b"\r", b"").decode("utf-8", "replace")
-        lines = [l for l in text.split("\n") if "__MU_RC=" not in l]
-        cleaned = "\n".join(lines)
-        return rc, cleaned
+        mbegin = re.search(re.escape(begin.encode()) + rb"\r*\n", chunk)
+        finish = chunk.rfind(marker.encode())
+        if mbegin is None or finish < mbegin.end():
+            raise RuntimeError("guest command output markers were not observed")
+        data = chunk[mbegin.end():finish]
+        text = clean_text(data).strip("\n")
+        return rc, text
 
     def stop(self):
         try:
-            self.p.terminate()
-            self.p.wait(timeout=2)
+            if self.p.poll() is None:
+                self.p.terminate()
+                try:
+                    self.p.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    self.p.kill()
+                    self.p.wait(timeout=2)
         except Exception:
+            pass
+        try:
+            self._err.close()
+        except Exception:
+            pass
+        for pipe in (self.p.stdin, self.p.stdout):
             try:
-                self.p.kill()
+                if pipe:
+                    pipe.close()
             except Exception:
                 pass
+        if self._tmp is not None:
+            self._tmp.cleanup()
+            self._tmp = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.stop()
+
+
+def run_workload(vm, timeout):
+    checks = [
+        ("uname", "/bin/uname -a", ["Darwin ", "arm64"], ["Invalid argument"]),
+        ("file-roundtrip",
+         "mkdir /tmp/mu && echo hi > /tmp/mu/f && cat /tmp/mu/f && rm -rf /tmp/mu",
+         ["hi"], []),
+        ("file-clean", "test ! -e /tmp/mu && echo MU_FILE_CLEAN", ["MU_FILE_CLEAN"], []),
+        ("sort", "printf 'b\\na\\n' | sort", ["a", "b"], []),
+    ]
+    records = []
+    for name, cmd, required, forbidden in checks:
+        rc, out = vm.run(cmd, timeout=timeout)
+        records.append({"name": name, "command": cmd, "rc": rc, "output": out})
+        bad = [needle for needle in forbidden if needle in out]
+        missing = [needle for needle in required if needle not in out]
+        if rc != 0 or bad or missing:
+            raise RuntimeError(
+                f"workload check {name} failed: rc={rc} missing={missing or None} "
+                f"forbidden={bad or None} output={out!r}"
+            )
+    return records
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("command", nargs=argparse.REMAINDER)
     ap.add_argument("--image", default=DEFAULT_IMAGE)
-    ap.add_argument("--vars", default=DEFAULT_VARS)
+    ap.add_argument("--vars")
+    ap.add_argument("--reuse-vars", action="store_true")
+    ap.add_argument("--writable-disk", action="store_true")
+    ap.add_argument("--boot-timeout", type=float, default=15)
+    ap.add_argument("--timeout", type=float, default=20)
+    ap.add_argument("--workload", action="store_true",
+                    help="run the release guest workload and emit final success only after it passes")
+    ap.add_argument("--log", help="write cleaned command output and statuses to this file")
+    ap.add_argument("--serial-log", help="write the complete raw guest serial output to this file")
     args = ap.parse_args()
-    if not args.command:
+    cmd = " ".join(args.command)
+    if not args.workload and not cmd:
         ap.print_help()
         return 2
-    vm = VM(args.image, args.vars)
+    if args.boot_timeout <= 0 or args.timeout <= 0:
+        ap.error("timeouts must be positive")
+    vm = None
     try:
-        rc, out = vm.run(" ".join(args.command))
+        vm = VM(args.image, args.vars, boot_timeout=args.boot_timeout,
+                reuse_vars=args.reuse_vars, writable_disk=args.writable_disk,
+                workload_timeout=max(args.boot_timeout, args.timeout) + 10)
+        if args.workload:
+            try:
+                records = run_workload(vm, args.timeout)
+            finally:
+                if args.serial_log:
+                    with open(args.serial_log, "wb") as fh:
+                        fh.write(vm.raw)
+            for rec in records:
+                print(f"[{rec['rc']}] {rec['name']}: {rec['output']}")
+                if args.log:
+                    with open(args.log, "a", encoding="utf-8") as fh:
+                        fh.write(f"$ {rec['command']}\n{rec['output']}\n[rc={rec['rc']}]\n\n")
+            print("MU_WORKLOAD_OK")
+            if args.log:
+                with open(args.log, "a", encoding="utf-8") as fh:
+                    fh.write("MU_WORKLOAD_OK\n")
+            return 0
+        rc, out = vm.run(cmd, timeout=args.timeout)
+        if args.serial_log:
+            with open(args.serial_log, "wb") as fh:
+                fh.write(vm.raw)
         sys.stdout.write(out)
+        if out and not out.endswith("\n"):
+            sys.stdout.write("\n")
         sys.stdout.flush()
+        if args.log:
+            with open(args.log, "a", encoding="utf-8") as fh:
+                fh.write(f"$ {cmd}\n{out}\n[rc={rc}]\n\n")
         return rc
+    except (ValueError, RuntimeError) as exc:
+        print(f"darwin-mu: {exc}", file=sys.stderr)
+        return 1
     finally:
-        vm.stop()
+        if vm is not None:
+            vm.stop()
 
 
 if __name__ == "__main__":
