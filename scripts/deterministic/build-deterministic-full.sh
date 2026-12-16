@@ -3,22 +3,25 @@
 #
 # Usage:
 #   scripts/deterministic/build-deterministic-full.sh \
-#       [--build-dir DIR] [--root-tree DIR] [--kernel FILE] [--loader FILE]
+#       [--build-dir DIR] [--root-tree DIR] [--kernel FILE] [--loader FILE] \
+#       [--root-size SIZE]
 #
 # Defaults adapt to the canonical repository:
 #   build-dir  $ROOT/build/deterministic
 #   root-tree  $ROOT/build/root/console-tree
+#   root-size  16m (passed to hdiutil; e.g. 32m for a consolidated guest root)
 #   kernel     ${KERNEL:-$HOME/Code/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric}
 #   loader     $ROOT/probes/xnu-early/loader.c
 #
-# The environment variables BUILD_DIR, ROOT_TREE, KERNEL, LOADER and LLD_LINK
-# can also be used. Output: root.hfs, esp.img, BOOTAA64.EFI, loader.o, kernel
-# copy and canonical content manifests under the build directory.
+# The environment variables BUILD_DIR, ROOT_TREE, ROOT_SIZE, KERNEL, LOADER and
+# LLD_LINK can also be used. Output: root.hfs, esp.img, BOOTAA64.EFI, loader.o,
+# kernel copy and canonical content manifests under the build directory.
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT=$(CDPATH= cd -- "$HERE/../.." && pwd)
 BUILD_DIR=${BUILD_DIR:-$ROOT/build/deterministic}
 ROOT_TREE=${ROOT_TREE:-$ROOT/build/root/console-tree}
+ROOT_SIZE=${ROOT_SIZE:-16m}
 KERNEL=${KERNEL:-$HOME/Code/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric}
 LOADER=${LOADER:-$ROOT/probes/xnu-early/loader.c}
 LLD_LINK=${LLD_LINK:-/opt/homebrew/bin/lld-link}
@@ -29,7 +32,8 @@ while [ $# -gt 0 ]; do
     --root-tree) ROOT_TREE=$2; shift 2 ;;
     --kernel) KERNEL=$2; shift 2 ;;
     --loader) LOADER=$2; shift 2 ;;
-    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+    --root-size) ROOT_SIZE=$2; shift 2 ;;
+    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -53,7 +57,7 @@ cp -p "$LOADER" "$BASE/loader.c"
 echo "== build $(date -u +%Y-%m-%dT%H:%M:%SZ) dir=$BASE" > "$BASE/logs/commands.txt"
 
 # 1. HFS+ root image with deterministic metadata and source-tree mode patch.
-python3 "$HERE/root-image.py" --tree "$BASE/root-tree" --output "$BASE/root.raw.hfs" --size 16m \
+python3 "$HERE/root-image.py" --tree "$BASE/root-tree" --output "$BASE/root.raw.hfs" --size "$ROOT_SIZE" \
   > "$BASE/logs/root-image.stdout.log" 2> "$BASE/logs/root-image.stderr.log"
 python3 "$DET" hfs "$BASE/root.raw.hfs" --modes-from-tree "$BASE/root-tree" \
   --output "$BASE/root.hfs" > "$BASE/logs/hfs-patch.json"

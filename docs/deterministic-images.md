@@ -15,6 +15,8 @@ read-only validation script).
   - `--kernel` / `KERNEL`:
     `${KERNEL:-$HOME/Code/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric}`
   - `--loader` / `LOADER`: `$ROOT/probes/xnu-early/loader.c`
+  - `--root-size` / `ROOT_SIZE`: `16m` by default; passed to `root-image.py`
+    (`32m` was used for the consolidated Phase 1.5 image)
   - `LLD_LINK`: `/opt/homebrew/bin/lld-link`
 - `root-image.py` — creates the raw page-aligned HFS+ root with `hdiutil`
   (defaults resolve to the canonical repository root: `build/root/tree` and
@@ -50,7 +52,8 @@ scripts/deterministic/build-deterministic-full.sh \
   --build-dir build/deterministic-check \
   --root-tree build/root/console-tree \
   --kernel "$HOME/Code/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric" \
-  --loader probes/xnu-early/loader.c
+  --loader probes/xnu-early/loader.c \
+  --root-size 32m
 
 # Verify mode equality (including sticky bits) and image structure.
 python3 scripts/deterministic/check-mode-equality.py \
