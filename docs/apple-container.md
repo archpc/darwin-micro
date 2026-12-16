@@ -42,17 +42,20 @@ Containerization 0.54.0 (`baf212e5a8e432e539beee325050aa26443a154d`).
 ## 0.1.0 implementation status
 
 `experiments/apple-container-runtime/darwin-mu-runtime/` implements an
-isolated Swift/XPC runtime service (`scripts/build-plugin.sh`). It implements
+isolated Swift/XPC runtime service (`scripts/build-plugin.sh`). It handles
 the runtime lifecycle routes used by a container run (`createEndpoint`,
-`bootstrap`, `state`, `statistics`, `createProcess`, `start`, `wait`, `kill`,
-`resize`, `stop`, `shutdown`, `clean`), launches the verified
+`bootstrap`, `state`, `statistics`, `createProcess`, `start`, `wait`,
+`kill`, `resize`, `stop`, `shutdown`, `clean`), launches the verified
 Virtualization.framework guest through `vzprobe`, and executes guest commands
-over the serial console with real exit statuses. It does not implement vsock
-`dial`, file copy, disk snapshots, host mounts, or guest networking; those
-routes return explicit unsupported errors rather than stubbing success.
+over the serial console with real exit statuses. `resize`/`clean` are
+accepted no-ops, `statistics` is a minimal stub, and `kill` records local exit
+137 rather than delivering a guest signal. Only vsock `dial`, file copy, and
+disk snapshot return explicit unsupported errors; host mounts and guest
+networking are not implemented.
 
 The plugin is kept out of the installed `/opt/homebrew/libexec/container-plugins`
 root. Full CLI end-to-end execution against the installed apiserver would
 require restarting or separately provisioning `com.apple.container.apiserver`,
 which is outside the no-installed-runtime-modification constraint; the
-plugin self-test and protocol build are verified independently.
+plugin self-test, route-handler self-test, and protocol build are verified
+independently.

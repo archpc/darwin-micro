@@ -10,8 +10,9 @@ to the virtio notify address.
 
 Loader (`probes/xnu-early/loader.c`):
 - EFI SimpleFileSystem reads `\EFI\BOOT\KERNEL.MACHO`.
-- Allocates 16 MiB source and 64 MiB identity-mapped destination (16 MiB
-  aligned) via AllocatePages (EfiLoaderCode for destination).
+- Allocates 16 MiB source and an 80 MiB identity-mapped destination window
+  (16 MiB aligned, leaving 64 MiB usable) via AllocatePages (EfiLoaderCode for
+  destination).
 - Parses Mach-O 64 segments, copies virtual->physical at base+0x4000, zeros BSS.
 - Builds boot_args v2 at base+0x1000000, virtBase=0xfffffff007000000,
   physBase=base, memSize to 0x90000000 (512 MiB VZ RAM), command line filled.

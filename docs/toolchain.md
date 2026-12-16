@@ -43,5 +43,5 @@ Historical (retired BCM2711 work, kept for provenance only):
   `c45e677102f1ababa36c3727978164337c3aac1eeba71b01469d307d4dd40c90`
 
 Local SDK modifications for the retired 26.5 XNU build were not carried forward
-without need. `patches/retired-bcm2711/` records the 27.3 compatibility edits
-for reference.
+without need. `patches/kdk-27.3-trustcache-image4-compat.patch` records the
+27.3 compatibility edit retained for provenance.

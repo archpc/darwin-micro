@@ -32,6 +32,7 @@ def main():
     receipt = {
         "release": "0.1.0",
         "source_commit": head,
+        "source_commit_note": "Repository HEAD immediately before receipt generation; the receipt commit and later documentation commits may follow on the branch.",
         "branch": git("branch", "--show-current"),
         "host": {
             "uname": "Darwin Honk 27.3.0 arm64 (macOS 27.3, build 26C62)",
@@ -69,17 +70,26 @@ def main():
             "transcript_check": "release/0.1.0/evidence/transcript-check.log",
             "benchmark": "release/0.1.0/evidence/benchmark.json",
             "plugin_selftest": "release/0.1.0/evidence/plugin-selftest.log",
+            "plugin_routes_selftest": "release/0.1.0/evidence/plugin-routes-selftest.log",
+            "host_metrics": "release/0.1.0/evidence/host-metrics.json",
+            "gate_log": "release/0.1.0/evidence/verify-release.log",
             "verification_script": "scripts/verify-release.sh",
         },
         "benchmark": benchmark,
         "app_container": {
             "plugin": "experiments/apple-container-runtime/darwin-mu-runtime",
             "transport": "serial console",
-            "implemented_routes": [
+            "routes_with_handlers": [
                 "createEndpoint", "bootstrap", "state", "statistics", "stop",
                 "shutdown", "createProcess", "start", "wait", "kill", "resize",
                 "clean",
             ],
+            "partial_or_stub_routes": {
+                "statistics": "minimal stub; numProcesses fixed at 1",
+                "resize": "accepted no-op",
+                "clean": "accepted no-op",
+                "kill": "non-init records local exit 137 without guest signal; init stops VM",
+            },
             "explicit_unsupported_routes": ["dial", "copyIn", "copyOut", "snapshotDisk"],
             "installed_runtime_modified": False,
             "launchd_e2e": "blocked by gateway-hosted launchctl policy; self-test and build verified",
@@ -89,6 +99,8 @@ def main():
             "HFS/FAT image builds are functionally reproducible but not byte-identical due host hdiutil/diskutil timestamps and IDs.",
             "Direct foreground tmux on /dev/console remains a known nonblocking defect.",
             "Installed Apple Container apiserver was not restarted or modified; full CLI E2E needs a separate trial launchd/apiserver namespace.",
+            "Runtime plugin resize/clean are no-ops, statistics is a minimal stub, and non-init kill records local exit 137 without a guest signal.",
+            "Host mounts and guest networking are not implemented; only dial/copyIn/copyOut/snapshotDisk return explicit unsupported errors.",
         ],
     }
     out = REL / "receipt.json"

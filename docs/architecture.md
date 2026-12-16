@@ -90,8 +90,9 @@ XPC runtime plugin implementation:
   under launchd with Mach service
   `com.apple.container.runtime.darwin-mu-runtime.<id>`.
 - Reads bundle configuration from `runtime-configuration.json`
-  (`containerConfiguration`) with legacy `config.json` fallback for its
-  self-test.
+  (`containerConfiguration`), with a generic hand-written `config.json`
+  fallback for local tests; the route self-test uses
+  `runtime-configuration.json`.
 - Implements lifecycle and process routes over XPC, boots the verified
   `vzprobe` guest, and maps guest commands to Container API stdio descriptors
   with real exit statuses.

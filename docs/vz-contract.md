@@ -36,7 +36,7 @@ FreeBSD-vz, cloud-boot) plus local probes.
 - Negotiate `VIRTIO_F_VERSION_1` only. TX queue is queue 1 (`1af4:1043`
   reported `num_queues=4`, `queue_size=256`, notify offset 0x4...).
 - `probes/efi-console` sends successfully while UEFI Boot Services are active:
-  host `vzprobe` serial log received `DARWIN-MU-VZ-CONSOLE-OK`, and the EFI
+  host `vzprobe` serial log received `DARWIN-MU-VZ-CONSOLE-TX-COMPLETE`, and the EFI
   variable trace records `driver_ok_status=0x0f`, `used_idx=1`.
 
 ## XNU port direction

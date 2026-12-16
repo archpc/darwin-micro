@@ -65,19 +65,22 @@ repo-relative packaging paths.
 - Runtime plugin: `experiments/apple-container-runtime/darwin-mu-runtime/bin/darwin-mu-runtime`.
 - Verification: `scripts/verify-release.sh` runs unit/integration tests,
   fresh-state workload, transcript validation, 20 fresh-state benchmark
-  boots, and plugin serial self-test.
+  boots, and plugin serial and route-handler self-tests.
 
 ## Apple Container integration boundary
 
-The plugin implements the runtime service XPC routes for a serial-controlled
-Darwin guest: endpoint creation, bootstrap/state/statistics, process
-create/start/wait/kill/resize, stop/shutdown, and clean. It returns explicit
-unsupported errors for vsock `dial`, file copy and disk snapshot, and does not
-claim host mounts or guest networking. The installed Apple Container runtime
-and `/opt/homebrew` install root are untouched. Full CLI E2E requires a
-separate trial apiserver/launchd namespace, which was not authorized from the
-gateway-hosted shell; this is documented as an external environment blocker,
-not as a passing integration claim.
+The plugin implements handlers for the runtime service XPC routes for a
+serial-controlled Darwin guest: endpoint creation, bootstrap/state, process
+create/start/wait/kill, stop/shutdown, plus resize/clean/statistics.
+`resize` and `clean` are accepted no-ops, `statistics` is a minimal stub with
+`numProcesses: 1`, and `kill` records a local exit 137 for non-init processes
+rather than delivering a guest signal. Explicit unsupported errors are
+returned only for vsock `dial`, file copy (`copyIn`/`copyOut`) and
+`snapshotDisk`; host mounts and guest networking are not implemented. The
+installed Apple Container runtime and `/opt/homebrew` install root are
+untouched. Full CLI E2E requires a separate trial apiserver/launchd namespace,
+which was not authorized from the gateway-hosted shell; this is documented as
+an external environment blocker, not as a passing integration claim.
 
 ## Known limitations / nonblocking defects
 

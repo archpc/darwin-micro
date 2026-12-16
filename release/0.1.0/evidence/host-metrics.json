@@ -1,0 +1,23 @@
+{
+  "artifacts": {
+    "image": {
+      "bytes": 64000000,
+      "sha256": "2d383b491b89930f7e98d112cf54ac55440ba14c6993a4744992cd40e9453347"
+    },
+    "kernel": {
+      "bytes": 11510928,
+      "sha256": "807e1cd22ab7b6b205b16c3441683207d29a9c8fe9878b9407b912641a984be4"
+    }
+  },
+  "host": {
+    "macos": "27.3",
+    "uname": "arm64 Darwin"
+  },
+  "measured_at": "2026-12-16T01:08:32Z",
+  "root_tree": {
+    "content_bytes": 13519726,
+    "files": 371,
+    "path": "/Users/sein/Code/darwin-micro-work/build/root/console-tree"
+  },
+  "vzprobe_idle_rss_kib": 12256
+}

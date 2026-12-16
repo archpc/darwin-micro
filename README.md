@@ -56,17 +56,20 @@ experimental Apple Container runtime plugin.
 ## 0.1.0 measurements (raw evidence in `release/0.1.0/evidence/`)
 
 - 20/20 consecutive fresh-state boots reached `darwin#` with rc=0 `uname -a`:
-  median 2.330 s, p95 2.331 s, min 2.328 s, max 2.340 s (host wall clock).
-- Idle host `vzprobe` RSS while at the prompt: 12,400 KiB.
-- Kernel: 11,510,928 bytes; rootfs: 16,777,216 bytes; EFI image:
-  64,000,000 bytes; root tree: 368 files (10,834,150 bytes content).
+  median 2.328 s, p95 2.329 s, min 2.326 s, max 2.330 s (host wall clock).
+- Host metrics evidence (`release/0.1.0/evidence/host-metrics.json`): idle
+  `vzprobe` RSS 12,256 KiB; kernel 11,510,928 bytes; EFI image 64,000,000
+  bytes; root tree 371 files / 13,519,726 content bytes; rootfs 16,777,216
+  bytes.
   Two independent clean kernel builds are byte-identical
   (SHA-256 `807e1cd22ab7b6b205b16c3441683207d29a9c8fe9878b9407b912641a984be4`).
 - Workload transcript: `uname -a` rc=0 and full `Darwin ... arm64` output,
   file write/read/remove round trip, cleanup check, and sort pipeline all
   rc=0 with final `MU_WORKLOAD_OK`.
 - Plugin serial/runtime-route self-tests: `PLUGIN_SELFTEST_RC=0` and
-  `PLUGIN_ROUTES_RC=0` against a temporary bundle with real guest `uname -a`.
+  `PLUGIN_ROUTES_RC=0` against a temporary `runtime-configuration.json`
+  bundle with real guest `uname -a`; outputs are in
+  `evidence/plugin-selftest.log` and `evidence/plugin-routes-selftest.log`.
 - Historical milestones 001–014 remain in `~/Desktop/darwin-mu/` and are
   preserved as historical evidence; milestone 014's original report is
   superseded by the verified fresh-state workload above (its transcript
@@ -92,21 +95,39 @@ experimental Apple Container runtime plugin.
 
 ## Build and verify
 
+Local prerequisites (outside the repository, not committed):
+
+- XNU source repository at `$HOME/Code/darwin-micro-work-vz/xnu` plus the
+  external build tree at `$HOME/Code/darwin-micro-work-vz`; override with
+  `DARWIN_MU_XNU_REPO` / `DARWIN_MU_WORK_VZ`.
+- Local Apple SDK/KDK under `toolchain/` (or
+  `$HOME/Code/darwin-micro/toolchain/`); override with `KDKROOT` /
+  `DARWIN_MU_SDK`.
+- Existing root tree at `$HOME/Code/darwin-micro-work/build/root/console-tree`;
+  override with `ROOT_TREE`.
+- Existing runtime tree for `build-libsystem.sh` at
+  `$HOME/Code/darwin-micro-work/build/console-runtime-root` and
+  `build/system-runtime/init.o`; override with `DARWIN_MU_RUNTIME_ROOT` /
+  `DARWIN_MU_INIT_OBJ`.
+
 ```sh
-scripts/build-kernel.sh       # clean pinned XNU + patch -> build/kernel.development.vzgeneric
+scripts/build-kernel.sh       # pinned XNU + patch -> build/kernel.development.vzgeneric
 scripts/build-image.sh        # HFS root + EFI VZ image -> build/darwin-mu-vz.img
 scripts/build-libsystem.sh    # rebuild custom libSystem from committed wrappers
 scripts/build-tmux.sh         # pinned tmux source + kqueue patch
 scripts/build-plugin.sh       # Swift/XPC Apple Container runtime plugin
 bash host/vzprobe/build.sh    # signed Virtualization.framework harness
-scripts/verify-release.sh     # tests, workload, transcript check, 20 boots, plugin selftest
+scripts/verify-release.sh     # tests, workload, transcript check, 20 boots, plugin selftests
 ```
 
 ## Known limitations
 
-- Apple Container plugin transport is the serial console; `dial`, `copyIn`,
-  `copyOut`, `snapshotDisk`, host mounts, and guest networking are not
-  implemented and return explicit unsupported errors.
+- Apple Container plugin transport is the serial console. `dial` (vsock),
+  `copyIn`, `copyOut`, and `snapshotDisk` return explicit unsupported errors.
+  Host mounts and guest networking are not implemented. `resize` and `clean`
+  are accepted no-ops, `statistics` is a minimal stub with `numProcesses: 1`,
+  and `kill` marks a non-init process exit 137 in host state rather than
+  sending a guest signal (and stops the VM for the init process).
 - Full `container run --runtime` CLI execution against the installed
   apiserver requires a separate trial apiserver/launchd namespace; the
   installed runtime is intentionally left untouched. Launchd/XPC bootstrap is

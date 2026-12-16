@@ -40,9 +40,14 @@ Use `scripts/build-tmux.sh`:
    links `-lncurses` to the system stub; Darwin/µ stages `libncursesw.6.dylib`).
 4. Strip the binary (`strip -x`) and record its SHA-256. On Honk, the resulting binary SHA-256 is `09e5b459ee20e047368ac26ddcca8713608964a2bcec86d73a74da6e8ee11ec7`.
 
-The binary is staged into `build/root/console-tree/opt/homebrew/bin/tmux-src`
-for tests only; the baseline root image remains tmux-free. The stripped patched
-binary plus `probes/userspace/tmux-pty-test.c` produced milestone 012.
+The historical probe binary was staged as
+`build/root/console-tree/opt/homebrew/bin/tmux-src`; the current release root
+tree used by `scripts/build-image.sh` contains `opt/homebrew/bin/tmux` and
+`bin/tmux -> ../opt/homebrew/bin/tmux`, and `probes/userspace/tmux-pty-test.c`
+still references the historical `tmux-src` path. The stripped patched binary
+plus `probes/userspace/tmux-pty-test.c` produced milestone 012; the historical
+tmux binary SHA-256 above is not attached to current release evidence and
+needs re-evidence before being treated as a 0.1.0 artifact claim.
 
 ## Verified behavior (historical milestone 012 raw log)
 

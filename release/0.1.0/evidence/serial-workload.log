@@ -1,35 +1,35 @@
 LOADER: entering XNU kernel
 XNU-EARLY-BOUNDARY-OK
 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC
-pmap_startup() init/release time: 205 microsec
-vm_page_bootstrap: 16038 free pages, 12634 wired pages
+pmap_startup() init/release time: 192 microsec
+vm_page_bootstrap: 16035 free pages, 12637 wired pages
 VM bootstrap: 73 maps, 128 entries and 16 nodes available
 Enable all vm_debug options with boot-arg vm_debug=1
 Maximum number of VM swap files: 5
-ipc_kernel_map          : 0xfffffff01c866000 - 0xfffffff01e866000 (32M)
-kmem_io                 : 0xfffffff01e866000 - 0xfffffff05e866000 (1024M)
-gIOKitPageableFixed     : 0xfffffff05e866000 - 0xfffffff0be866000 (1536M)
-compressor              : 0xfffffff0be866000 - 0xfffffff0c58a0000 (112M)
-bsd_pageable            : 0xfffffff0c58a0000 - 0xfffffff0c6122000 (8M)
-mb                      : 0xfffffff0c6122000 - 0xfffffff0c6162000 (256K)
-zone_meta               : 0xfffffff0c6162000 - 0xfffffff0cc1c2000 (96M)
-kmem_data_private_range : 0xfffffff0cc1c2000 - 0xfffffff287d70000 (6G)
-bufferhdr               : 0xfffffff287d70000 - 0xfffffff287d9e000 (184K)
-ipc_kernel_copy_map     : 0xfffffff287d9e000 - 0xfffffff28859e000 (8M)
-kmem_data_shared_range  : 0xfffffff28859e000 - 0xfffffff44414c000 (6G)
-zones                   : 0xfffffff44414c000 - 0xfffffffa4414c000 (24G)
-kmem_ptr_range_0        : 0xfffffffa4414c000 - 0xfffffffbffcfb000 (6G)
+ipc_kernel_map          : 0xfffffff04d820000 - 0xfffffff04f820000 (32M)
+ipc_kernel_copy_map     : 0xfffffff04f820000 - 0xfffffff050020000 (8M)
+bsd_pageable            : 0xfffffff050020000 - 0xfffffff0508a2000 (8M)
+zone_meta               : 0xfffffff0508a2000 - 0xfffffff056902000 (96M)
+bufferhdr               : 0xfffffff056902000 - 0xfffffff056930000 (184K)
+zones                   : 0xfffffff056930000 - 0xfffffff656930000 (24G)
+compressor              : 0xfffffff656930000 - 0xfffffff65d96a000 (112M)
+kmem_data_private_range : 0xfffffff65d96a000 - 0xfffffff808fda000 (6G)
+mb                      : 0xfffffff808fda000 - 0xfffffff80901a000 (256K)
+kmem_ptr_range_0        : 0xfffffff80901a000 - 0xfffffff9b468b000 (6G)
+kmem_data_shared_range  : 0xfffffff9b468b000 - 0xfffffffb5fcfb000 (6G)
+gIOKitPageableFixed     : 0xfffffffb5fcfb000 - 0xfffffffbbfcfb000 (1536M)
+kmem_io                 : 0xfffffffbbfcfb000 - 0xfffffffbffcfb000 (1024M)
 vm: "vm_compressor_mode" is 2
 Unable to find vm tag  for btlog
-zone_init: map VM    0xfffffff44414c000:0xfffffff52a7b1000 (3686M, 3686M usable)
-zone_init: map RO    0xfffffff52a7b1000:0xfffffff577488000 (1228M, 1228M usable)
-zone_init: map GEN0  0xfffffff577488000:0xfffffff65daed000 (3686M, 3686M usable)
-zone_init: map GEN1  0xfffffff65daed000:0xfffffff744152000 (3686M, 3686M usable)
-zone_init: map GEN2  0xfffffff744152000:0xfffffff82a7b8000 (3686M, 3686M usable)
-zone_init: map GEN3  0xfffffff82a7b8000:0xfffffff910e1e000 (3686M, 3686M usable)
-zone_init: map DATA  0xfffffff910e1e000:0xfffffffa4414c000 (4915M, 4915M usable)
-zone_init: metadata  0xfffffff0c6172000:0xfffffff0cc172000 (96M)
-zone_init: metabits  0xfffffff0cc172000:0xfffffff0cc1b2000 (256K)
+zone_init: map VM    0xfffffff056930000:0xfffffff13cf95000 (3686M, 3686M usable)
+zone_init: map RO    0xfffffff13cf95000:0xfffffff189c6c000 (1228M, 1228M usable)
+zone_init: map GEN0  0xfffffff189c6c000:0xfffffff2702d1000 (3686M, 3686M usable)
+zone_init: map GEN1  0xfffffff2702d1000:0xfffffff356936000 (3686M, 3686M usable)
+zone_init: map GEN2  0xfffffff356936000:0xfffffff43cf9c000 (3686M, 3686M usable)
+zone_init: map GEN3  0xfffffff43cf9c000:0xfffffff523602000 (3686M, 3686M usable)
+zone_init: map DATA  0xfffffff523602000:0xfffffff656930000 (4915M, 4915M usable)
+zone_init: metadata  0xfffffff0508b2000:0xfffffff0568b2000 (96M)
+zone_init: metabits  0xfffffff0568b2000:0xfffffff0568f2000 (256K)
 zone_init: extra     0:0 (0B)
 VM bootstrap done: 71 maps, 104 entries and 12 nodes left
 standard timeslicing quantum is 10000 us
@@ -91,34 +91,34 @@ load_init_program: attempting to load /usr/appleinternal/sbin/launchd.developmen
 load_init_program: attempting to load /sbin/launchd
 load_init_program: /sbin/launchd exec succeeded
 init: PID 1 ready
-vnode_create_internal: alias vnode (vid = 70134250) is in state of change (start) v_flags = 0x820 v_numoutput = 0
-vnode_create_internal: alias vnode (vid = 70134250), is in state of change (end) v_flags = 0x820 v_numoutput = 0
+vnode_create_internal: alias vnode (vid = 70487166) is in state of change (start) v_flags = 0x820 v_numoutput = 0
+vnode_create_internal: alias vnode (vid = 70487166), is in state of change (end) v_flags = 0x820 v_numoutput = 0
 init: HFS RAM root is writable
 rc: startup complete
 init: start pid=2 status=0
 init: startup PASS
-[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004hpprintf '\n__MU_BEGIN_%s\n' '5521090f'; /bin/uname -a; __mu_rc=$?; printf [K  '\n__MU_RC_%s=%d\n' '5521090f' "$__mu_rc"[?2004l
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004hpprintf '\n__MU_BEGIN_%s\n' 'c85e83c1'; /bin/uname -a; __mu_rc=$?; printf [K  '\n__MU_RC_%s=%d\n' 'c85e83c1' "$__mu_rc"[?2004l
 
-__MU_BEGIN_5521090f
+__MU_BEGIN_c85e83c1
 Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64
 
-__MU_RC_5521090f=0
-[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004hpprintf '\n__MU_BEGIN_%s\n' '43bec591'; mkdir /tmp/mu && echo hi > /tmp/m [Kuu/f && cat /tmp/mu/f && rm -rf /tmp/mu; __mu_rc=$?; printf '\n__MU_RC_%s=%d\n' ' [K443bec591' "$__mu_rc"[?2004l
+__MU_RC_c85e83c1=0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004hpprintf '\n__MU_BEGIN_%s\n' 'f95abda2'; mkdir /tmp/mu && echo hi > /tmp/m [Kuu/f && cat /tmp/mu/f && rm -rf /tmp/mu; __mu_rc=$?; printf '\n__MU_RC_%s=%d\n' ' [Kff95abda2' "$__mu_rc"[?2004l
 
-__MU_BEGIN_43bec591
+__MU_BEGIN_f95abda2
 hi
 
-__MU_RC_43bec591=0
-[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004hpprintf '\n__MU_BEGIN_%s\n' 'f2f3141a'; test ! -e /tmp/mu && echo MU_FILE [K__CLEAN; __mu_rc=$?; printf '\n__MU_RC_%s=%d\n' 'f2f3141a' "$__mu_rc"[?2004l
+__MU_RC_f95abda2=0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004hpprintf '\n__MU_BEGIN_%s\n' '38433983'; test ! -e /tmp/mu && echo MU_FILE [K__CLEAN; __mu_rc=$?; printf '\n__MU_RC_%s=%d\n' '38433983' "$__mu_rc"[?2004l
 
-__MU_BEGIN_f2f3141a
+__MU_BEGIN_38433983
 MU_FILE_CLEAN
 
-__MU_RC_f2f3141a=0
-[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004hpprintf '\n__MU_BEGIN_%s\n' 'fa3f17a3'; printf 'b\na\n' | sort; __mu_rc=$ [K??; printf '\n__MU_RC_%s=%d\n' 'fa3f17a3' "$__mu_rc"[?2004l
+__MU_RC_38433983=0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004hpprintf '\n__MU_BEGIN_%s\n' 'd0f43dff'; printf 'b\na\n' | sort; __mu_rc=$ [K??; printf '\n__MU_RC_%s=%d\n' 'd0f43dff' "$__mu_rc"[?2004l
 
-__MU_BEGIN_fa3f17a3
+__MU_BEGIN_d0f43dff
 a
 b
 
-__MU_RC_fa3f17a3=0
+__MU_RC_d0f43dff=0

@@ -1,0 +1,5 @@
+darwin-mu-runtime: starting com.apple.container.runtime.darwin-mu-runtime.mu-test-routes, root=/var/folders/57/h9bvh6jn2c16rmpgfzdw7v940000gn/T//darwin-mu-routes.N3qv1I
+darwin-mu-runtime: vzprobe: vzprobe: starting
+darwin-mu-runtime: vzprobe: vzprobe: started
+state={"status":"running","containers":[{"networks":[],"configuration":{"initProcess":{"arguments":["-a"],"executable":"\/bin\/uname","environment":[],"workingDirectory":"\/"},"id":"mu-test-routes"},"status":"running"}],"networks":[]}
+PLUGIN_ROUTES_RC=0
