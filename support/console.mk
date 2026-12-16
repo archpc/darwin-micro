@@ -4,9 +4,10 @@ include $(dir $(lastword $(MAKEFILE_LIST)))runtime-version.mk
 CONSOLE := $(PROJECT_DIR)/build/console
 CONSOLE_TREE := $(PROJECT_DIR)/build/root/console-tree
 SHELL_COMMANDS := $(shell python3 -c 'import json; print(" ".join(json.load(open("$(PROJECT_DIR)/support/shell-commands.json"))))')
-CONSUMERS := launchd sh console-probe random-probe zsh vim less $(SHELL_COMMANDS)
+CONSUMERS := launchd sh console-probe random-probe zsh vim less sha256sum base64 cmp cksum od fsinfo $(SHELL_COMMANDS)
 CONSOLE_AUDIT := --root $(CONSOLE_TREE) --executable /sbin/launchd \
     --executable /bin/sh --executable /bin/zsh --executable /bin/vim --executable /bin/less --executable /usr/libexec/console-probe --executable /usr/libexec/random-probe \
+    --executable /bin/sha256sum --executable /bin/base64 --executable /bin/cmp --executable /bin/cksum --executable /bin/od --executable /usr/libexec/fsinfo \
     $(foreach name,$(SHELL_COMMANDS),--executable /bin/$(name)) \
     --report $(PROJECT_DIR)/build/console-runtime-audit.json
 .PHONY: all userland root gate audit
@@ -32,7 +33,7 @@ audit:
 	python3 $(PROJECT_DIR)/support/audit-runtime.py $(CONSOLE_AUDIT)
 	python3 $(PROJECT_DIR)/support/audit-user-instructions.py \
 	    $(CONSOLE_TREE)/sbin/launchd $(CONSOLE_TREE)/bin/* \
-	    $(CONSOLE_TREE)/usr/libexec/console-probe $(CONSOLE_TREE)/usr/libexec/random-probe $(CONSOLE_TREE)/usr/lib/dyld \
+	    $(CONSOLE_TREE)/usr/libexec/console-probe $(CONSOLE_TREE)/usr/libexec/random-probe $(CONSOLE_TREE)/usr/libexec/fsinfo $(CONSOLE_TREE)/usr/lib/dyld \
 	    $(CONSOLE_TREE)/usr/lib/libSystem.B.dylib $(CONSOLE_TREE)/usr/lib/system/*.dylib
 
 root: userland

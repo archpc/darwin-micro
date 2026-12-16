@@ -50,7 +50,7 @@ def ncurses(work, log):
     assert '@@ABIDECLS@@' in text
     header.write_text(text.replace('@@ABIDECLS@@', '/* Standalone: no historical ABI aliases. */'))
     run(['make', '-j8'], work, log)
-    run(['/usr/bin/tic', '-x', '-e', 'vt100,vt102,vt220,xterm,xterm-256color,ansi,dumb',
+    run(['/usr/bin/tic', '-x', '-e', 'vt100,vt102,vt220,xterm,xterm-256color,ansi,dumb,tmux-256color,screen,screen-256color',
          '-o', work / 'terminfo', ROOT / 'ncurses/ncurses/misc/terminfo.src'], work, log)
 
 
