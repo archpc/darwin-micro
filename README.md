@@ -25,14 +25,22 @@ isolated experimental path toward native Apple Container integration.
   kqueue/kevent verified in-guest.
 - Custom runtime `libSystem` wrappers and stack-check/memset shims are built
   reproducibly from `probes/userspace/` by `scripts/build-libsystem.sh`.
-- tmux `next-3.9` with the minimal Darwin kqueue patch
+- tmux `3.8a` with the minimal Darwin kqueue patch
   (`patches/tmux-allow-kqueue-darwin.patch`) is built reproducibly by
-  `scripts/build-tmux.sh`; detached sessions, panes, capture-pane, kill-server
-  and PTY-backed interactive attach/detach are verified (milestone 012).
-  Direct foreground tmux on `/dev/console` remains a known nonblocking
-  compatibility defect.
+  `scripts/build-tmux.sh` from the pinned official release archive; detached
+  sessions, panes, capture-pane, kill-server, foreground `new-session -d`
+  (0.034 s) and PTY-backed interactive attach/detach are verified. Non-attach
+  clients on the serial console still require stdio redirection.
+- Phase 1.5 adds minimal offline guest utilities (`sha256sum`, `base64`, `cmp`,
+  `cksum`, `od`/`hexdump`, optional `fsinfo`) plus `tmux-256color`/`screen`
+  terminfo entries, the VZ serial RX patches with a bounded single-host-write
+  contract (<=1,024 B per write, >=50 ms chunk gap), and reusable deterministic
+  HFS/ESP image tooling under `scripts/deterministic/` with sticky-bit mode
+  preservation. See `docs/phase15-foundation.md`.
 - `scripts/build-image.sh` produces `build/darwin-mu-vz.img` (16 MiB root,
-  VZ EFI loader + kernel + root) with printed SHA-256.
+  VZ EFI loader + kernel + root) with printed SHA-256. The Phase 1.5
+  foundation promotion left the canonical image unchanged; the consolidated
+  image is built next.
 - Milestones 001–013 are preserved in `~/Desktop/darwin-mu/`; serial logs live
   under `host/vzprobe/`.
 
