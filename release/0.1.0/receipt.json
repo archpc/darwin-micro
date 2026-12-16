@@ -1,5 +1,16 @@
 {
   "app_container": {
+    "cli_e2e": {
+      "log": "release/0.1.0/evidence/container-cli-e2e.log",
+      "method": "isolated com.apple.containex.* trial namespace with patched service-prefix copies",
+      "status": "passed",
+      "verified": [
+        "container run /bin/uname -a rc=0 with full Darwin arm64 output",
+        "container run /bin/echo rc=0 with container-cli-ok",
+        "container run /bin/sh -c 'exit 7' returns CLI exit 7",
+        "auto-remove cleanup and unchanged installed apiserver PID"
+      ]
+    },
     "explicit_unsupported_routes": [
       "dial",
       "copyIn",
@@ -7,7 +18,7 @@
       "snapshotDisk"
     ],
     "installed_runtime_modified": false,
-    "launchd_e2e": "blocked by gateway-hosted launchctl policy; self-test and build verified",
+    "launchd_e2e": "verified via isolated trial namespace; installed com.apple.container runtime untouched",
     "partial_or_stub_routes": {
       "clean": "accepted no-op",
       "kill": "non-init records local exit 137 without guest signal; init stops VM",
@@ -43,7 +54,7 @@
     },
     "runtime_plugin": {
       "path": "experiments/apple-container-runtime/darwin-mu-runtime/bin/darwin-mu-runtime",
-      "sha256": "7741f8cfef51e8e9ecf41f07a1005523a9fa9907e2671fd3a858689a774f5d5b"
+      "sha256": "6f419fa96a6b4c917ac038221cea7408cb01c84ec8f4135d115b6377959ad05e"
     }
   },
   "benchmark": {
@@ -52,149 +63,149 @@
       "macos": "27.3.0",
       "uname": "arm64 Darwin"
     },
-    "max_seconds": 2.329851916999999,
-    "median_seconds": 2.3281165415,
-    "min_seconds": 2.326192292,
-    "p95_seconds": 2.329434459000005,
+    "max_seconds": 2.3318602920000018,
+    "median_seconds": 2.3295832710000006,
+    "min_seconds": 2.3266591670000025,
+    "p95_seconds": 2.3309169170000006,
     "runs_failed": 0,
     "runs_passed": 20,
     "runs_requested": 20,
     "samples": [
       {
-        "boot_seconds": 2.327791708,
+        "boot_seconds": 2.330634791,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 1
       },
       {
-        "boot_seconds": 2.3280557080000004,
+        "boot_seconds": 2.3286373329999996,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 2
       },
       {
-        "boot_seconds": 2.3270072089999996,
+        "boot_seconds": 2.330258583,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 3
       },
       {
-        "boot_seconds": 2.3287538750000003,
+        "boot_seconds": 2.3309169170000006,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 4
       },
       {
-        "boot_seconds": 2.329851916999999,
+        "boot_seconds": 2.328325167000001,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 5
       },
       {
-        "boot_seconds": 2.326192292,
+        "boot_seconds": 2.3294228330000006,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 6
       },
       {
-        "boot_seconds": 2.327846041000001,
+        "boot_seconds": 2.329975499999998,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 7
       },
       {
-        "boot_seconds": 2.329002457999998,
+        "boot_seconds": 2.3300305409999993,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 8
       },
       {
-        "boot_seconds": 2.328335040999999,
+        "boot_seconds": 2.3270784590000027,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 9
       },
       {
-        "boot_seconds": 2.3273054160000015,
+        "boot_seconds": 2.329597584000002,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 10
       },
       {
-        "boot_seconds": 2.327995958999999,
+        "boot_seconds": 2.3302761249999975,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 11
       },
       {
-        "boot_seconds": 2.3280002909999986,
+        "boot_seconds": 2.3295713340000006,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 12
       },
       {
-        "boot_seconds": 2.328177374999999,
+        "boot_seconds": 2.329106291000002,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 13
       },
       {
-        "boot_seconds": 2.327587167000001,
+        "boot_seconds": 2.3275826250000016,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 14
       },
       {
-        "boot_seconds": 2.3284744999999987,
+        "boot_seconds": 2.3285229590000043,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 15
       },
       {
-        "boot_seconds": 2.3285594159999974,
+        "boot_seconds": 2.3266591670000025,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 16
       },
       {
-        "boot_seconds": 2.329434459000005,
+        "boot_seconds": 2.329665041999995,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 17
       },
       {
-        "boot_seconds": 2.328710833999999,
+        "boot_seconds": 2.3318602920000018,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 18
       },
       {
-        "boot_seconds": 2.3268984999999986,
+        "boot_seconds": 2.3295952080000006,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
         "run": 19
       },
       {
-        "boot_seconds": 2.328650124999996,
+        "boot_seconds": 2.328919708000001,
         "ok": true,
         "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64",
         "rc": 0,
@@ -211,15 +222,17 @@
     "Serial transport command envelope is 180 characters.",
     "HFS/FAT image builds are functionally reproducible but not byte-identical due host hdiutil/diskutil timestamps and IDs.",
     "Direct foreground tmux on /dev/console remains a known nonblocking defect.",
-    "Installed Apple Container apiserver was not restarted or modified; full CLI E2E needs a separate trial launchd/apiserver namespace.",
+    "Installed Apple Container runtime untouched; CLI E2E verified in an isolated com.apple.containex trial namespace; stock singleton coexistence still blocked by launchd names and fixed DNS ports; trial uses --network none.",
     "Runtime plugin resize/clean are no-ops, statistics is a minimal stub, and non-init kill records local exit 137 without a guest signal.",
     "Host mounts and guest networking are not implemented; only dial/copyIn/copyOut/snapshotDisk return explicit unsupported errors."
   ],
   "release": "0.1.0",
-  "source_commit": "f7db1bcaa069caf037fe52937d41d5d1668eb8a6",
+  "source_commit": "bf55e2a07e33bf1d42ed0f1b0332a9904f98cf7d",
   "source_commit_note": "Repository HEAD immediately before receipt generation; the receipt commit and later documentation commits may follow on the branch.",
   "verification": {
     "benchmark": "release/0.1.0/evidence/benchmark.json",
+    "cli_e2e_log": "release/0.1.0/evidence/container-cli-e2e.log",
+    "cli_e2e_script": "scripts/e2e-container-cli.py",
     "gate_log": "release/0.1.0/evidence/verify-release.log",
     "host_metrics": "release/0.1.0/evidence/host-metrics.json",
     "plugin_routes_selftest": "release/0.1.0/evidence/plugin-routes-selftest.log",
