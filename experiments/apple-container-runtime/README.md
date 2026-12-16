@@ -59,6 +59,22 @@ experiments/apple-container-runtime/darwin-mu-runtime/bin/darwin-mu-runtime \
   selftest-routes --root <temp-bundle> --uuid mu-test-routes
 ```
 
+## End-to-end CLI test
+
+The isolated trial namespace E2E is implemented and passing:
+
+```sh
+python3 scripts/prepare-trial-container.py
+python3 scripts/e2e-container-cli.py \
+  --log release/0.1.0/evidence/container-cli-e2e.log
+```
+
+It drives stock 1.7.1 `container run --rm --network none --runtime
+darwin-mu-runtime alpine:3.22` through `com.apple.containex.*` trial service
+copies and verifies `/bin/uname -a` rc=0, `/bin/echo` rc=0, `/bin/sh -c
+'exit 7'` rc=7, auto-removal, trial cleanup, and unchanged installed apiserver
+PID. See `docs/container-cli-e2e.md` for method and trial boundaries.
+
 ## Current limitations and isolation
 
 - Transport is the verified serial console, not virtio-vsock; `dial` and
@@ -66,13 +82,10 @@ experiments/apple-container-runtime/darwin-mu-runtime/bin/darwin-mu-runtime \
 - Guest filesystem copy and host mounts are not implemented; the Darwin guest
   uses its built-in 16 MiB HFS+ RAM root.
 - The plugin does not alter `/opt/homebrew/libexec/container-plugins` or the
-  installed runtime. Plugin manifests can be staged under a separate install
-  root for a trial, but the stock apiserver registers the fixed
-  `com.apple.container.apiserver` Mach service; full CLI end-to-end testing
-  requires an independently provisioned apiserver/launchd namespace (or a
-  separately authorized maintenance window). The plugin self-test, route-handler
-  self-test, and XPC protocol build are verified without touching the installed
-  runtime.
-- XPC launchd registration was not exercised from the gateway-hosted shell:
-  launchctl bootstrap is intentionally blocked there. This is an environment
-  privilege boundary, not a plugin build failure.
+  installed runtime. Trial manifests and patched service-prefix copies live
+  under a separate scratch root and `com.apple.containex.*` launchd labels;
+  full stock coexistence in the installed namespace still needs a separate
+  macOS user/VM or a namespaced source build with distinct DNS ports.
+- Trial runs use `--network none`; the ad-hoc vmnet trial copy cannot create a
+  default vmnet network. Trial DNS listener bind failure is logged but
+  nonfatal for the tested XPC/run path.

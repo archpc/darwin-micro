@@ -17,6 +17,8 @@
   verified scope and caveat.
 - [Apple Container runtime](apple-container.md) — plugin protocol analysis,
   experimental runtime implementation, and isolation/limitation boundary.
+- [End-to-end Apple Container CLI test](container-cli-e2e.md) — isolated trial
+  namespace method, verified `container run` results, and trial boundaries.
 - [Decision 0001](decisions/0001-vz-generic-efi.md) — VZGenericPlatform +
   VZEFIBootLoader decision record.
 - Historical experiment notes remain under `support/`; they are provenance,

@@ -76,6 +76,24 @@ aborts the gate. Recording the full console with the redirection above keeps
    receipt generation; the receipt commit and later documentation commits may
    follow on the branch, while the artifact hashes identify the tested binaries.
 
+## End-to-end CLI gate (separate, opt-in)
+
+```sh
+python3 scripts/e2e-container-cli.py \
+  --log release/0.1.0/evidence/container-cli-e2e.log
+```
+
+This stages isolated `com.apple.containex.*` copies of the installed 1.7.1
+CLI/apiserver/core plugins plus the Darwin/µ runtime plugin, starts the trial
+services, and runs real `container run --rm --network none --runtime
+darwin-mu-runtime` commands. It asserts full Darwin `uname -a` output at rc=0,
+stdout echo at rc=0, CLI exit-status propagation (`exit 7`), auto-removal,
+trial-only cleanup, and that the installed `com.apple.container.apiserver` PID
+is unchanged. It is kept separate from `verify-release.sh` because it requires
+user launchd trial services and network access for image pulls on a fresh
+trial root. Full details and trial boundaries are in
+`docs/container-cli-e2e.md`.
+
 ## Kernel reproducibility
 
 Two independent clean builds are recorded in `release/0.1.0/kernel-builds.json`
@@ -104,6 +122,7 @@ Expected clean kernel SHA-256:
 | `evidence/plugin-routes-selftest.log` | runtime route-handler self-test output |
 | `evidence/verify-release.log` | complete gate console transcript |
 | `evidence/host-metrics.json` | idle RSS, root-tree counts and artifact sizes |
+| `evidence/container-cli-e2e.log` | isolated stock CLI `container run` E2E transcript |
 | `evidence/kernel-build-1/2.out` | clean kernel build summaries and hashes |
 | `evidence/kernel-build-1/2.log` | full clean kernel build logs |
 | `kernel-builds.json` | two-build reproducibility comparison |
@@ -124,13 +143,16 @@ observed:
 - `SERIAL_RAW_CHECK_OK`
 - 20/20 boots passed with median ~2.33 s, p95 ~2.33 s
 - plugin serial and route self-tests returned rc 0
+- isolated stock CLI E2E: `/bin/uname -a` rc 0, `/bin/echo` rc 0, `/bin/sh -c 'exit 7'` rc 7, auto-removal and unchanged installed apiserver PID
 - two clean kernel builds produced identical SHA-256 values
 
 ## Boundaries not covered by this gate
 
-- Full `container run --runtime` against installed Apple Container requires a
-  separate launchd/apiserver namespace; do not stop or replace the installed
-  service to test it.
+- Full `container run --runtime` against the installed singleton apiserver is
+  verified through the isolated `com.apple.containex.*` trial namespace; do not
+  stop or replace the installed service to test it in place. Trial DNS ports
+  collide with the installed apiserver (nonfatal for the tested run path) and
+  trial runs use `--network none`.
 - `hdiutil`/`diskutil` HFS/FAT image metadata is not byte-identical across
   builds; the kernel build is deterministic.
 - Direct foreground tmux on `/dev/console` is a known nonblocking defect; only

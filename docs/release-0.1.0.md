@@ -26,6 +26,13 @@ The release fixes the confirmed review findings:
   attachment, validated timeouts, and enforced timeout-stop completion.
 - Raw performance evidence replaces the unbacked marker-only claim:
   `release/0.1.0/evidence/benchmark.json` contains 20 fresh-state runs.
+- Apple Container CLI integration is verified end to end through an isolated
+  `com.apple.containex.*` trial namespace using stock 1.7.1 CLI/apiserver
+  binaries and the Darwin/µ runtime plugin: `uname -a` rc=0 with full output,
+  echo rc=0, `sh -c 'exit 7'` propagated as rc=7, auto-removal successful, and
+  installed apiserver PID unchanged; see
+  `release/0.1.0/evidence/container-cli-e2e.log` and
+  `docs/container-cli-e2e.md`.
 
 ## Milestone reconciliation
 
@@ -78,9 +85,13 @@ rather than delivering a guest signal. Explicit unsupported errors are
 returned only for vsock `dial`, file copy (`copyIn`/`copyOut`) and
 `snapshotDisk`; host mounts and guest networking are not implemented. The
 installed Apple Container runtime and `/opt/homebrew` install root are
-untouched. Full CLI E2E requires a separate trial apiserver/launchd namespace,
-which was not authorized from the gateway-hosted shell; this is documented as
-an external environment blocker, not as a passing integration claim.
+untouched. An isolated trial namespace (`com.apple.containex.*` service-prefix
+copies of the stock 1.7.1 binaries) verified the real CLI lifecycle with
+`container run --network none --runtime darwin-mu-runtime`: full Darwin
+`uname -a` output at rc=0, echo at rc=0, guest exit status 7 propagated to CLI
+exit 7, auto-removal, and unchanged installed apiserver PID. Stock
+second-apiserver coexistence in the installed namespace remains blocked by
+singleton launchd names and fixed DNS ports; see `docs/container-cli-e2e.md`.
 
 ## Known limitations / nonblocking defects
 

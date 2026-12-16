@@ -54,8 +54,12 @@ disk snapshot return explicit unsupported errors; host mounts and guest
 networking are not implemented.
 
 The plugin is kept out of the installed `/opt/homebrew/libexec/container-plugins`
-root. Full CLI end-to-end execution against the installed apiserver would
-require restarting or separately provisioning `com.apple.container.apiserver`,
-which is outside the no-installed-runtime-modification constraint; the
-plugin self-test, route-handler self-test, and protocol build are verified
-independently.
+root. An isolated trial namespace using `com.apple.containex.*` service-prefix
+copies of the installed 1.7.1 binaries verified the full stock CLI/API path:
+`container run --rm --network none --runtime darwin-mu-runtime` with
+`alpine:3.22` returned the Darwin `uname -a` output with rc=0, echoed output
+with rc=0, propagated `sh -c 'exit 7'` as CLI exit 7, and auto-removed the
+containers while the installed apiserver PID stayed unchanged. Details and
+trial-specific boundaries are in `docs/container-cli-e2e.md`. The installed
+runtime itself remains untouched and stock second-apiserver coexistence is
+still blocked by singleton launchd names and fixed DNS ports.

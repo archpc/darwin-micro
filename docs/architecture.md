@@ -92,18 +92,18 @@ XPC runtime plugin implementation:
 - Reads bundle configuration from `runtime-configuration.json`
   (`containerConfiguration`), with a generic hand-written `config.json`
   fallback for local tests; the route self-test uses
-  `runtime-configuration.json`.
+  `runtime-configuration.json`. On `bootstrap`, it writes `config.json` and
+  `options.json` into the container bundle so the apiserver exit monitor and
+  auto-remove path can read them.
 - Implements lifecycle and process routes over XPC, boots the verified
   `vzprobe` guest, and maps guest commands to Container API stdio descriptors
   with real exit statuses.
 - Explicitly returns unsupported errors for vsock `dial`, `copyIn`, `copyOut`
   and `snapshotDisk`; it does not claim host mounts or guest networking.
-
-The Apple Container apiserver is a per-user singleton using fixed
-`com.apple.container.*` launchd/Mach names. Full `container run --runtime`
-against the installed apiserver is therefore not attempted without a separate
-launchd/apiserver namespace; the plugin build, route-handler self-test and
-serial engine self-test are verified independently.
+- End-to-end CLI coverage uses `scripts/prepare-trial-container.py` +
+  `scripts/e2e-container-cli.py` to run stock 1.7.1 `container run` against an
+  isolated `com.apple.containex.*` trial namespace; the installed runtime is
+  never stopped or modified. See `docs/container-cli-e2e.md`.
 
 ## Provenance rules
 

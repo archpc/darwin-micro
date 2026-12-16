@@ -269,6 +269,7 @@ final class RuntimeState {
     var started = false
     var processes: [String: ProcessRecord] = [:]
     var containerConfig: Any?
+    var containerOptions: Any?
     var startedAt: Date?
     var bootstrapStdoutFD: Int32?
     var bootstrapStderrFD: Int32?
@@ -294,9 +295,21 @@ final class RuntimeState {
            let obj = try? JSONSerialization.jsonObject(with: c) as? [String: Any] {
             if let config = obj["containerConfiguration"] as? [String: Any] {
                 containerConfig = config
+                containerOptions = obj["options"]
             } else if obj["initProcess"] is [String: Any] {
                 containerConfig = obj
             }
+        }
+    }
+
+    func writeBundleFiles() {
+        if let config = containerConfig,
+           let data = try? JSONSerialization.data(withJSONObject: config) {
+            try? data.write(to: root.appendingPathComponent("config.json"))
+        }
+        if let options = containerOptions,
+           let data = try? JSONSerialization.data(withJSONObject: options) {
+            try? data.write(to: root.appendingPathComponent("options.json"))
         }
     }
 
@@ -556,6 +569,7 @@ func handleRoute(_ route: String, _ message: xpc_object_t, _ reply: xpc_object_t
             state.startedAt = Date()
         }
         state.lock.unlock()
+        state.writeBundleFiles()
     case "com.apple.container.runtime/state":
         setDictionaryData(reply, "snapshot", state.snapshotJSON())
     case "com.apple.container.runtime/statistics":
@@ -600,7 +614,10 @@ func handleRoute(_ route: String, _ message: xpc_object_t, _ reply: xpc_object_t
         state.stop()
     case "com.apple.container.runtime/shutdown":
         state.stop()
-        DispatchQueue.global().asyncAfter(deadline: .now() + 0.2) { exit(0) }
+        DispatchQueue.global().asyncAfter(deadline: .now() + 2.0) { exit(0) }
+        // Give concurrent wait replies time to reach the CLI before launchd
+        // deregisters this helper job.
+        Thread.sleep(forTimeInterval: 0.75)
     case "com.apple.container.runtime/clean":
         break
     case "com.apple.container.runtime/dial":
@@ -649,17 +666,26 @@ if CommandLine.arguments.dropFirst().first == "selftest-routes" {
     }
 }
 
+func serveConnection(_ conn: xpc_connection_t) {
+    xpc_connection_set_event_handler(conn, { msg in
+        if xpc_get_type(msg) == XPC_TYPE_DICTIONARY {
+            guard let route = stringArg(msg, routeKey) else { return }
+            DispatchQueue.global().async {
+                sendReply(conn, msg) { reply in
+                    try handleRoute(route, msg, reply)
+                }
+            }
+        }
+    })
+    xpc_connection_activate(conn)
+}
+
 let mainConn = xpc_connection_create(nil, nil)
 mainConnection = mainConn
 xpc_connection_set_event_handler(mainConn, { object in
     let type = xpc_get_type(object)
-    if type == XPC_TYPE_DICTIONARY {
-        guard let route = stringArg(object, routeKey) else { return }
-        DispatchQueue.global().async {
-            sendReply(mainConn, object) { reply in
-                try handleRoute(route, object, reply)
-            }
-        }
+    if type == XPC_TYPE_CONNECTION {
+        serveConnection(object)
     } else if type == XPC_TYPE_ERROR {
         // Keep the service alive until launchd job ends.
     }
@@ -670,19 +696,7 @@ let listener = xpc_connection_create_mach_service(label, nil, UInt64(XPC_CONNECT
 xpc_connection_set_event_handler(listener, { object in
     let type = xpc_get_type(object)
     if type == XPC_TYPE_CONNECTION {
-        let conn = object
-        xpc_connection_set_event_handler(conn, { msg in
-            let mtype = xpc_get_type(msg)
-            if mtype == XPC_TYPE_DICTIONARY {
-                guard let route = stringArg(msg, routeKey) else { return }
-                DispatchQueue.global().async {
-                    sendReply(conn, msg) { reply in
-                        try handleRoute(route, msg, reply)
-                    }
-                }
-            }
-        })
-        xpc_connection_activate(conn)
+        serveConnection(object)
     } else if type == XPC_TYPE_ERROR {
         log("listener error: \(String(describing: xpc_dictionary_get_string(object, XPC_ERROR_KEY_DESCRIPTION)))")
     }

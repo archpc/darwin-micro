@@ -44,7 +44,9 @@ experimental Apple Container runtime plugin.
   `experiments/apple-container-runtime/darwin-mu-runtime/` and is built by
   `scripts/build-plugin.sh`. It implements the 0.1.0 serial-control subset of
   the Apple Container 1.7.1 runtime XPC contract; unsupported routes return
-  explicit errors. See its README for the exact boundary.
+  explicit errors. An isolated trial namespace (renamed `com.apple.containex.*`
+  service copies) verified real `container run` commands end to end against
+  the plugin; see `docs/container-cli-e2e.md`.
 - tmux `next-3.9` with the minimal Darwin kqueue patch
   (`patches/tmux-allow-kqueue-darwin.patch`) is built reproducibly by
   `scripts/build-tmux.sh`; historical milestone 012 raw evidence covers a
@@ -56,7 +58,7 @@ experimental Apple Container runtime plugin.
 ## 0.1.0 measurements (raw evidence in `release/0.1.0/evidence/`)
 
 - 20/20 consecutive fresh-state boots reached `darwin#` with rc=0 `uname -a`:
-  median 2.328 s, p95 2.329 s, min 2.326 s, max 2.330 s (host wall clock).
+  median 2.330 s, p95 2.331 s, min 2.327 s, max 2.332 s (host wall clock).
 - Host metrics evidence (`release/0.1.0/evidence/host-metrics.json`): idle
   `vzprobe` RSS 12,256 KiB; kernel 11,510,928 bytes; EFI image 64,000,000
   bytes; root tree 371 files / 13,519,726 content bytes; rootfs 16,777,216
@@ -70,6 +72,12 @@ experimental Apple Container runtime plugin.
   `PLUGIN_ROUTES_RC=0` against a temporary `runtime-configuration.json`
   bundle with real guest `uname -a`; outputs are in
   `evidence/plugin-selftest.log` and `evidence/plugin-routes-selftest.log`.
+- Apple Container CLI E2E: isolated trial namespace with stock 1.7.1 CLI/API
+  plus `darwin-mu-runtime` plugin ran `container run` for `/bin/uname -a`
+  (rc=0, full Darwin output), `/bin/echo` (rc=0), and `/bin/sh -c 'exit 7'`
+  (rc=7); all auto-removed; installed apiserver PID unchanged. Raw console is
+  in `evidence/container-cli-e2e.log`; method and boundaries are in
+  `docs/container-cli-e2e.md`.
 - Historical milestones 001–014 remain in `~/Desktop/darwin-mu/` and are
   preserved as historical evidence; milestone 014's original report is
   superseded by the verified fresh-state workload above (its transcript
@@ -118,7 +126,15 @@ scripts/build-tmux.sh         # pinned tmux source + kqueue patch
 scripts/build-plugin.sh       # Swift/XPC Apple Container runtime plugin
 bash host/vzprobe/build.sh    # signed Virtualization.framework harness
 scripts/verify-release.sh     # tests, workload, transcript check, 20 boots, plugin selftests
+python3 scripts/e2e-container-cli.py  # isolated trial container run CLI E2E
 ```
+
+The CLI E2E script stages `com.apple.containex.*` trial service copies from the
+installed 1.7.1 binaries and uses a separate trial app/install root. It does not
+stop or modify the installed `com.apple.container.*` runtime; network access is
+needed on a fresh run to pull the test image/vminit. Trial DNS ports collide
+with the installed apiserver and are nonfatal for the run path; see
+`docs/container-cli-e2e.md`.
 
 ## Known limitations
 
@@ -128,11 +144,13 @@ scripts/verify-release.sh     # tests, workload, transcript check, 20 boots, plu
   are accepted no-ops, `statistics` is a minimal stub with `numProcesses: 1`,
   and `kill` marks a non-init process exit 137 in host state rather than
   sending a guest signal (and stops the VM for the init process).
-- Full `container run --runtime` CLI execution against the installed
-  apiserver requires a separate trial apiserver/launchd namespace; the
-  installed runtime is intentionally left untouched. Launchd/XPC bootstrap is
-  also restricted inside the gateway-hosted shell; self-test and protocol
-  build are verified without it.
+- Full Apple Container CLI E2E is verified through an isolated trial namespace
+  with patched service-prefix copies of the stock 1.7.1 binaries; the installed
+  `com.apple.container.*` runtime and app root remain untouched. Stock
+  second-apiserver coexistence is still blocked by singleton launchd names and
+  fixed DNS ports; a production migration needs a separate macOS user/VM or a
+  namespaced source build. The trial run uses `--network none` because the
+  ad-hoc vmnet trial copy cannot create a default network.
 - The HFS/FAT image build currently produces a functionally identical but not
   byte-identical image across runs because Apple's `hdiutil`/`diskutil`
   stamp current volume/file times and random identifiers; the kernel itself
