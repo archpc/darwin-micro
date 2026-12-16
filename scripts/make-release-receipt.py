@@ -44,7 +44,7 @@ def main():
             "patch_sha256": sha256(patch),
             "kernel_sha256": sha256(kernel),
             "kernel_bytes": kernel.stat().st_size,
-            "clean_builds": json.loads((REL / "kernel-builds.json").read_text())
+            "clean_builds": json.loads((REL / "kernel-builds.json").read_text()).get("clean_builds", [])
             if (REL / "kernel-builds.json").exists() else [],
         },
         "artifacts": {
