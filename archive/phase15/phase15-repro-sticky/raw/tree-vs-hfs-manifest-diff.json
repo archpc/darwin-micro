@@ -1,0 +1,75 @@
+{
+  "all_entries_equal_all_builds": true,
+  "all_sticky_modes_equal_all_builds": true,
+  "per_build": {
+    "build1": {
+      "entries_equal": true,
+      "entry_diffs": [],
+      "hfs_entries": 407,
+      "hfs_manifest_digest": "9bd41acbe66786ccf9c28afee1c42c807bcce269dbb37fca90989c1ff641e920",
+      "only_in_hfs": [],
+      "only_in_tree": [],
+      "sticky_entries": [
+        {
+          "hfs_mode": "1755",
+          "path": "tmp",
+          "tree_mode": "1755"
+        },
+        {
+          "hfs_mode": "1755",
+          "path": "var/tmp",
+          "tree_mode": "1755"
+        }
+      ],
+      "sticky_modes_equal": true,
+      "tree_entries": 407,
+      "tree_manifest_digest": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5"
+    },
+    "build2": {
+      "entries_equal": true,
+      "entry_diffs": [],
+      "hfs_entries": 407,
+      "hfs_manifest_digest": "9bd41acbe66786ccf9c28afee1c42c807bcce269dbb37fca90989c1ff641e920",
+      "only_in_hfs": [],
+      "only_in_tree": [],
+      "sticky_entries": [
+        {
+          "hfs_mode": "1755",
+          "path": "tmp",
+          "tree_mode": "1755"
+        },
+        {
+          "hfs_mode": "1755",
+          "path": "var/tmp",
+          "tree_mode": "1755"
+        }
+      ],
+      "sticky_modes_equal": true,
+      "tree_entries": 407,
+      "tree_manifest_digest": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5"
+    },
+    "build3-mtime": {
+      "entries_equal": true,
+      "entry_diffs": [],
+      "hfs_entries": 407,
+      "hfs_manifest_digest": "9bd41acbe66786ccf9c28afee1c42c807bcce269dbb37fca90989c1ff641e920",
+      "only_in_hfs": [],
+      "only_in_tree": [],
+      "sticky_entries": [
+        {
+          "hfs_mode": "1755",
+          "path": "tmp",
+          "tree_mode": "1755"
+        },
+        {
+          "hfs_mode": "1755",
+          "path": "var/tmp",
+          "tree_mode": "1755"
+        }
+      ],
+      "sticky_modes_equal": true,
+      "tree_entries": 407,
+      "tree_manifest_digest": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5"
+    }
+  }
+}

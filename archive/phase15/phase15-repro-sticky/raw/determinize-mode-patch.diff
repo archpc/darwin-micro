@@ -1,0 +1,189 @@
+--- /Users/sein/Code/phase15-repro/ref/determinize.py	2026-12-16 03:16:31
++++ ref/determinize.py	2026-12-16 07:32:27
+@@ -20,6 +20,7 @@
+ import argparse
+ import hashlib
+ import importlib.util
++import os
+ import pathlib
+ import struct
+ import sys
+@@ -39,10 +40,30 @@
+     return hashlib.sha512(text.encode("utf-8")).digest()
+ 
+ 
++def collect_tree_modes(root):
++    """Collect source-tree POSIX mode bits (including sticky/setuid/setgid).
++
++    Returns (root_mode, {relative_path: mode & 0o7777}).  Host metadata names are
++    skipped, matching content-manifest.py's tree walk.
++    """
++    root = pathlib.Path(root)
++    root_mode = root.lstat().st_mode & 0o7777
++    modes = {}
++    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
++        dirnames[:] = sorted(d for d in dirnames if not cm.is_host_metadata(d))
++        filenames[:] = sorted(f for f in filenames if not cm.is_host_metadata(f))
++        for name in dirnames + filenames:
++            p = pathlib.Path(dirpath) / name
++            rel = p.relative_to(root).as_posix()
++            modes[rel] = p.lstat().st_mode & 0o7777
++    return root_mode, modes
++
++
+ # --------------------------------------------------------------------------
+ # HFS+
+ 
+-def hfs_patch(data, epoch_unix=0, volume_id=None, seed=DEFAULT_SEED, report=None):
++def hfs_patch(data, epoch_unix=0, volume_id=None, seed=DEFAULT_SEED,
++              modes_from_tree=None, report=None):
+     b = bytearray(data)
+     if b[1024:1026] != b"H+":
+         raise ValueError("not a raw HFS+ volume")
+@@ -54,6 +75,10 @@
+         volume_id = bytes.fromhex(volume_id)
+     if len(volume_id) != 8:
+         raise ValueError("volume id must be 8 bytes")
++    tree_root_mode = None
++    tree_modes = None
++    if modes_from_tree is not None:
++        tree_root_mode, tree_modes = collect_tree_modes(modes_from_tree)
+ 
+     # 1. Primary and alternate volume headers.
+     for vh_off in (1024, len(b) - 1024):
+@@ -78,6 +103,7 @@
+     seen = set()
+     patched_records = 0
+     patched_fields = 0
++    catalog_records = []
+     while node:
+         if node in seen:
+             raise ValueError("catalog leaf loop")
+@@ -104,6 +130,14 @@
+             abs_data = nb_off + offs[i] + data_off
+             if data_off + 32 > len(rec):
+                 raise ValueError("short catalog record")
++            parent = struct.unpack_from(">I", rec, 2)[0]
++            namelen = struct.unpack_from(">H", rec, 6)[0]
++            name = rec[8:8 + namelen * 2].decode("utf-16-be", "surrogatepass")
++            cnid = struct.unpack_from(">I", cat_blob, abs_data + 8)[0]
++            catalog_records.append({
++                "parent": parent, "name": name, "cnid": cnid,
++                "abs_data": abs_data, "path": None,
++            })
+             for j, val in enumerate((hfs_time, hfs_time, hfs_time, hfs_time, 0)):
+                 struct.pack_into(">I", cat_blob, abs_data + 12 + 4 * j, val)
+                 patched_fields += 1
+@@ -112,7 +146,76 @@
+             patched_fields += 1
+             patched_records += 1
+         node = f_link
++
++    # 3. POSIX mode bits (including sticky bit) from the source tree.
++    mode_fields_from_tree = 0
++    mode_change_log = []
++    hfs_root_mode_before = None
++    if modes_from_tree is not None:
++        by_cnid = {}
++        for r in catalog_records:
++            if r["cnid"] in by_cnid:
++                raise ValueError(f"duplicate HFS catalog CNID {r['cnid']}")
++            by_cnid[r["cnid"]] = r
++        if 2 not in by_cnid:
++            raise ValueError("HFS catalog missing root folder CNID 2")
++        paths = {}
++
++        def resolve(cnid):
++            if cnid in paths:
++                return paths[cnid]
++            if cnid not in by_cnid:
++                raise ValueError(f"missing HFS catalog parent CNID {cnid}")
++            r = by_cnid[cnid]
++            if cnid == 2:
++                paths[cnid] = ""
++                return ""
++            parent_path = resolve(r["parent"])
++            p = r["name"] if not parent_path else parent_path + "/" + r["name"]
++            paths[cnid] = p
++            return p
+ 
++        for cnid, r in by_cnid.items():
++            r["path"] = resolve(cnid)
++
++        def is_private(r):
++            name = r["name"]
++            return name.startswith(".HFS+ Private") or name.startswith("\x00\x00\x00\x00HFS+ Private")
++
++        private_cnids = set()
++        changed = True
++        while changed:
++            changed = False
++            for cnid, r in by_cnid.items():
++                if cnid in private_cnids:
++                    continue
++                if is_private(r) or r["parent"] in private_cnids:
++                    private_cnids.add(cnid)
++                    changed = True
++        public_records = [r for r in catalog_records if r["cnid"] not in private_cnids]
++        hfs_paths = {r["path"] for r in public_records if r["path"] != ""}
++        if hfs_paths != set(tree_modes):
++            missing = sorted(set(tree_modes) - hfs_paths)
++            extra = sorted(hfs_paths - set(tree_modes))
++            raise ValueError(f"HFS/tree path mismatch: missing={missing} extra={extra}")
++        for r in sorted(public_records, key=lambda rec: rec["path"]):
++            path = r["path"]
++            desired = tree_root_mode if path == "" else tree_modes[path]
++            off = r["abs_data"] + 42
++            current = struct.unpack_from(">H", cat_blob, off)[0]
++            if path == "":
++                hfs_root_mode_before = f"{current & 0o7777:04o}"
++            updated = (current & 0xF000) | desired
++            if updated != current:
++                struct.pack_into(">H", cat_blob, off, updated)
++                mode_change_log.append({
++                    "path": path or ".",
++                    "old": f"{current & 0o7777:04o}",
++                    "new": f"{updated & 0o7777:04o}",
++                })
++            mode_fields_from_tree += 1
++        mode_change_log.sort(key=lambda e: e["path"])
++
+     # Write the patched catalog file back across its extents.
+     pos = 0
+     for start, count in extents:
+@@ -133,6 +236,15 @@
+             "catalog_date_fields_patched": patched_fields,
+             "catalog_extents": extents,
+         })
++        if modes_from_tree is not None:
++            report.update({
++                "modes_from_tree": str(modes_from_tree),
++                "mode_fields_from_tree": mode_fields_from_tree,
++                "mode_fields_changed": len(mode_change_log),
++                "mode_changes": mode_change_log,
++                "hfs_root_mode_before": hfs_root_mode_before,
++                "tree_root_mode": f"{tree_root_mode:04o}",
++            })
+     return bytes(b)
+ 
+ 
+@@ -358,7 +470,8 @@
+     sub = ap.add_subparsers(dest="cmd", required=True)
+     p = sub.add_parser("hfs")
+     p.add_argument("image"); p.add_argument("--epoch", type=int, default=0)
+-    p.add_argument("--volume-id"); p.add_argument("--seed", default=DEFAULT_SEED); p.add_argument("--output")
++    p.add_argument("--volume-id"); p.add_argument("--seed", default=DEFAULT_SEED)
++    p.add_argument("--modes-from-tree"); p.add_argument("--output")
+     p = sub.add_parser("esp")
+     p.add_argument("image"); p.add_argument("--seed", default=DEFAULT_SEED)
+     p.add_argument("--dos-date", type=lambda s: int(s, 0), default=0x0021)
+@@ -375,7 +488,8 @@
+     src = pathlib.Path(args.image).read_bytes()
+     report = {}
+     if args.cmd == "hfs":
+-        out = hfs_patch(src, epoch_unix=args.epoch, volume_id=args.volume_id, seed=args.seed, report=report)
++        out = hfs_patch(src, epoch_unix=args.epoch, volume_id=args.volume_id, seed=args.seed,
++                        modes_from_tree=args.modes_from_tree, report=report)
+     else:
+         out = esp_patch(src, seed=args.seed, dos_date=args.dos_date, dos_time=args.dos_time, report=report)
+     pathlib.Path(args.output or args.image).write_bytes(out)

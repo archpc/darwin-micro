@@ -1,0 +1,19 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/tmux-base-fg/image.img",
+  "boot_ok": true,
+  "boot_time": 2.352136291,
+  "chunks": 1,
+  "bytes": 41,
+  "results": [
+    {
+      "cmd": "tmux -L b new -d -s x 'echo hi'",
+      "rc": 1,
+      "dur": 0.031636999999999915,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGIgbmV3IC1kIC1zIHggJ2VjaG8gaGknO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KY2FuJ3QgZmluZCB0ZXJtaW5mbyBkYXRhYmFzZQ0NCloxDQ==",
+      "out": "tmux -L b new -d -s x 'echo hi';echo Z$?\ncan't find terminfo database\nZ1",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

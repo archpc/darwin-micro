@@ -1,0 +1,47 @@
+make[7]: *** No rule to make target `/Users/sein/Code/darwin-micro-work-vz/xnu/libsa/bootstrap.cpp', needed by `bootstrap.cpo'.  Stop.
+make[6]: *** [build_all] Error 2
+make[5]: *** [do_all] Error 2
+make[4]: *** [build_all] Error 2
+make[3]: *** [build_all_recurse_into_conf] Error 2
+make[2]: *** [build_all_recurse_into_libsa] Error 2
+make[2]: *** Waiting for unfinished jobs....
+make[7]: *** No rule to make target `/Users/sein/Code/darwin-micro-work-vz/xnu/pexpert/gen/device_tree.c', needed by `device_tree.o'.  Stop.
+make[6]: *** [build_all] Error 2
+make[5]: *** [do_all] Error 2
+make[4]: *** [build_all] Error 2
+make[3]: *** [build_all_recurse_into_conf] Error 2
+make[2]: *** [build_all_recurse_into_pexpert] Error 2
+make[7]: *** No rule to make target `/Users/sein/Code/darwin-micro-work-vz/xnu/security/mac_audit.c', needed by `mac_audit.o'.  Stop.
+make[6]: *** [build_all] Error 2
+make[5]: *** [do_all] Error 2
+make[4]: *** [build_all] Error 2
+make[3]: *** [build_all_recurse_into_conf] Error 2
+make[2]: *** [build_all_recurse_into_security] Error 2
+make[7]: *** No rule to make target `/Users/sein/Code/darwin-micro-work-vz/xnu/libkern/gen/OSAtomicOperations.c', needed by `OSAtomicOperations.o'.  Stop.
+make[6]: *** [build_all] Error 2
+make[5]: *** [do_all] Error 2
+make[4]: *** [build_all] Error 2
+make[3]: *** [build_all_recurse_into_conf] Error 2
+make[2]: *** [build_all_recurse_into_libkern] Error 2
+make[7]: *** No rule to make target `/Users/sein/Code/darwin-micro-work-vz/xnu/iokit/Kernel/IOLib.cpp', needed by `IOLib.cpo'.  Stop.
+make[7]: *** Waiting for unfinished jobs....
+make[7]: *** No rule to make target `/Users/sein/Code/darwin-micro-work-vz/xnu/bsd/nfs/nfs_syscalls.c', needed by `nfs_syscalls.o'.  Stop.
+make[6]: *** [build_all] Error 2
+make[5]: *** [do_all] Error 2
+make[4]: *** [build_all] Error 2
+make[3]: *** [build_all_recurse_into_conf] Error 2
+make[2]: *** [build_all_recurse_into_bsd] Error 2
+make[7]: *** No rule to make target `/Users/sein/Code/darwin-micro-work-vz/xnu/osfmk/UserNotification/KUNCUserNotifications.c', needed by `KUNCUserNotifications.o'.  Stop.
+make[7]: *** Waiting for unfinished jobs....
+make[6]: *** [build_all] Error 2
+make[6]: *** [build_all] Error 2
+make[5]: *** [do_all] Error 2
+make[5]: *** [do_all] Error 2
+make[4]: *** [build_all] Error 2
+make[4]: *** [build_all] Error 2
+make[3]: *** [build_all_recurse_into_conf] Error 2
+make[3]: *** [build_all_recurse_into_conf] Error 2
+make[2]: *** [build_all_recurse_into_iokit] Error 2
+make[2]: *** [build_all_recurse_into_osfmk] Error 2
+make[1]: *** [build_all_bootstrap_DEVELOPMENT^ARM64^VZGENERIC] Error 2
+make: *** [build] Error 2

@@ -1,0 +1,1 @@
+runtime audit failed: unreferenced dylibs in root: ['/opt/homebrew/opt/jemalloc/lib/libjemalloc.2.dylib', '/opt/homebrew/opt/libevent/lib/libevent_core-2.1.7.dylib', '/opt/homebrew/opt/ncurses/lib/libncursesw.6.dylib', '/opt/homebrew/opt/utf8proc/lib/libutf8proc.3.dylib', '/usr/lib/libresolv.9.dylib']

@@ -1,0 +1,82 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/hf1-a/image.img",
+  "boot_ok": true,
+  "boot_time": 2.3482273749999996,
+  "chunks": 10,
+  "bytes": 390,
+  "results": [
+    {
+      "cmd": "mkdir -p /w; printf 'ALPHA\\nbeta\\n' > /w/n",
+      "rc": 0,
+      "dur": 0.007396332999999089,
+      "timeout": false,
+      "raw_b64": "bQhta2RpciAtcCAvdzsgcHJpbnRmICdBTFBIQVxuYmV0YVxuJyA+IC93L247ZWNobyBaJD8bWz8yMDA0bA0NDQpaMA0=",
+      "out": "mkdir -p /w; printf 'ALPHA\\nbeta\\n' > /w/n;echo Z$?\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "sed -i '' 's/ALPHA/DERIVED/' /w/n; cat /w/n",
+      "rc": 0,
+      "dur": 0.02328916599999964,
+      "timeout": false,
+      "raw_b64": "cwhzZWQgLWkgJycgJ3MvQUxQSEEvREVSSVZFRC8nIC93L247IGNhdCAvdy9uO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KREVSSVZFRA0NCmJldGENDQpaMA0=",
+      "out": "sed -i '' 's/ALPHA/DERIVED/' /w/n; cat /w/n;echo Z$?\nDERIVED\nbeta\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "printf 'sha256sum \"$1\"; cksum \"$1\"\\n' > /w/h; chmod +x /w/h",
+      "rc": 0,
+      "dur": 0.010749542000001,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJ3NoYTI1NnN1bSAiJDEiOyBja3N1bSAiJDEiXG4nID4gL3cvaDsgY2htb2QgK3ggL3cvaDtlY2hvIFokPxtbPzIwMDRsDQ0NClowDQ==",
+      "out": "printf 'sha256sum \"$1\"; cksum \"$1\"\\n' > /w/h; chmod +x /w/h;echo Z$?\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sh /w/h /w/n",
+      "rc": 0,
+      "dur": 0.0190635419999996,
+      "timeout": false,
+      "raw_b64": "cwhzaCAvdy9oIC93L247ZWNobyBaJD8bWz8yMDA0bA0NDQo0ODk2ZTM3MGJiYWFhZjQ2MjM2NzMzZmMwMjhmOTFiNTFiYTQxZjRmMjM0ODZmNzI4YjE5MzM5M2VjNzM3MzFmICAvdy9uDQ0KMzM0OTc2Njk3IDEzIC93L24NDQpaMA0=",
+      "out": "sh /w/h /w/n;echo Z$?\n4896e370bbaaaf46236733fc028f91b51ba41f4f23486f728b193393ec73731f  /w/n\n334976697 13 /w/n\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "sha256sum /w/n > /w/n.sha; base64 /w/n > /w/n.b64",
+      "rc": 0,
+      "dur": 0.020938375000000065,
+      "timeout": false,
+      "raw_b64": "cwhzaGEyNTZzdW0gL3cvbiA+IC93L24uc2hhOyBiYXNlNjQgL3cvbiA+IC93L24uYjY0O2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWjAN",
+      "out": "sha256sum /w/n > /w/n.sha; base64 /w/n > /w/n.b64;echo Z$?\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "cat /w/n.sha; cat /w/n.b64",
+      "rc": 0,
+      "dur": 0.016754833999998553,
+      "timeout": false,
+      "raw_b64": "YwhjYXQgL3cvbi5zaGE7IGNhdCAvdy9uLmI2NDtlY2hvIFokPxtbPzIwMDRsDQ0NCjQ4OTZlMzcwYmJhYWFmNDYyMzY3MzNmYzAyOGY5MWI1MWJhNDFmNGYyMzQ4NmY3MjhiMTkzMzkzZWM3MzczMWYgIC93L24NDQpSRVZTU1ZaRlJBcGlaWFJoQ2c9PQ0NClowDQ==",
+      "out": "cat /w/n.sha; cat /w/n.b64;echo Z$?\n4896e370bbaaaf46236733fc028f91b51ba41f4f23486f728b193393ec73731f  /w/n\nREVSSVZFRApiZXRhCg==\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "printf '%%s/beta/BETA/\\nwq\\n' | TERM=vt100 vim -es /w/n",
+      "rc": 0,
+      "dur": 0.01958545799999989,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJyUlcy9iZXRhL0JFVEEvXG53cVxuJyB8IFRFUk09dnQxMDAgdmltIC1lcyAvdy9uO2VjaG8gWiQ/G1s/MjAwNGwNDQ0Kdm06IGhvc3Rfc3RhdGlzdGljczY0KCkgY291bnQgaXMgbGFyZ2VyIHRoYW4gZXhwZWN0ZWQgKGFjdHVhbDoxMDQgPiBIT1NUX1ZNX0lORk82NF9DT1VOVDo2MikuIFRoaXMgaXMgbW9zdCBsaWtlbHkgYSBidWcgaW4gdmltIFszOV0gYW5kIGlzIGxpa2VseSB0byByZXN1bHQgaW4gbWVtb3J5IGNvcnJ1cHRpb24uIFRoZSBidWZmZXIgY291bnQgbXVzdCBiZSBwYXNzZWQgaW4gdW5pdHMgb2YgaW50ZWdlcl90J3MuIEhPU1RfVk1fSU5GTzY0X0NPVU5UWjAN",
+      "out": "printf '%%s/beta/BETA/\\nwq\\n' | TERM=vt100 vim -es /w/n;echo Z$?\nvm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in vim [39] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNTZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "cat /w/n; sha256sum /w/n",
+      "rc": 0,
+      "dur": 0.01458554099999887,
+      "timeout": false,
+      "raw_b64": "YwhjYXQgL3cvbjsgc2hhMjU2c3VtIC93L247ZWNobyBaJD8bWz8yMDA0bA0NDQpERVJJVkVEDQ0KQkVUQQ0NCmYzYTZmY2EwODhiOTgxMDg3MzQ2ZTI0ZGI2MjY1NGY0MjY2NjAyYWY3NjEyMzMyYWNhNmUzZWFlNTNiNTNhNjkgIC93L24NDQpaMA0=",
+      "out": "cat /w/n; sha256sum /w/n;echo Z$?\nDERIVED\nBETA\nf3a6fca088b981087346e24db62654f4266602af7612332aca6e3eae53b53a69  /w/n\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

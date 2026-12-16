@@ -1,0 +1,13 @@
+date_utc: 2026-12-16T11:32:59Z
+uname: Darwin Honk.local 27.3.0 Darwin Kernel Version 27.3.0: Sat Nov 14 16:59:30 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T6050 arm64
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+hw.model: Mac17,9
+hw.ncpu: 15
+hw.memsize: 51539607552
+loadavg: { 4.90 3.25 2.13 }
+python: Python 3.9.6
+clang: Apple clang version 21.0.0 (clang-2100.5.3.3)
+lld-link: Homebrew LLD 23.1.7
+hdiutil: Usage: hdiutil <verb> <options>

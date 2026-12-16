@@ -1,0 +1,25 @@
+boot: 2.3352s
+version: rc=0 timeout=False dur=0.017479208999999774 pass=True
+foreground_new_session_0: rc=0 timeout=False dur=0.03390229099999997 pass=True
+foreground_new_session_1: rc=0 timeout=False dur=0.03195245899999977 pass=True
+foreground_new_session_2: rc=0 timeout=False dur=0.03414358300000009 pass=True
+jobs_empty_after_foreground: rc=0 timeout=False dur=0.011768582999999833 pass=True
+background_client_start: rc=0 timeout=False dur=0.022063790999999888 pass=True
+background_client_done: rc=0 timeout=False dur=1.0301380840000003 pass=True
+background_ls_cmd: rc=0 timeout=False dur=0.00930895800000009 pass=True
+background_session_ls: rc=0 timeout=False dur=0.015735999999999972 pass=True
+pane_bg_send: rc=0 timeout=False dur=0.01820916600000011 pass=True
+pane_bg_sleep: rc=0 timeout=False dur=2.0159366660000004 pass=True
+pane_bg_result: rc=0 timeout=False dur=0.02282950000000028 pass=True
+split_window: rc=0 timeout=False dur=0.018746415999999932 pass=True
+list_panes_cmd: rc=0 timeout=False dur=0.016664000000000456 pass=True
+list_panes: rc=0 timeout=False dur=0.015352457999999736 pass=True
+cap_session_start: rc=0 timeout=False dur=0.03440283399999977 pass=True
+cap_send_keys: rc=0 timeout=False dur=0.01844991599999979 pass=True
+cap_wait: rc=0 timeout=False dur=1.0205915829999999 pass=True
+capture_pane_cmd: rc=0 timeout=False dur=0.016606583999999813 pass=True
+capture_pane: rc=0 timeout=False dur=0.015148917000000317 pass=True
+kill_server: rc=0 timeout=False dur=0.0181591249999995 pass=True
+post_kill_ls_cmd: rc=1 timeout=False dur=0.01658824999999986 pass=True
+post_kill_ls: rc=0 timeout=False dur=0.01610529099999969 pass=True
+ALL_PASS

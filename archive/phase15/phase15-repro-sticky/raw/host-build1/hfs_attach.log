@@ -1,0 +1,4 @@
+$ hdiutil attach -nobrowse -readonly -imagekey diskimage-class=CRawDiskImage work/build1/root.hfs
+[rc=0]
+/dev/disk9          	                               	/Volumes/XNURoot
+hdiutil: WARNING: 'hdiutil attach -nobrowse -readonly ...' is deprecated. Please use 'diskutil image attach --mountOptions nobrowse --readOnly ...' instead.

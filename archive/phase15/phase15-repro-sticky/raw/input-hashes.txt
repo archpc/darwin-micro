@@ -1,0 +1,6 @@
+999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4  /Users/sein/Code/darwin-micro/host/vzprobe/vars.bin
+71541ce4dc54edc0dc99b7edbdbb99886e5bbc6063a3ae51e105402e107b745d  /Users/sein/Code/darwin-micro/host/vzprobe/vzprobe
+fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8  /Users/sein/Code/darwin-micro/.worktrees/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric
+5dd5239a7eea8b1eed7b06e4d36ce3c5a416764c2409de0a621f4ed267ac8f0f  /Users/sein/Code/darwin-micro/probes/xnu-early/loader.c
+source-root-tree/tmp mode=drwxr-xr-t
+source-root-tree/var/tmp mode=drwxr-xr-t

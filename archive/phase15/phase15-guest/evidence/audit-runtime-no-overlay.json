@@ -1,0 +1,749 @@
+{
+  "root": "/Users/sein/Code/phase15-guest/work/audit-tree",
+  "images": {
+    "/bin/chown": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "96512e3f1449c788417a72c7ce303fc92b075bb5224a3bc6fbb24dd9495dce5f"
+    },
+    "/usr/lib/libSystem.B.dylib": {
+      "kind": 6,
+      "dependencies": [
+        "/usr/lib/system/libsystem_kernel.dylib",
+        "/usr/lib/system/libsystem_platform.dylib",
+        "/usr/lib/system/libsystem_pthread.dylib",
+        "/usr/lib/system/libsystem_malloc.dylib",
+        "/usr/lib/system/libsystem_c.dylib",
+        "/usr/lib/system/libsystem_blocks.dylib",
+        "/usr/lib/system/libdyld.dylib",
+        "/usr/lib/system/libsystem_info.dylib",
+        "/usr/lib/system/libsystem_terminal.dylib"
+      ],
+      "loaders": [],
+      "identities": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "sha256": "cfd167dca985d5beffe9b77bee316a00fd59017c67b36dcd5223156c6e89c7d2"
+    },
+    "/usr/lib/system/libsystem_terminal.dylib": {
+      "kind": 6,
+      "dependencies": [
+        "/usr/lib/system/libsystem_kernel.dylib",
+        "/usr/lib/system/libsystem_platform.dylib",
+        "/usr/lib/system/libsystem_malloc.dylib",
+        "/usr/lib/system/libsystem_c.dylib"
+      ],
+      "loaders": [],
+      "identities": [
+        "/usr/lib/system/libsystem_terminal.dylib"
+      ],
+      "sha256": "65f864728ba2446afe8bf77a9a483cd58d6756560d7cc3d97ea48b2226822a9f"
+    },
+    "/usr/lib/system/libsystem_c.dylib": {
+      "kind": 6,
+      "dependencies": [
+        "/usr/lib/system/libsystem_kernel.dylib",
+        "/usr/lib/system/libsystem_platform.dylib",
+        "/usr/lib/system/libsystem_pthread.dylib",
+        "/usr/lib/system/libsystem_malloc.dylib",
+        "/usr/lib/system/libsystem_blocks.dylib",
+        "/usr/lib/system/libdyld.dylib",
+        "/usr/lib/system/libsystem_info.dylib"
+      ],
+      "loaders": [],
+      "identities": [
+        "/usr/lib/system/libsystem_c.dylib"
+      ],
+      "sha256": "ce4bfcace5b06e8a4606ee73b27ecd7d52e3e5e43b835d9ac0361bb7d44b8975"
+    },
+    "/usr/lib/system/libsystem_info.dylib": {
+      "kind": 6,
+      "dependencies": [
+        "/usr/lib/system/libsystem_kernel.dylib",
+        "/usr/lib/system/libsystem_platform.dylib",
+        "/usr/lib/system/libsystem_pthread.dylib",
+        "/usr/lib/system/libsystem_malloc.dylib",
+        "/usr/lib/system/libsystem_c.dylib",
+        "/usr/lib/system/libdyld.dylib"
+      ],
+      "loaders": [],
+      "identities": [
+        "/usr/lib/system/libsystem_info.dylib"
+      ],
+      "sha256": "2cc1c6575f511d889e498a9d09c3ff9da438950d07157e30d0f61b40918c9aa1"
+    },
+    "/usr/lib/system/libdyld.dylib": {
+      "kind": 6,
+      "dependencies": [
+        "/usr/lib/system/libsystem_kernel.dylib",
+        "/usr/lib/system/libsystem_platform.dylib",
+        "/usr/lib/system/libsystem_pthread.dylib",
+        "/usr/lib/system/libsystem_malloc.dylib",
+        "/usr/lib/system/libsystem_c.dylib",
+        "/usr/lib/system/libsystem_blocks.dylib"
+      ],
+      "loaders": [],
+      "identities": [
+        "/usr/lib/system/libdyld.dylib"
+      ],
+      "sha256": "9b47323a3b0867428a2274899f65f7581df2e06557476fcf18504e36f3dff1d6"
+    },
+    "/usr/lib/system/libsystem_blocks.dylib": {
+      "kind": 6,
+      "dependencies": [
+        "/usr/lib/system/libsystem_platform.dylib",
+        "/usr/lib/system/libsystem_malloc.dylib",
+        "/usr/lib/system/libsystem_c.dylib"
+      ],
+      "loaders": [],
+      "identities": [
+        "/usr/lib/system/libsystem_blocks.dylib"
+      ],
+      "sha256": "d816f746ac9d53f414ab90fc011b1d64454849f6fdafa1b7687d05aec96a83af"
+    },
+    "/usr/lib/system/libsystem_malloc.dylib": {
+      "kind": 6,
+      "dependencies": [
+        "/usr/lib/system/libsystem_kernel.dylib",
+        "/usr/lib/system/libsystem_platform.dylib",
+        "/usr/lib/system/libsystem_c.dylib",
+        "/usr/lib/system/libdyld.dylib"
+      ],
+      "loaders": [],
+      "identities": [
+        "/usr/lib/system/libsystem_malloc.dylib"
+      ],
+      "sha256": "744b02dbabe20dedc9760595cb65c12db13428fa287db395bb7d42be7ae89830"
+    },
+    "/usr/lib/system/libsystem_platform.dylib": {
+      "kind": 6,
+      "dependencies": [
+        "/usr/lib/system/libsystem_kernel.dylib",
+        "/usr/lib/system/libsystem_c.dylib"
+      ],
+      "loaders": [],
+      "identities": [
+        "/usr/lib/system/libsystem_platform.dylib"
+      ],
+      "sha256": "61a5892de58e461e78194847c00a9674680fac3331842be80d59d3beb6a8ab31"
+    },
+    "/usr/lib/system/libsystem_kernel.dylib": {
+      "kind": 6,
+      "dependencies": [],
+      "loaders": [],
+      "identities": [
+        "/usr/lib/system/libsystem_kernel.dylib"
+      ],
+      "sha256": "ba9de96fcfa7cc397e1fcb1df6e980374af976f90e6179401deda8b6d9b0c2c1"
+    },
+    "/usr/lib/system/libsystem_pthread.dylib": {
+      "kind": 6,
+      "dependencies": [
+        "/usr/lib/system/libsystem_kernel.dylib",
+        "/usr/lib/system/libsystem_platform.dylib",
+        "/usr/lib/system/libsystem_malloc.dylib"
+      ],
+      "loaders": [],
+      "identities": [
+        "/usr/lib/system/libsystem_pthread.dylib"
+      ],
+      "sha256": "9d9605a72424ae6f0ea900f8ca05c236a8c6528b21020ecf2756ef3bf7b7f48b"
+    },
+    "/bin/stty": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "cc5f2f7dcdb1eff5f4142528b7bb49dacc558df435d06dc7fb3c3d7503b92104"
+    },
+    "/bin/chmod": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "d4d941f0f6c93c060514e5ad9c442296b4a94fcfca6b0c5bc989266d5baf334e"
+    },
+    "/bin/mv": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "17efb6cbb187fbb66f5f0829a31d689688dba145b4003c3f806bc3530b11cfd7"
+    },
+    "/bin/cp": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "37dc014f76824a51ac8575bc9e8a61b90638387e1e760a02da4ffe7ceccb0fdd"
+    },
+    "/bin/sort": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "75fbe31d525d458344a5e4b03b89e3a56901c17cdd6429f8b3ee4cdd237b9244"
+    },
+    "/bin/grep": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "cb945ad45b269128fea5d04a6de4567627077b8bc5c81b7fe49d4e9a5d0b1993"
+    },
+    "/bin/sed": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "954283c839c657376af85aba72aed7a86236a52f62af664c2ad30525219683bb"
+    },
+    "/bin/uniq": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "dc92bd842e392e60b145b76a89b7db8627c0db5701ce93d92f44f05270838b0d"
+    },
+    "/bin/tr": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "1beea66a441c18764d89e26490d4d62b8998c972847e871b13d2af50cd658d44"
+    },
+    "/bin/cut": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "438d3f398544b87a8ad52030493963645e1dab5b7a8338ba265385e99e6d42e1"
+    },
+    "/bin/tail": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "ec4324dbab61d781b5b7ee9659e3663ba8a8741a9429b2caa755029368b3c6d8"
+    },
+    "/bin/head": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "214f86921c30175f4deb215e924368176510a3531684f1fdc816bab2e049f316"
+    },
+    "/bin/cat": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "7be97a2a4b8fa31620f705f2759a012deb5292b937498d549315b95f94b7daec"
+    },
+    "/bin/touch": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "d766a0cad93f244057b00318e2ccfb28808aff08aac796de6d69939775d9252a"
+    },
+    "/bin/ln": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "602b05a358fec37195e611b78d7088b039fa4768999f8a6b3367d73938254a54"
+    },
+    "/bin/rm": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "2060a98798d9ffdbf57c171744735c99596c6af1fcc1a06a1565d627a752a56d"
+    },
+    "/bin/rmdir": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "861a77ff47cea5aabb21396fa0753935013ae50fdd7a2e28ae393003c75ba350"
+    },
+    "/bin/mkdir": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "ad3433e44559b0f615f5f9bc78cb0097726ab6c0dd644f2cc995cb2560adbb0b"
+    },
+    "/bin/ls": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "881b4b444c9be4a0381e4155184004d97087ac3a15cdf8ea6b5d4f513e15514f"
+    },
+    "/bin/xargs": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "1fe0592d333b88d1ae1c3924c74b1cb6d0691b2d862bcb7149e19f9f3cb90912"
+    },
+    "/bin/find": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "f4ebef87377b2c2c19cc0243f589c7f840de75d176cb35e68a3e078b28301708"
+    },
+    "/bin/getopt": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "8542cae063760b47538ab37af9b0559e742c7f287d651fef329028eccbc0ab2d"
+    },
+    "/bin/realpath": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "389b5d52cca12e493f0ebec6ff068835ab64ebd828129d8dea8682c3caddecb5"
+    },
+    "/bin/mktemp": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "ca5f360d3ba43930952df58d5019d6883b462986fa983fb4fe0b0f5a0fe17840"
+    },
+    "/bin/env": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "b06a2f07f423cfc6e4426ed41e7e2adaa62740405fc3ddff5d3773f4fffd4833"
+    },
+    "/bin/yes": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "19274e6bbac63be82857a14f8e09b2e8a2765d3ff575a41428746950917be640"
+    },
+    "/bin/which": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "811a1078ba812ed7ceb3a4113e573583d489a34ec2f5455b990fdb0e783a78c9"
+    },
+    "/bin/uname": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "89345699b00cef50e5086450ae99dadc83d96e0fb1867c8c8c303cdecade7f6d"
+    },
+    "/bin/true": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "368a16392a039d107854de9d47a3d3496779a5cd423746fc8a7bebff52362d7f"
+    },
+    "/bin/test": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "1066270d494042712fec73b91ab05d19c2b398ef38dac0d89775da5e5a3ee453"
+    },
+    "/bin/tee": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "be40d0b943a1bf0d1edc9af6adc90cd40495221e912ce5555d3f038a3967aeff"
+    },
+    "/bin/sleep": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "863bb629681c3781e8ff87a7307099df0c6f0ee62e19125f2cce1a7b48bbcde0"
+    },
+    "/bin/pwd": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "7541d45afa13f7474ddd21746de7d941a65b06b02a3b7f1841dbc7397b7f276b"
+    },
+    "/bin/printf": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "15fdf0396b31d45c92e409e650c0b29dda32ef613e2364e8f8238c95570e34b0"
+    },
+    "/bin/printenv": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "748ae749a71873de66c1b2f6084159dd872e925a2812fc34040740bc04f9b168"
+    },
+    "/bin/kill": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "28ec37383b96790d4be51400361a253d144dee2e0506921fac99409cad7ed47b"
+    },
+    "/bin/false": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "2c0385a681e4c68f8518b029f6b8d2fa2390144e683f96b23333f0c65d0a9ed6"
+    },
+    "/bin/echo": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "e73915adba11c3d26ce4dfacd43681e3e7a7619cf3a849196d1ab233e3113bc7"
+    },
+    "/bin/dirname": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "870279cdd4974e364923a23ff652363ff7f59c6c9e58beca411b1d0953d987e3"
+    },
+    "/bin/basename": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "0fe5c9b3d138784e853f34fde081e58d3ccf63d7509ee0bfd358e5c37ff08408"
+    },
+    "/usr/libexec/fsinfo": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "132f91ee59e9b0b3e009b5ead6650e36fb2c556c7754f83b69014f5b6a966a86"
+    },
+    "/bin/od": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "1c272167bd4e01c7b12695128be26c583afd868032302fba11295744146b1b93"
+    },
+    "/bin/cksum": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "ed55b3fa6cbfe98f937d7e1faba51c63be9aae6da0c2ac76dbe385cbf0c9e43a"
+    },
+    "/bin/cmp": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "72256ab4b4c61dfbee7e3c51367a1a7c01b5b59ea150a78c27821b0757844560"
+    },
+    "/bin/base64": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "773b09773dd58db67e14f111732b5e13477632f770c426ef5f06e98d388138fa"
+    },
+    "/bin/sha256sum": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "7df0c690514c040f08d59e64bbd656f22f0d81501b52621bd7bc35e7748645db"
+    },
+    "/usr/libexec/random-probe": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "15a883ef1a0c6caaab5af8d4987d6c9e429213f7bcd46968ec46d4b3e997a538"
+    },
+    "/usr/libexec/console-probe": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "c1b1bf9ae1bbf4d20d099977785a30cfde61e71cc89f0096446485a7e26b5bb0"
+    },
+    "/bin/less": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "c8c8f5bb40692f2403fa0bb41b4b6388fd791417579e7b791f216fc8f579d65b"
+    },
+    "/bin/vim": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "3f253bcebec1dd33bac79d842022ddb2f5b1d1dc28accbcddc0aede7b65d2bc5"
+    },
+    "/bin/zsh": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "d19156be79e756cc6798165d5bf77353a5207ae0217501118f61254dc6387e84"
+    },
+    "/bin/sh": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "523e378d5392b69a65a39d956caa41fcb4215e38ed8a4e5c7df5e1b2872fb6a7"
+    },
+    "/sbin/launchd": {
+      "kind": 2,
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "loaders": [
+        "/usr/lib/dyld"
+      ],
+      "identities": [],
+      "sha256": "aaa34eed9db67ccf89f932982d2c682cbee75066dbd6785af2e36dc7b01f34c1"
+    },
+    "/usr/lib/dyld": {
+      "kind": 7,
+      "dependencies": [],
+      "loaders": [],
+      "identities": [],
+      "sha256": "07f87be95e6264dc90d29d754230bcc9fb41df18f8c88843d8c43ba52fdab42e"
+    }
+  }
+}

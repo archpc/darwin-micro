@@ -1,0 +1,316 @@
+{
+  "phase": "1.5-consolidated-image",
+  "workspace": "/Users/sein/Code/phase15-final-image",
+  "host": "macOS 27.3 arm64 (26C62), clang 21.0.0, LLD 23.1.7, Python 3.9.6",
+  "canonical_image": {
+    "path": "/Users/sein/Code/darwin-micro/build/darwin-mu-vz.img",
+    "bytes": 64000000,
+    "sha256": "89b8c7e428124f176c3b86d3b053cab4d33a5574d78f6ed228efdb4a9e4a41c8"
+  },
+  "rollback": {
+    "image": {
+      "path": "/Users/sein/Code/darwin-micro/build/rollback/darwin-mu-vz-a0ad856.img",
+      "bytes": 64000000,
+      "sha256": "a5c606165cb32427027eec71f9121f968ffb55f382d5d11649499a51b0fe62d5"
+    },
+    "tag": "rollback-pre-phase15-a0ad856"
+  },
+  "components": {
+    "tmux": {
+      "path": "/Users/sein/Code/phase15-final-image/artifacts/root-tree/opt/homebrew/bin/tmux",
+      "bytes": 1244296,
+      "sha256": "8938eb3c60ee66f4a7aba78afe5c2cd26f27813ef0a57f4b68a9912080aa2ea8"
+    },
+    "d9": {
+      "path": "/Users/sein/Code/phase15-final-image/artifacts/root-tree/usr/libexec/d9",
+      "bytes": 117328,
+      "sha256": "346f9938e2817554efd3c15fe6be620ed13c2e35df0e79d4f94617bfd92b3ac5"
+    },
+    "d9_workflow_script": {
+      "path": "/Users/sein/Code/phase15-final-image/artifacts/root-tree/usr/libexec/d9-guest-workflow.sh",
+      "bytes": 5317,
+      "sha256": "717876dbd6fbec785d93c08d287ef381edc4548efa01da8fe7f5db801f710349"
+    },
+    "serial_gate_fixture": {
+      "path": "/Users/sein/Code/phase15-final-image/artifacts/root-tree/usr/libexec/serial-gate-fixture",
+      "bytes": 36304,
+      "sha256": "5276d97ef303a2b6745fa1645cbb55cc74d0069d811e161f3740737961e6d7a8"
+    },
+    "root_tree": {
+      "path": "/Users/sein/Code/phase15-final-image/artifacts/root-tree",
+      "entries": 433
+    },
+    "d9_symbols": {
+      "audit": "/Users/sein/Code/phase15-final-image/evidence/d9-symbol-audit.txt",
+      "external": 29,
+      "resolved": 29,
+      "missing": 0
+    }
+  },
+  "determinism": {
+    "builds": {
+      "build1": {
+        "root.hfs": "170c96fd95932090c753509f0a4fa1e4120494d610f859873a41e1e8c6f4d119",
+        "esp.img": "89b8c7e428124f176c3b86d3b053cab4d33a5574d78f6ed228efdb4a9e4a41c8",
+        "BOOTAA64.EFI": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f",
+        "loader.o": "3b6b675c0c1923b522cfa88e9446efbaf864f6352070fe7a72ae85eaea04cfbe",
+        "kernel": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a"
+      },
+      "build2": {
+        "root.hfs": "170c96fd95932090c753509f0a4fa1e4120494d610f859873a41e1e8c6f4d119",
+        "esp.img": "89b8c7e428124f176c3b86d3b053cab4d33a5574d78f6ed228efdb4a9e4a41c8",
+        "BOOTAA64.EFI": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f",
+        "loader.o": "3b6b675c0c1923b522cfa88e9446efbaf864f6352070fe7a72ae85eaea04cfbe",
+        "kernel": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a"
+      },
+      "build3-mtime": {
+        "root.hfs": "170c96fd95932090c753509f0a4fa1e4120494d610f859873a41e1e8c6f4d119",
+        "esp.img": "89b8c7e428124f176c3b86d3b053cab4d33a5574d78f6ed228efdb4a9e4a41c8",
+        "BOOTAA64.EFI": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f",
+        "loader.o": "3b6b675c0c1923b522cfa88e9446efbaf864f6352070fe7a72ae85eaea04cfbe",
+        "kernel": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a"
+      }
+    },
+    "all_builds_identical": true,
+    "manifests_equal": "7236f7f3ee10d5d0ac7949b8072017ec60b67818782dbbe88a57ce40583f704b  /Users/sein/Code/phase15-final-image/artifacts/build1/logs/tree.manifest.json\n7236f7f3ee10d5d0ac7949b8072017ec60b67818782dbbe88a57ce40583f704b  /Users/sein/Code/phase15-final-image/artifacts/build2/logs/tree.manifest.json\n7236f7f3ee10d5d0ac7949b8072017ec60b67818782dbbe88a57ce40583f704b  /Users/sein/Code/phase15-final-image/artifacts/build3-mtime/logs/tree.manifest.json\n3694bf8419e92c7a4d4c32e89975f7f590d1d654e1c0ab885c7af661570b2642  /Users/sein/Code/phase15-final-image/artifacts/build1/logs/hfs.manifest.json\n3694bf8419e92c7a4d4c32e89975f7f590d1d654e1c0ab885c7af661570b2642  /Users/sein/Code/phase15-final-image/artifacts/build2/logs/hfs.manifest.json\n3694bf8419e92c7a4d4c32e89975f7f590d1d654e1c0ab885c7af661570b2642  /Users/sein/Code/phase15-final-image/artifacts/build3-mtime/logs/hfs.manifest.json\nb4db42234a6ba793bc1ca1c171c58df735cb800e0a97500b1c11a04159549acf  /Users/sein/Code/phase15-final-image/artifacts/build1/logs/kernel.manifest.json\nb4db42234a6ba793bc1ca1c171c58df735cb800e0a97500b1c11a04159549acf  /Users/sein/Code/phase15-final-image/artifacts/build2/logs/kernel.manifest.json\nb4db42234a6ba793bc1ca1c171c58df735cb800e0a97500b1c11a04159549acf  /Users/sein/Code/phase15-final-image/artifacts/build3-mtime/logs/kernel.manifest.json\n6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716  /Users/sein/Code/phase15-final-image/artifacts/build1/logs/loader.manifest.json\n6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716  /Users/sein/Code/phase15-final-image/artifacts/build2/logs/loader.manifest.json\n6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716  /Users/sein/Code/phase15-final-image/artifacts/build3-mtime/logs/loader.manifest.json\n9f1cb5cc40a0e4d4df1f8a7b0d106a4bf5998948811ae71d7ced4d8ba47a5752  /Users/sein/Code/phase15-final-image/artifacts/build1/logs/esp.manifest.json\n9f1cb5cc40a0e4d4df1f8a7b0d106a4bf5998948811ae71d7ced4d8ba47a5752  /Users/sein/Code/phase15-final-image/artifacts/build2/logs/esp.manifest.json\n9f1cb5cc40a0e4d4df1f8a7b0d106a4bf5998948811ae71d7ced4d8ba47a5752  /Users/sein/Code/phase15-final-image/artifacts/build3-mtime/logs/esp.manifest.json\n",
+    "root_hfs": {
+      "path": "/Users/sein/Code/phase15-final-image/artifacts/build1/root.hfs",
+      "bytes": 33554432,
+      "sha256": "170c96fd95932090c753509f0a4fa1e4120494d610f859873a41e1e8c6f4d119"
+    },
+    "esp_img": {
+      "path": "/Users/sein/Code/phase15-final-image/artifacts/build1/esp.img",
+      "bytes": 64000000,
+      "sha256": "89b8c7e428124f176c3b86d3b053cab4d33a5574d78f6ed228efdb4a9e4a41c8"
+    }
+  },
+  "validation": {
+    "check_esp": "OK",
+    "validate_image": {
+      "checks_total": 85,
+      "checks_failed": 0,
+      "all_pass": true,
+      "problems": []
+    },
+    "mode_equality": {
+      "entries_equal": true,
+      "tree_entries": 433,
+      "hfs_entries": 433,
+      "sticky_modes_equal": true,
+      "sticky_entries": [
+        {
+          "hfs_mode": "1777",
+          "path": "tmp",
+          "tree_mode": "1777"
+        },
+        {
+          "hfs_mode": "1777",
+          "path": "var/tmp",
+          "tree_mode": "1777"
+        }
+      ],
+      "entry_diffs": []
+    },
+    "validate_host": {
+      "all_pass": true,
+      "problems": [],
+      "fsck_msdos": {
+        "rc": 0,
+        "output": "** /dev/rdisk9s1\n** Phase 1 - Preparing FAT\n** Phase 2 - Checking Directories\n** Phase 3 - Checking for Orphan Clusters\nWarning: 5 files, 18290 KiB free (9145 clusters)\n"
+      },
+      "image_unchanged": true,
+      "hfs_unchanged": true,
+      "hfs_tree_diff": {
+        "rc": 0,
+        "output": ""
+      }
+    }
+  },
+  "boot_suite": {
+    "passed": 11,
+    "total": 11,
+    "all_pass": true,
+    "timed_seconds": [
+      2.333738167,
+      2.331688708,
+      2.3318790419999997,
+      2.3333588329999997,
+      2.332807458
+    ],
+    "timed_mean_seconds": 2.3326944415999997,
+    "timed_all_pass": true
+  },
+  "shell": {
+    "all_pass": true,
+    "checks": {
+      "prompt_echo": true,
+      "stdin_is_tty": true,
+      "tmp_modes": true,
+      "terminfo_entries": true,
+      "terminfo_cellar_link": true,
+      "sha256sum": true,
+      "base64": true,
+      "cksum": true,
+      "od": true,
+      "cmp": true,
+      "zsh": true,
+      "job_control": true,
+      "final_tools_present": true
+    },
+    "boot_to_prompt_s": 2.338706917,
+    "image_unchanged": true
+  },
+  "tmux": {
+    "all_pass": true,
+    "checks": {
+      "version": true,
+      "foreground_new_session_0": true,
+      "foreground_new_session_1": true,
+      "foreground_new_session_2": true,
+      "jobs_empty_after_foreground": true,
+      "background_client_start": true,
+      "background_client_done": true,
+      "background_ls_cmd": true,
+      "background_session_ls": true,
+      "pane_bg_send": true,
+      "pane_bg_sleep": true,
+      "pane_bg_result": true,
+      "split_window": true,
+      "list_panes_cmd": true,
+      "list_panes": true,
+      "cap_session_start": true,
+      "cap_send_keys": true,
+      "cap_wait": true,
+      "capture_pane_cmd": true,
+      "capture_pane": true,
+      "kill_server": true,
+      "post_kill_ls_cmd": true,
+      "post_kill_ls": true
+    },
+    "foreground_durations_s": [
+      0.03390229099999997,
+      0.03195245899999977,
+      0.03414358300000009
+    ],
+    "jobs_out": "jobs; echo Z$?\nZ0",
+    "background_jobs_out": "sleep 1; jobs -l; echo Z$?\n[1]  + done       tmux -L bg new-session -d -s y /bin/sh\nZ0",
+    "panes_out": "cat /tmp/panes.out; echo Z$?\n%0\n%1\nZ0",
+    "capture_out": "cat /tmp/cap.out; echo Z$?\ndarwin# echo HELLO\nHELLO\ndarwin#\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nZ0",
+    "images_unchanged": true,
+    "direct_serial_attach_observed": "stalled_no_output"
+  },
+  "pty_derived_test_image": {
+    "all_pass": true,
+    "checks": {
+      "pty_helper": true,
+      "session_persists_ls": true,
+      "capture_pane_after_detach": true,
+      "kill_server": true,
+      "post_kill_ls": true
+    },
+    "image_sha256": "0c9859c292d32428cdc29eb2934d1578fb21106a84288b7bccd916688bc5699c",
+    "note": "derived test image = final root tree + /usr/libexec/tmux-pty-test (sha256 aa01604b...)"
+  },
+  "d9": {
+    "all_pass": true,
+    "checks": {
+      "rc_zero": true,
+      "complete_marker": true,
+      "init_ok": true,
+      "actors_spaces": true,
+      "cas": true,
+      "records": true,
+      "default_deny": true,
+      "grants": true,
+      "obligations": true,
+      "approvals_gate": true,
+      "obligation_transition": true,
+      "verify": true,
+      "cross_process_lock": true,
+      "restart_copy": true,
+      "torn_tail": true,
+      "corrupt_cas": true,
+      "post_status_ok": true,
+      "post_verify_ok": true,
+      "torn_tail_verify_ok": true,
+      "image_unchanged": true
+    },
+    "rc": 0,
+    "timeout": false,
+    "dur": 2.1767087089999997,
+    "boot_to_prompt_s": 2.3392687079999996,
+    "image_unchanged": true,
+    "raw_serial": "/Users/sein/Code/phase15-final-image/evidence/d9/workflow.raw"
+  },
+  "sustained_gate": {
+    "status": "pass",
+    "checks": {
+      "boot_prompt": true,
+      "fixture_ready": true,
+      "all_writes_sent": true,
+      "write_count_gt_10000": true,
+      "bytes_gt_1MiB": true,
+      "elapsed_gt_1800s": true,
+      "receipt_present": true,
+      "receipt_length_match": true,
+      "receipt_stream_sha_match": true,
+      "receipt_file_sha_match": true,
+      "no_guest_read_errors": true,
+      "no_guest_write_errors": true,
+      "termios_ok": true,
+      "fixture_done_marker": true,
+      "prompt_returned": true,
+      "post_gate_ok": true
+    },
+    "failures": [],
+    "writes_sent": 12000,
+    "bytes_sent": 1204800,
+    "first_write_to_receipt_s": 1920.84799,
+    "first_write_to_post_gate_s": 1920.86142,
+    "vm_elapsed_s": 1923.217172,
+    "send_elapsed_s": 1920.828271,
+    "receipt": {
+      "received": 1204800,
+      "expected": 1204800,
+      "stream_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+      "file_bytes": 1204800,
+      "file_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+      "write_errors": 0,
+      "read_errors": 0,
+      "termios_ok": 1,
+      "raw_receipt": "GATE_FIXTURE_RESULT received=1204800 expected=1204800 stream_sha256=ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3 file_bytes=1204800 file_sha256=ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3 write_errors=0 read_errors=0 termios_ok=1"
+    },
+    "expected_stream_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+    "expected_stream_sha256_independent": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+    "image_unchanged": true,
+    "image_src_sha256": "89b8c7e428124f176c3b86d3b053cab4d33a5574d78f6ed228efdb4a9e4a41c8",
+    "image_before_sha256": "89b8c7e428124f176c3b86d3b053cab4d33a5574d78f6ed228efdb4a9e4a41c8",
+    "image_after_sha256": "89b8c7e428124f176c3b86d3b053cab4d33a5574d78f6ed228efdb4a9e4a41c8",
+    "write_sizes": {
+      "min": 100,
+      "max": 300,
+      "distinct": [
+        100,
+        300
+      ],
+      "all_le_1024": true
+    },
+    "inter_write_gap_s": {
+      "min": 0.050019000002066605,
+      "median": 0.16393800001242198,
+      "max": 0.3099599999986822,
+      "all_ge_50ms": true
+    },
+    "planned_interval_s": 0.16,
+    "raw_serial": "/Users/sein/Code/phase15-final-image/logs/sustained-gate.serial.raw",
+    "writes_log": "/Users/sein/Code/phase15-final-image/logs/sustained-gate.writes.jsonl",
+    "result_json": "/Users/sein/Code/phase15-final-image/logs/sustained-gate.result.json"
+  },
+  "human_acceptance": {
+    "performed": false,
+    "procedure": "/Users/sein/Code/darwin-micro/docs/human-acceptance-phase15.md",
+    "helper": "/Users/sein/Code/darwin-micro/scripts/human-acceptance-phase15.sh"
+  },
+  "evidence_dir": "/Users/sein/Code/phase15-final-image/evidence",
+  "logs_dir": "/Users/sein/Code/phase15-final-image/logs"
+}

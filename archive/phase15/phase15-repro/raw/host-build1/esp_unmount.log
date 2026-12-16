@@ -1,0 +1,3 @@
+$ diskutil unmount /dev/disk9s1
+[rc=0]
+Volume EFI on disk9s1 unmounted

@@ -1,0 +1,28 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/tmux-fix-bg-jobs/image.img",
+  "boot_ok": true,
+  "boot_time": 2.3499645420000004,
+  "chunks": 4,
+  "bytes": 161,
+  "results": [
+    {
+      "cmd": "tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+      "rc": 0,
+      "dur": 0.006845042000000134,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGJnIG5ldy1zZXNzaW9uIC1kIC1zIHggL2Jpbi9zaCA8L2Rldi9udWxsID4vdG1wL28gMj4mMSAmIGVjaG8gQkcgDRtbSyQNJCE7ZWNobyBaJD8bWz8yMDA0bA0NDQpbMV0gMjcNDQpCRzI3DQ0KWjAN",
+      "out": "tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG $$!;echo Z$?\n[1] 27\nBG27\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sleep 1; jobs -l; tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": 0,
+      "dur": 1.043253667,
+      "timeout": false,
+      "raw_b64": "cwhzbGVlcCAxOyBqb2JzIC1sOyB0bXV4IC1MIGJnIGxzIDwvZGV2L251bGwgPi90bXAvbCAyPiYxOyBjYXQgL3RtcC9sO2VjaG8gDRtbSyANIFokPxtbPzIwMDRsDQ0NClsxXSAgKyAyNyBydW5uaW5nICAgIHRtdXggLUwgYmcgbmV3LXNlc3Npb24gLWQgLXMgeCAvYmluL3NoIDwgL2Rldi9udWxsID4gL3RtcC9vIDI+JjENDQp4OiAxIHdpbmRvd3MgKGNyZWF0ZWQgPykNDQpaMA0=",
+      "out": "sleep 1; jobs -l; tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo   Z$?\n[1]  + 27 running    tmux -L bg new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1\nx: 1 windows (created ?)\nZ0",
+      "chunks": 2
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

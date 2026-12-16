@@ -1,0 +1,1458 @@
+{
+  "phase": "Phase 1.5 workstream 2 \u2014 guest usability candidate",
+  "candidate_tree": "/Users/sein/Code/phase15-guest/darwin-mu",
+  "baseline_reference_tree": "/Users/sein/Code/phase15-guest/work/base-root-tree",
+  "candidate_baseline_tree": "/Users/sein/Code/phase15-guest/work/measure-base-tree",
+  "tree_counts": {
+    "baseline_measure": {
+      "files": 369,
+      "symlinks": 3,
+      "entries_total": 408,
+      "bytes_files": 10869518,
+      "digest": "893077274527bc15cd89879381bdce62a3a786e9ecd3361bf7e083ba5806be84"
+    },
+    "candidate_fixed": {
+      "files": 383,
+      "symlinks": 5,
+      "entries_total": 430,
+      "bytes_files": 11106738,
+      "digest": "2fdf00e41724883912d2db282a3e10596b3de5a0f32b022c1c329c8b20763997"
+    }
+  },
+  "delta": {
+    "added_entries": 17,
+    "added_file_bytes": 271169,
+    "added_allocated_blocks_bytes": 299008,
+    "files": [
+      {
+        "path": "bin/base64",
+        "type": "file",
+        "size": 34408,
+        "blocks_bytes": 36864,
+        "sha256": "773b09773dd58db67e14f111732b5e13477632f770c426ef5f06e98d388138fa",
+        "target": "",
+        "role": "tool"
+      },
+      {
+        "path": "bin/cksum",
+        "type": "file",
+        "size": 53160,
+        "blocks_bytes": 53248,
+        "sha256": "ed55b3fa6cbfe98f937d7e1faba51c63be9aae6da0c2ac76dbe385cbf0c9e43a",
+        "target": "",
+        "role": "tool"
+      },
+      {
+        "path": "bin/cmp",
+        "type": "file",
+        "size": 34256,
+        "blocks_bytes": 36864,
+        "sha256": "72256ab4b4c61dfbee7e3c51367a1a7c01b5b59ea150a78c27821b0757844560",
+        "target": "",
+        "role": "tool"
+      },
+      {
+        "path": "bin/hexdump",
+        "type": "symlink",
+        "size": 2,
+        "blocks_bytes": 0,
+        "sha256": "",
+        "target": "od",
+        "role": "symlink->od"
+      },
+      {
+        "path": "bin/od",
+        "type": "file",
+        "size": 60096,
+        "blocks_bytes": 61440,
+        "sha256": "1c272167bd4e01c7b12695128be26c583afd868032302fba11295744146b1b93",
+        "target": "",
+        "role": "tool"
+      },
+      {
+        "path": "bin/sha256sum",
+        "type": "file",
+        "size": 36504,
+        "blocks_bytes": 36864,
+        "sha256": "7df0c690514c040f08d59e64bbd656f22f0d81501b52621bd7bc35e7748645db",
+        "target": "",
+        "role": "tool"
+      },
+      {
+        "path": "opt/homebrew/Cellar/ncurses/6.6/share/terminfo",
+        "type": "symlink",
+        "size": 19,
+        "blocks_bytes": 0,
+        "sha256": "",
+        "target": "/usr/share/terminfo",
+        "role": "terminfo-search-symlink"
+      },
+      {
+        "path": "usr/libexec/fsinfo",
+        "type": "file",
+        "size": 33928,
+        "blocks_bytes": 36864,
+        "sha256": "132f91ee59e9b0b3e009b5ead6650e36fb2c556c7754f83b69014f5b6a966a86",
+        "target": "",
+        "role": "optional measurement probe"
+      },
+      {
+        "path": "usr/share/terminfo/73/screen",
+        "type": "file",
+        "size": 1587,
+        "blocks_bytes": 4096,
+        "sha256": "57c2888ffb9d7632381dc6191657abda998ca5f0958ad5787f848ff2206198f9",
+        "target": "",
+        "role": "terminfo"
+      },
+      {
+        "path": "usr/share/terminfo/73/screen-256color",
+        "type": "file",
+        "size": 1912,
+        "blocks_bytes": 4096,
+        "sha256": "13fd658c693283ffb495d7f473bf525422e312e199bff6e64abdb70db5b22f46",
+        "target": "",
+        "role": "terminfo"
+      },
+      {
+        "path": "usr/share/terminfo/74/tmux-256color",
+        "type": "file",
+        "size": 2010,
+        "blocks_bytes": 4096,
+        "sha256": "034948b69f5d18a18379e0a1443c615c6535c8d5ea5adfd92690be12b0de7414",
+        "target": "",
+        "role": "terminfo"
+      },
+      {
+        "path": "usr/share/zsh/functions/_base64",
+        "type": "file",
+        "size": 2085,
+        "blocks_bytes": 4096,
+        "sha256": "78431d0c29cc2ab0e65e6fd2def8f6efd19cd86c231ca63780f4be730fc4a02f",
+        "target": "",
+        "role": "zsh completion for new tools"
+      },
+      {
+        "path": "usr/share/zsh/functions/_cksum",
+        "type": "file",
+        "size": 3970,
+        "blocks_bytes": 4096,
+        "sha256": "2f106934e0f38b8a2c0452f48adf2bc0753b6957b054030051f9873dae1d5a5a",
+        "target": "",
+        "role": "zsh completion for new tools"
+      },
+      {
+        "path": "usr/share/zsh/functions/_cmp",
+        "type": "file",
+        "size": 1123,
+        "blocks_bytes": 4096,
+        "sha256": "7a07d9eb9f76cede5b60f74a1539d0d54734d9ea8f905f2ad6db027ff2a467ab",
+        "target": "",
+        "role": "zsh completion for new tools"
+      },
+      {
+        "path": "usr/share/zsh/functions/_hexdump",
+        "type": "file",
+        "size": 1329,
+        "blocks_bytes": 4096,
+        "sha256": "d38631299ff4a2844ed7e1fac63809904d6453604110a86f9285483e634c983a",
+        "target": "",
+        "role": "zsh completion for new tools"
+      },
+      {
+        "path": "usr/share/zsh/functions/_md5sum",
+        "type": "file",
+        "size": 1809,
+        "blocks_bytes": 4096,
+        "sha256": "7551f382ddda7aee925f044ec69b56c1d26d9effb2ec756b2ec3a03598edce8d",
+        "target": "",
+        "role": "zsh completion for new tools"
+      },
+      {
+        "path": "usr/share/zsh/functions/_od",
+        "type": "file",
+        "size": 2971,
+        "blocks_bytes": 4096,
+        "sha256": "051daa0a396130ea0924c7a7756842cadab6d4214de18f858e7aaa0722ec12fe",
+        "target": "",
+        "role": "zsh completion for new tools"
+      }
+    ]
+  },
+  "images": {
+    "measure-base16": {
+      "source_image": "base16.img",
+      "image_sha256": "8aff6ad056a62bb2d1f4462e49b0943c47d31af2d69196b18382c653721935e6",
+      "image_unchanged_after_boot": true,
+      "boot_ok": true,
+      "boot_time_s": 2.348,
+      "fsinfo": [
+        4096,
+        4096,
+        1064,
+        1024,
+        4358144
+      ],
+      "fsinfo_fields": {
+        "blocks": 4096,
+        "bsize": 4096,
+        "bfree": 1064,
+        "bavail": 1024,
+        "free_bytes": 4358144
+      }
+    },
+    "measure-fix16": {
+      "source_image": "fix16.img",
+      "image_sha256": "ab8673b4fe07055762d881c70be968fac897836d705f039ab733b651ff5e7194",
+      "image_unchanged_after_boot": true,
+      "boot_ok": true,
+      "boot_time_s": 2.355,
+      "fsinfo": [
+        4096,
+        4096,
+        998,
+        958,
+        4087808
+      ],
+      "fsinfo_fields": {
+        "blocks": 4096,
+        "bsize": 4096,
+        "bfree": 998,
+        "bavail": 958,
+        "free_bytes": 4087808
+      }
+    },
+    "measure-fix32": {
+      "source_image": "fix32.img",
+      "image_sha256": "4073fe83c90a1851a9540a0d90bb51c8669a10a1dcbd8459d8fd29a6984d7227",
+      "image_unchanged_after_boot": true,
+      "boot_ok": true,
+      "boot_time_s": 2.355,
+      "fsinfo": [
+        8192,
+        4096,
+        5030,
+        4949,
+        20602880
+      ],
+      "fsinfo_fields": {
+        "blocks": 8192,
+        "bsize": 4096,
+        "bfree": 5030,
+        "bavail": 4949,
+        "free_bytes": 20602880
+      }
+    }
+  },
+  "image_footprint_delta_16m": {
+    "baseline_free_blocks": 1064,
+    "baseline_free_bytes": 4358144,
+    "fixed_free_blocks": 998,
+    "fixed_free_bytes": 4087808,
+    "delta_blocks_consumed": 66,
+    "delta_bytes_consumed": 270336,
+    "hfs_block_size": 4096,
+    "note": "baseline (measure-base16) includes the same optional fsinfo probe as fixed; delta excludes fsinfo and counts new tools/terminfo/symlinks/completions."
+  },
+  "inputs": {
+    "baseline_kernel": {
+      "path": "/Users/sein/Code/phase15-guest/darwin-mu/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric",
+      "size": 11510928,
+      "sha256": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8"
+    },
+    "serialpatched_kernel_readonly": {
+      "path": "/Users/sein/.hermes/cache/scratch/phase1/inv-serial/work/xnu-patched-pa-fifo/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric",
+      "size": 11511000,
+      "sha256": "4c921ea776147412d126f02098eedaeb342371c38f454901726e135229d26de7"
+    },
+    "vzprobe": {
+      "path": "/Users/sein/Code/darwin-micro/host/vzprobe/vzprobe",
+      "size": 66768,
+      "sha256": "71541ce4dc54edc0dc99b7edbdbb99886e5bbc6063a3ae51e105402e107b745d"
+    },
+    "vars": {
+      "path": "/Users/sein/Code/darwin-micro/host/vzprobe/vars.bin",
+      "size": 131072,
+      "sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4"
+    },
+    "baseline_root_reference": {
+      "path": "/Users/sein/.hermes/cache/scratch/phase0/shared/root-tree",
+      "size": null,
+      "sha256": "b91e5ad97641e89d8801709c668d5d139ad608a8c09e698e02a15418b73a98d3"
+    },
+    "homebrew_tmux_baseline": {
+      "path": "/Users/sein/Code/phase15-guest/work/base-root-tree/opt/homebrew/bin/tmux",
+      "size": 1186272,
+      "sha256": "493727cd856ce1ffb57d4f66dcf6d7b26ffe894a3518b3b0fd64c6a57d3ea2a0"
+    },
+    "tmux_patched_kqueue_binary": {
+      "path": "/Users/sein/Code/phase15-guest/work/tmux-build/tmux-kqueue-orig",
+      "size": 1323896,
+      "sha256": "09e5b459ee20e047368ac26ddcca8713608964a2bcec86d73a74da6e8ee11ec7"
+    },
+    "tmux_forced_select_binary": {
+      "path": "/Users/sein/Code/phase15-guest/work/tmux-select",
+      "size": 1323896,
+      "sha256": "7b3dcd302bdf7d0f0c14f49dfc41192e35eb761d20978481c9f643d000455106"
+    }
+  },
+  "integration": {
+    "candidate_support_patches": {
+      "session-build.py": "a153baf31257c9d8465a477cb68115e699f5442b5ff0f6361aea241e27921ba3",
+      "console-build.py": "17be24877cf782fcd58ed0478e3a4106f85658ec074f749737a09d853f09f56d",
+      "console.mk": "22d14aa8e004f82ad2eb159c53b820a77354da309a44a3c83dc02482e03b31d0",
+      "tmux-allow-kqueue-darwin.patch": "2a67e8a98729fa61ad17fb62a8bd0f9876e2bef5434e06c8a3272cdbf1c83abc"
+    },
+    "new_sources": {
+      "sha256sum.c": {
+        "size": 1501,
+        "sha256": "5ac628b2f3352b1bd900e6650cc4b3c66a24c67abd445a78036363ddce39c239"
+      },
+      "base64.c": {
+        "size": 3096,
+        "sha256": "2e6da170bd2fd3ae44e45df5a58969f9873936772800b1bb09511767176f5072"
+      },
+      "cmp.c": {
+        "size": 2422,
+        "sha256": "db9385d790845453aaedaa43556a67d38ee7167ac64eaa49ff6fbbbdaf031aa9"
+      },
+      "guest_freopen.c": {
+        "size": 532,
+        "sha256": "2f8c5ec7eb04b94c8a20cc1912331c6d296a18742fe5fa9d3ba6f5c0bcd572cc"
+      },
+      "fsinfo.c": {
+        "size": 578,
+        "sha256": "0235c822806220293e41d012f8cc08f9924898c8d2b3f183f2058a1c95123df7"
+      }
+    },
+    "new_tool_binaries": {
+      "bin/sha256sum": {
+        "size": 36504,
+        "sha256": "7df0c690514c040f08d59e64bbd656f22f0d81501b52621bd7bc35e7748645db",
+        "dependencies": [
+          "\t/usr/lib/libSystem.B.dylib (compatibility version 0.0.0, current version 0.0.0)"
+        ],
+        "undefined_symbols": 16
+      },
+      "bin/base64": {
+        "size": 34408,
+        "sha256": "773b09773dd58db67e14f111732b5e13477632f770c426ef5f06e98d388138fa",
+        "dependencies": [
+          "\t/usr/lib/libSystem.B.dylib (compatibility version 0.0.0, current version 0.0.0)"
+        ],
+        "undefined_symbols": 12
+      },
+      "bin/cmp": {
+        "size": 34256,
+        "sha256": "72256ab4b4c61dfbee7e3c51367a1a7c01b5b59ea150a78c27821b0757844560",
+        "dependencies": [
+          "\t/usr/lib/libSystem.B.dylib (compatibility version 0.0.0, current version 0.0.0)"
+        ],
+        "undefined_symbols": 13
+      },
+      "bin/cksum": {
+        "size": 53160,
+        "sha256": "ed55b3fa6cbfe98f937d7e1faba51c63be9aae6da0c2ac76dbe385cbf0c9e43a",
+        "dependencies": [
+          "\t/usr/lib/libSystem.B.dylib (compatibility version 0.0.0, current version 0.0.0)"
+        ],
+        "undefined_symbols": 21
+      },
+      "bin/od": {
+        "size": 60096,
+        "sha256": "1c272167bd4e01c7b12695128be26c583afd868032302fba11295744146b1b93",
+        "dependencies": [
+          "\t/usr/lib/libSystem.B.dylib (compatibility version 0.0.0, current version 0.0.0)"
+        ],
+        "undefined_symbols": 57
+      },
+      "usr/libexec/fsinfo": {
+        "size": 33928,
+        "sha256": "132f91ee59e9b0b3e009b5ead6650e36fb2c556c7754f83b69014f5b6a966a86",
+        "dependencies": [
+          "\t/usr/lib/libSystem.B.dylib (compatibility version 0.0.0, current version 0.0.0)"
+        ],
+        "undefined_symbols": 5
+      }
+    },
+    "terminfo": {
+      "usr/share/terminfo/61/ansi": {
+        "size": 1481,
+        "sha256": "93ec8cb9beb0c898ebc7dda0f670de31addb605be9005735228680d592cff657"
+      },
+      "usr/share/terminfo/64/dumb": {
+        "size": 308,
+        "sha256": "123c85a2812a517d967db5f31660db0e6aded4a0b95ed943c5ab435368e7a25c"
+      },
+      "usr/share/terminfo/73/screen": {
+        "size": 1587,
+        "sha256": "57c2888ffb9d7632381dc6191657abda998ca5f0958ad5787f848ff2206198f9"
+      },
+      "usr/share/terminfo/73/screen-256color": {
+        "size": 1912,
+        "sha256": "13fd658c693283ffb495d7f473bf525422e312e199bff6e64abdb70db5b22f46"
+      },
+      "usr/share/terminfo/74/tmux-256color": {
+        "size": 2010,
+        "sha256": "034948b69f5d18a18379e0a1443c615c6535c8d5ea5adfd92690be12b0de7414"
+      },
+      "usr/share/terminfo/76/vt100": {
+        "size": 1194,
+        "sha256": "c919070d5dd70856abcda7993ec63680e0a30b997693926301a2049b419d3fb9"
+      },
+      "usr/share/terminfo/76/vt100-am": {
+        "size": 1194,
+        "sha256": "c919070d5dd70856abcda7993ec63680e0a30b997693926301a2049b419d3fb9"
+      },
+      "usr/share/terminfo/76/vt102": {
+        "size": 1188,
+        "sha256": "5af8abfb4747049ccde158eee68a8b8138528ece70fddf31b5c85afbdc03dd67"
+      },
+      "usr/share/terminfo/76/vt200": {
+        "size": 1377,
+        "sha256": "75a4723bfcdcd22756366838f1d65233f386d7592b019740c8ca5b578e9a5857"
+      },
+      "usr/share/terminfo/76/vt220": {
+        "size": 1377,
+        "sha256": "75a4723bfcdcd22756366838f1d65233f386d7592b019740c8ca5b578e9a5857"
+      },
+      "usr/share/terminfo/78/xterm": {
+        "size": 3412,
+        "sha256": "67a59e4f0807759546dbf45c0bc2dddb30944ef553990345b1d08d7d19ddc13a"
+      },
+      "usr/share/terminfo/78/xterm-256color": {
+        "size": 3462,
+        "sha256": "e2525d133091a1ac38b2ad4eecd8df48eee31789c8fafac0ed99bcd6b746d8ce"
+      }
+    },
+    "audit_runtime_no_overlay": {
+      "result": "Runtime file closure PASS: 65 ARM64 files; static dyld; no shared cache or host paths",
+      "report": "/Users/sein/Code/phase15-guest/evidence/audit-runtime-no-overlay.json"
+    },
+    "audit_instructions": {
+      "passed": 69,
+      "failed": 0,
+      "result": "all staged executable/dylib instruction audits PASS (no LSE atomics)"
+    },
+    "build_note": "session/runtime prebuilt artifacts copied read-only from matching worktree (identical source snapshots); console and new tool binaries compiled in candidate."
+  },
+  "tool_verification": {
+    "host_expected": {
+      "n_sha256": "95bf16eedd9777373f37c55341fb87d46ed6d3c184953579dc313bc84e7e0834",
+      "n_cksum": "3514532312 11 /w/n",
+      "n_base64": "QUxQSEEKYmV0YQo=",
+      "x_sha256": "3d1f57c984978ef98a18378c8166c1cb8ede02c03eeb6aee7e2f121dfeee3e56",
+      "x_cksum": "2107141715 4 /w/x",
+      "x_base64": "AAEC/w==",
+      "s_sha256": "2d7e3a2c2ef4230ac36c166c324a57206d8ea79f1ec165d43a8960fae24b04be",
+      "s_base64": "YQpERVJJVkVECg==",
+      "s_cksum": "831406031 10",
+      "n_d_sha256": "4896e370bbaaaf46236733fc028f91b51ba41f4f23486f728b193393ec73731f",
+      "n_d_cksum": "334976697 13",
+      "n_d_base64": "REVSSVZFRApiZXRhCg==",
+      "n_e_sha256": "f3a6fca088b981087346e24db62654f4266602af7612332aca6e3eae53b53a69",
+      "saved_sha256": "44f94c25a6eb093c56b4b11a63d62f89789101805ed7a45f676d63a53469227a",
+      "empty_base64_host": "0a (newline)"
+    },
+    "checks": [
+      {
+        "check": "sha256sum /w/n matches host",
+        "pass": true
+      },
+      {
+        "check": "cksum /w/n matches host",
+        "pass": true
+      },
+      {
+        "check": "base64 /w/n matches host",
+        "pass": true
+      },
+      {
+        "check": "od matches host",
+        "pass": true
+      },
+      {
+        "check": "hexdump -C matches host",
+        "pass": true
+      },
+      {
+        "check": "base64 -d binary matches",
+        "pass": true
+      },
+      {
+        "check": "cmp differs rc1/byte message",
+        "pass": true
+      },
+      {
+        "check": "cmp -s silent diff rc1",
+        "pass": true
+      },
+      {
+        "check": "diff absent (deferred)",
+        "pass": true
+      },
+      {
+        "check": "stdin sha256 matches host",
+        "pass": true
+      },
+      {
+        "check": "stdin base64 matches host",
+        "pass": true
+      },
+      {
+        "check": "base64 -d ABC rc0",
+        "pass": true
+      },
+      {
+        "check": "base64 bad input rc1",
+        "pass": true
+      },
+      {
+        "check": "empty base64 differs from host newline (documented)",
+        "pass": true
+      },
+      {
+        "check": "HF1 sed edit hash matches host",
+        "pass": true
+      },
+      {
+        "check": "HF1 cksum matches host",
+        "pass": true
+      },
+      {
+        "check": "HF1 vim -es edit saved",
+        "pass": true
+      },
+      {
+        "check": "HF1 reopen after shell restart persists",
+        "pass": true
+      },
+      {
+        "check": "terminfo tmux-256color & screen entries present",
+        "pass": true
+      },
+      {
+        "check": "Cellar terminfo symlink present",
+        "pass": true
+      },
+      {
+        "check": "TERM=tmux-256color less/vim work",
+        "pass": true
+      },
+      {
+        "check": "TERM=screen less/vim work",
+        "pass": true
+      },
+      {
+        "check": "TERM=vt100/xterm-256color work",
+        "pass": true
+      }
+    ],
+    "all_pass": true,
+    "raw_boot_results": {
+      "tools-a": {
+        "boot_ok": true,
+        "boot_time": 2.344,
+        "chunks": 14,
+        "bytes": 506,
+        "timeouts": 0,
+        "results": [
+          {
+            "cmd": "mkdir -p /w; printf 'ALPHA\\nbeta\\n' > /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.024,
+            "out": "mkdir -p /w; printf 'ALPHA\\nbeta\\n' > /w/n;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "sha256sum /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.016,
+            "out": "sha256sum /w/n;echo Z$?\n95bf16eedd9777373f37c55341fb87d46ed6d3c184953579dc313bc84e7e0834  /w/n\nZ0"
+          },
+          {
+            "cmd": "cksum /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.017,
+            "out": "cksum /w/n;echo Z$?\n3514532312 11 /w/n\nZ0"
+          },
+          {
+            "cmd": "base64 /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.017,
+            "out": "base64 /w/n;echo Z$?\nQUxQSEEKYmV0YQo=\nZ0"
+          },
+          {
+            "cmd": "od -An -tx1 /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.017,
+            "out": "od -An -tx1 /w/n;echo Z$?\n           41  4c  50  48  41  0a  62  65  74  61  0a                    \n\nZ0"
+          },
+          {
+            "cmd": "hexdump -C /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.017,
+            "out": "hexdump -C /w/n;echo Z$?\n00000000  41 4c 50 48 41 0a 62 65  74 61 0a                 |ALPHA.beta.|\n0000000b\nZ0"
+          },
+          {
+            "cmd": "base64 /w/n > /w/b; base64 -d /w/b > /w/r",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.023,
+            "out": "base64 /w/n > /w/b; base64 -d /w/b > /w/r;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "cmp /w/n /w/r && echo CMPOK",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.011,
+            "out": "cmp /w/n /w/r && echo CMPOK;echo Z$?\nCMPOK\nZ0"
+          },
+          {
+            "cmd": "printf 'AAEC/w==' | base64 -d > /w/x",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.022,
+            "out": "printf 'AAEC/w==' | base64 -d > /w/x;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "od -An -tx1 /w/x; base64 /w/x",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.018,
+            "out": "od -An -tx1 /w/x; base64 /w/x;echo Z$?\n           00  01  02  ff                                                \n\nAAEC/w==\nZ0"
+          },
+          {
+            "cmd": "sha256sum /w/x; cksum /w/x",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.017,
+            "out": "sha256sum /w/x; cksum /w/x;echo Z$?\n3d1f57c984978ef98a18378c8166c1cb8ede02c03eeb6aee7e2f121dfeee3e56  /w/x\n2107141715 4 /w/x\nZ0"
+          },
+          {
+            "cmd": "printf 'ABCE\\n' > /w/y; cmp /w/n /w/y",
+            "rc": 1,
+            "timeout": false,
+            "dur": 0.011,
+            "out": "printf 'ABCE\\n' > /w/y; cmp /w/n /w/y;echo Z$?\n/w/n /w/y differ: byte 2, line 1\nZ1"
+          },
+          {
+            "cmd": "cmp -s /w/n /w/y; echo CMPDIFF$?",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.017,
+            "out": "cmp -s /w/n /w/y; echo CMPDIFF$?;echo Z$?\nCMPDIFF1\nZ0"
+          },
+          {
+            "cmd": "command -v diff; echo DIFFRC$?",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.011,
+            "out": "command -v diff; echo DIFFRC$?;echo Z$?\nDIFFRC1\nZ0"
+          }
+        ]
+      },
+      "tools-b": {
+        "boot_ok": true,
+        "boot_time": 2.349,
+        "chunks": 9,
+        "bytes": 357,
+        "timeouts": 0,
+        "results": [
+          {
+            "cmd": "printf 'a\\nDERIVED\\n' > /tmp/s",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.002,
+            "out": "printf 'a\\nDERIVED\\n' > /tmp/s;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "sha256sum < /tmp/s",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.023,
+            "out": "sha256sum < /tmp/s;echo Z$?\n2d7e3a2c2ef4230ac36c166c324a57206d8ea79f1ec165d43a8960fae24b04be  -\nZ0"
+          },
+          {
+            "cmd": "base64 < /tmp/s",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.017,
+            "out": "base64 < /tmp/s;echo Z$?\nYQpERVJJVkVECg==\nZ0"
+          },
+          {
+            "cmd": "printf 'x\\n' | sha256sum",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.022,
+            "out": "printf 'x\\n' | sha256sum;echo Z$?\n73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac  -\nZ0"
+          },
+          {
+            "cmd": "printf 'QUJD\\n' | base64 -d; echo B64DEC$?",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.017,
+            "out": "printf 'QUJD\\n' | base64 -d; echo B64DEC$?;echo Z$?\nABCB64DEC0\nZ0"
+          },
+          {
+            "cmd": "printf 'not!base64' | base64 -d; echo B64BAD$?",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.017,
+            "out": "printf 'not!base64' | base64 -d; echo B64BAD$?;echo Z$?\nbase64: invalid character 0x21\n\u001e\u000bB64BAD1\nZ0"
+          },
+          {
+            "cmd": "cksum < /tmp/s",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.012,
+            "out": "cksum < /tmp/s;echo Z$?\n831406031 10\nZ0"
+          },
+          {
+            "cmd": "printf '' > /tmp/e; base64 /tmp/e | od -An -tx1",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.023,
+            "out": "printf '' > /tmp/e; base64 /tmp/e | od -An -tx1;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "sha256sum /nope; echo MISSING$?",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.011,
+            "out": "sha256sum /nope; echo MISSING$?;echo Z$?\nsha256sum: /nope: No such file or directory\nMISSING1\nZ0"
+          }
+        ]
+      },
+      "terminfo-a": {
+        "boot_ok": true,
+        "boot_time": 2.345,
+        "chunks": 10,
+        "bytes": 543,
+        "timeouts": 0,
+        "results": [
+          {
+            "cmd": "ls -l /usr/share/terminfo/74/tmux-256color /usr/share/terminfo/73/screen /usr/share/terminfo/73/screen-256color",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.011,
+            "out": "ls -l /usr/share/terminfo/74/tmux-256color /usr/share/terminfo/73/screen   /usr/share/terminfo/73/screen-256color;echo Z$?\n-rw-r--r--@ 1 root  wheel  1587 Dec 16  2026 /usr/share/terminfo/73/screen\n-rw-r--r--@ 1 root  wheel  1912 Dec 16  2026 /usr/share/terminfo/73/screen-256color\n-rw-r--r--@ 1 root  wheel  2010 Dec 16  2026 /usr/share/terminfo/74/tmux-256color\nZ0"
+          },
+          {
+            "cmd": "ls -l /opt/homebrew/Cellar/ncurses/6.6/share/terminfo",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.016,
+            "out": "ls -l /opt/homebrew/Cellar/ncurses/6.6/share/terminfo;echo Z$?\nlrwxr-xr-x@ 1 501  20  19 Dec 16  2026 /opt/homebrew/Cellar/ncurses/6.6/share/terminfo -> /usr/share/terminfo\nZ0"
+          },
+          {
+            "cmd": "printf 'ALPHA\\nbeta\\n' > /tmp/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.011,
+            "out": "printf 'ALPHA\\nbeta\\n' > /tmp/n;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "TERM=tmux-256color less -F /tmp/n </dev/null",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.024,
+            "out": "TERM=tmux-256color less -F /tmp/n </dev/null;echo Z$?\nALPHA\nbeta\nZ0"
+          },
+          {
+            "cmd": "printf 'q!\\n' | TERM=tmux-256color vim -es /tmp/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.024,
+            "out": "printf 'q!\\n' | TERM=tmux-256color vim -es /tmp/n;echo Z$?\nvm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in vim [31] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNTZ0"
+          },
+          {
+            "cmd": "TERM=screen less -F /tmp/n </dev/null",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.009,
+            "out": "TERM=screen less -F /tmp/n </dev/null;echo Z$?\nALPHA\nbeta\nZ0"
+          },
+          {
+            "cmd": "printf 'q!\\n' | TERM=screen vim -es /tmp/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.022,
+            "out": "printf 'q!\\n' | TERM=screen vim -es /tmp/n;echo Z$?\nvm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in vim [34] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNTZ0"
+          },
+          {
+            "cmd": "printf 'q!\\n' | TERM=vt100 vim -es /tmp/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.016,
+            "out": "printf 'q!\\n' | TERM=vt100 vim -es /tmp/n;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "TERM=xterm-256color less -F /tmp/n </dev/null",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.012,
+            "out": "TERM=xterm-256color less -F /tmp/n </dev/null;echo Z$?\nALPHA\nbeta\nZ0"
+          }
+        ]
+      },
+      "hf1-a": {
+        "boot_ok": true,
+        "boot_time": 2.348,
+        "chunks": 10,
+        "bytes": 390,
+        "timeouts": 0,
+        "results": [
+          {
+            "cmd": "mkdir -p /w; printf 'ALPHA\\nbeta\\n' > /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.007,
+            "out": "mkdir -p /w; printf 'ALPHA\\nbeta\\n' > /w/n;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "sed -i '' 's/ALPHA/DERIVED/' /w/n; cat /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.023,
+            "out": "sed -i '' 's/ALPHA/DERIVED/' /w/n; cat /w/n;echo Z$?\nDERIVED\nbeta\nZ0"
+          },
+          {
+            "cmd": "printf 'sha256sum \"$1\"; cksum \"$1\"\\n' > /w/h; chmod +x /w/h",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.011,
+            "out": "printf 'sha256sum \"$1\"; cksum \"$1\"\\n' > /w/h; chmod +x /w/h;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "sh /w/h /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.019,
+            "out": "sh /w/h /w/n;echo Z$?\n4896e370bbaaaf46236733fc028f91b51ba41f4f23486f728b193393ec73731f  /w/n\n334976697 13 /w/n\nZ0"
+          },
+          {
+            "cmd": "sha256sum /w/n > /w/n.sha; base64 /w/n > /w/n.b64",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.021,
+            "out": "sha256sum /w/n > /w/n.sha; base64 /w/n > /w/n.b64;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "cat /w/n.sha; cat /w/n.b64",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.017,
+            "out": "cat /w/n.sha; cat /w/n.b64;echo Z$?\n4896e370bbaaaf46236733fc028f91b51ba41f4f23486f728b193393ec73731f  /w/n\nREVSSVZFRApiZXRhCg==\nZ0"
+          },
+          {
+            "cmd": "printf '%%s/beta/BETA/\\nwq\\n' | TERM=vt100 vim -es /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.02,
+            "out": "printf '%%s/beta/BETA/\\nwq\\n' | TERM=vt100 vim -es /w/n;echo Z$?\nvm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in vim [39] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNTZ0"
+          },
+          {
+            "cmd": "cat /w/n; sha256sum /w/n",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.015,
+            "out": "cat /w/n; sha256sum /w/n;echo Z$?\nDERIVED\nBETA\nf3a6fca088b981087346e24db62654f4266602af7612332aca6e3eae53b53a69  /w/n\nZ0"
+          }
+        ]
+      },
+      "hf1-reopen": {
+        "boot_ok": true,
+        "boot_time": 2.349,
+        "chunks": 6,
+        "bytes": 220,
+        "timeouts": 0,
+        "results": [
+          {
+            "cmd": "mkdir -p /w; printf 'SAVED\\nline2\\n' > /w/saved",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.01,
+            "out": "mkdir -p /w; printf 'SAVED\\nline2\\n' > /w/saved;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "sha256sum /w/saved > /w/saved.sha; base64 /w/saved > /w/saved.b64; cat /w/saved.sha",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.029,
+            "out": "sha256sum /w/saved > /w/saved.sha; base64 /w/saved > /w/saved.b64; cat / ww/saved.sha;echo Z$?\n44f94c25a6eb093c56b4b11a63d62f89789101805ed7a45f676d63a53469227a  /w/saved\nZ0"
+          },
+          {
+            "cmd": "cat /w/saved; sha256sum /w/saved; cat /w/saved.b64",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.026,
+            "out": "cat /w/saved; sha256sum /w/saved; cat /w/saved.b64;echo Z$?\nSAVED\nline2\n44f94c25a6eb093c56b4b11a63d62f89789101805ed7a45f676d63a53469227a  /w/saved\nU0FWRUQKbGluZTIK\nZ0"
+          }
+        ]
+      }
+    },
+    "empty_base64_note": "guest custom base64 emits 0 bytes for empty input; macOS base64 emits one newline (0x0a); non-empty encode/decode outputs match host."
+  },
+  "tmux_investigation": {
+    "tmux_baseline_binary": {
+      "path": "opt/homebrew/bin/tmux",
+      "version": "3.8a",
+      "sha256": "493727cd856ce1ffb57d4f66dcf6d7b26ffe894a3518b3b0fd64c6a57d3ea2a0",
+      "strings_env_select_force": [
+        "EVENT_NOKQUEUE",
+        "EVENT_NOPOLL"
+      ]
+    },
+    "tmux_source_commit": "49a37d454c3c79af7799d695d427befc6c36eac9 (next-3.9)",
+    "tmux_variants": {
+      "kqueue_patched": {
+        "sha256": "09e5b459ee20e047368ac26ddcca8713608964a2bcec86d73a74da6e8ee11ec7",
+        "source_delta": "remove setenv(EVENT_NOKQUEUE/EVENT_NOPOLL) from osdep-darwin.c"
+      },
+      "select_forced": {
+        "sha256": "7b3dcd302bdf7d0f0c14f49dfc41192e35eb761d20978481c9f643d000455106",
+        "source_delta": "restore setenv(EVENT_NOKQUEUE/EVENT_NOPOLL) in osdep-darwin.c"
+      },
+      "homebrew_3.8a": {
+        "sha256": "493727cd856ce1ffb57d4f66dcf6d7b26ffe894a3518b3b0fd64c6a57d3ea2a0"
+      }
+    },
+    "results": {
+      "tmux-base-fg": {
+        "image": "base16.img",
+        "boot_ok": true,
+        "boot_time": 2.352,
+        "results": [
+          {
+            "cmd": "tmux -L b new -d -s x 'echo hi'",
+            "rc": 1,
+            "timeout": false,
+            "dur": 0.032,
+            "out_head": "tmux -L b new -d -s x 'echo hi';echo Z$?\ncan't find terminfo database\nZ1"
+          }
+        ]
+      },
+      "tmux-base-fg-env": {
+        "image": "base16.img",
+        "boot_ok": true,
+        "boot_time": 2.348,
+        "results": [
+          {
+            "cmd": "TERMINFO=/usr/share/terminfo tmux -L b new -d -s x 'echo hi'",
+            "rc": null,
+            "timeout": true,
+            "dur": 5.037,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-base-bg": {
+        "image": "base16.img",
+        "boot_ok": true,
+        "boot_time": 2.35,
+        "results": [
+          {
+            "cmd": "tmux -L b new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.008,
+            "out_head": "tmux -L b new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$ !!;echo Z$?\n[1] 27\nBG27\nZ0"
+          },
+          {
+            "cmd": "sleep 1; tmux -L b ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+            "rc": 0,
+            "timeout": false,
+            "dur": 1.046,
+            "out_head": "sleep 1; tmux -L b ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0"
+          }
+        ]
+      },
+      "tmux-fix-fg": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.351,
+        "results": [
+          {
+            "cmd": "tmux -L fg new-session -d -s x /bin/sh",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.003,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-fix-fg-redirboth": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.351,
+        "results": [
+          {
+            "cmd": "tmux -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.013,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-fix-fg-redirin": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.378,
+        "results": [
+          {
+            "cmd": "tmux -L fg new-session -d -s x /bin/sh </dev/null",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.053,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-fix-fg-redirout": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.358,
+        "results": [
+          {
+            "cmd": "tmux -L fg new-session -d -s x /bin/sh >/tmp/o 2>&1; cat /tmp/o",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.027,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-fix-bg-noredir": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.353,
+        "results": [
+          {
+            "cmd": "tmux -L bg new-session -d -s x /bin/sh & echo BG$!",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.022,
+            "out_head": "tmux -L bg new-session -d -s x /bin/sh & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0"
+          },
+          {
+            "cmd": "sleep 1; tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+            "rc": 0,
+            "timeout": false,
+            "dur": 1.051,
+            "out_head": "sleep 1; tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0"
+          }
+        ]
+      },
+      "tmux-fix-bg-workaround": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.353,
+        "results": [
+          {
+            "cmd": "tmux -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.021,
+            "out_head": "tmux -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$ !!;echo Z$?\n[1] 27\nBG27\nZ0"
+          },
+          {
+            "cmd": "sleep 1; tmux -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+            "rc": 0,
+            "timeout": false,
+            "dur": 1.051,
+            "out_head": "sleep 1; tmux -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0"
+          },
+          {
+            "cmd": "tmux -L t send-keys -t x 'echo P_$TERM >/tmp/p' Enter </dev/null >/tmp/s 2>&1",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.021,
+            "out_head": "tmux -L t send-keys -t x 'echo P_$TERM >/tmp/p' Enter </dev/null >/tmp/s   2>&1;echo Z$?\nZ0"
+          },
+          {
+            "cmd": "sleep 1; cat /tmp/p",
+            "rc": 0,
+            "timeout": false,
+            "dur": 1.027,
+            "out_head": "sleep 1; cat /tmp/p;echo Z$?\nP_tmux-256color\nZ0"
+          }
+        ]
+      },
+      "tmux-fix-term-dumb": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.35,
+        "results": [
+          {
+            "cmd": "TERM=dumb tmux -L d new-session -d -s x /bin/sh",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.026,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-fix-term-vt100": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.349,
+        "results": [
+          {
+            "cmd": "TERM=vt100 tmux -L v new-session -d -s x /bin/sh",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.023,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-fix-term-xterm": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.354,
+        "results": [
+          {
+            "cmd": "TERM=xterm-256color tmux -L x new-session -d -s x /bin/sh",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.023,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-fix-term-tmux": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.35,
+        "results": [
+          {
+            "cmd": "TERM=tmux-256color tmux -L m new-session -d -s x /bin/sh",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.02,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-fix-serial-fg": {
+        "image": "fix16-serialpatched.img",
+        "boot_ok": true,
+        "boot_time": 2.349,
+        "results": [
+          {
+            "cmd": "tmux -L fg new-session -d -s x /bin/sh",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.029,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-fix-serial-fg-redirboth": {
+        "image": "fix16-serialpatched.img",
+        "boot_ok": true,
+        "boot_time": 2.353,
+        "results": [
+          {
+            "cmd": "tmux -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.073,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-kq-fg": {
+        "image": "diag16.img",
+        "boot_ok": true,
+        "boot_time": 2.355,
+        "results": [
+          {
+            "cmd": "/opt/homebrew/bin/tmux-src -L fg new-session -d -s x /bin/sh",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.047,
+            "out_head": "/opt/homebrew/bin/tmux-src -L fg new-session -d -s x /bin/sh;echo Z$?\nZ0"
+          }
+        ]
+      },
+      "tmux-kq-fg-redirboth": {
+        "image": "diag16.img",
+        "boot_ok": true,
+        "boot_time": 2.348,
+        "results": [
+          {
+            "cmd": "/opt/homebrew/bin/tmux-src -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.04,
+            "out_head": "/opt/homebrew/bin/tmux-src -L fg new-session -d -s x /bin/sh </dev/null  >>/tmp/o 2>&1; cat /tmp/o;echo Z$?\nZ0"
+          }
+        ]
+      },
+      "tmux-kq-bg": {
+        "image": "diag16.img",
+        "boot_ok": true,
+        "boot_time": 2.352,
+        "results": [
+          {
+            "cmd": "/opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.023,
+            "out_head": "/opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh </dev/null > //tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0"
+          },
+          {
+            "cmd": "sleep 1; /opt/homebrew/bin/tmux-src -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+            "rc": 0,
+            "timeout": false,
+            "dur": 1.051,
+            "out_head": "sleep 1; /opt/homebrew/bin/tmux-src -L t ls </dev/null >/tmp/l 2>&1; cat   /tmp/l;echo Z$?\n[1]  + done       /opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh < /dev/null >  2>\nx: 1 windows (created ?)\nZ0"
+          }
+        ]
+      },
+      "tmux-kq-pty": {
+        "image": "diag16.img",
+        "boot_ok": true,
+        "boot_time": 2.351,
+        "results": [
+          {
+            "cmd": "/usr/libexec/tmux-pty-test",
+            "rc": 0,
+            "timeout": false,
+            "dur": 2.109,
+            "out_head": "/usr/libexec/tmux-pty-test;echo Z$?\nTPTY pty=/dev/ttys000 pid=28\nTPTY out[261]=\u001b[>c\u001b[>q\u001b[?2026$p\u001b]7501;?\u001b\\\u001b]10;?\u001b\\\u001b]11;?\u001b\\\nTPTY out[191]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*\"localhost\" 00:00 01-Jan-70\nTPTY out[118]=\nTPTY out[191]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+          }
+        ]
+      },
+      "tmux-select-fg": {
+        "image": "diag16.img",
+        "boot_ok": true,
+        "boot_time": 2.348,
+        "results": [
+          {
+            "cmd": "/opt/homebrew/bin/tmux-select -L fg new-session -d -s x /bin/sh",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.009,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-select-fg-redirboth": {
+        "image": "diag16.img",
+        "boot_ok": true,
+        "boot_time": 2.358,
+        "results": [
+          {
+            "cmd": "/opt/homebrew/bin/tmux-select -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o",
+            "rc": null,
+            "timeout": true,
+            "dur": 6.029,
+            "out_head": ""
+          }
+        ]
+      },
+      "tmux-select-bg": {
+        "image": "diag16.img",
+        "boot_ok": true,
+        "boot_time": 2.348,
+        "results": [
+          {
+            "cmd": "/opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.008,
+            "out_head": "/opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh </dev/nul ll >/tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0"
+          },
+          {
+            "cmd": "sleep 1; /opt/homebrew/bin/tmux-select -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+            "rc": 0,
+            "timeout": false,
+            "dur": 1.051,
+            "out_head": "sleep 1; /opt/homebrew/bin/tmux-select -L t ls </dev/null >/tmp/l 2>&1;  ccat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0"
+          }
+        ]
+      },
+      "pty-probe": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.36,
+        "results": [
+          {
+            "cmd": "/usr/libexec/pty-probe",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.023,
+            "out_head": "/usr/libexec/pty-probe;echo Z$?\nPTY_DEVICE /dev/ttys000\nPTY_OUTPUT PTY_CHILD_OK\nPTY PASS\nZ0"
+          }
+        ]
+      },
+      "env-check": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.351,
+        "results": [
+          {
+            "cmd": "echo TERM=$TERM; ls -l /dev/console /dev/tty; stty -a",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.03,
+            "out_head": "echo TERM=$TERM; ls -l /dev/console /dev/tty; stty -a;echo Z$?\nTERM=vt100\ncrw--w--w-  1 root  wheel          0 Jan  1 00:00 /dev/console\ncrw-rw-rw-  1 root  wheel  0x2000000 Jan  1 00:00 /dev/tty\nspeed 9600 baud; 24 rows; 80 columns;\nlflags"
+          }
+        ]
+      },
+      "tmux-fix-bg-jobs": {
+        "image": "fix16.img",
+        "boot_ok": true,
+        "boot_time": 2.35,
+        "results": [
+          {
+            "cmd": "tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.007,
+            "out_head": "tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG $$!;echo Z$?\n[1] 27\nBG27\nZ0"
+          },
+          {
+            "cmd": "sleep 1; jobs -l; tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+            "rc": 0,
+            "timeout": false,
+            "dur": 1.043,
+            "out_head": "sleep 1; jobs -l; tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo   Z$?\n[1]  + 27 running    tmux -L bg new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1\nx: 1 windows (created ?)\nZ0"
+          }
+        ]
+      },
+      "tmux-select-bg-jobs": {
+        "image": "diag16.img",
+        "boot_ok": true,
+        "boot_time": 2.351,
+        "results": [
+          {
+            "cmd": "/opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.023,
+            "out_head": "/opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh </dev/nul ll >/tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0"
+          },
+          {
+            "cmd": "sleep 1; jobs -l; /opt/homebrew/bin/tmux-select -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+            "rc": 0,
+            "timeout": false,
+            "dur": 1.052,
+            "out_head": "sleep 1; jobs -l; /opt/homebrew/bin/tmux-select -L t ls </dev/null >/tmp //l 2>&1; cat /tmp/l;echo Z$?\n[1]  + 27 running    /opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh < /dev/null > \nx: 1 windows (created ?)\nZ0"
+          }
+        ]
+      },
+      "tmux-kq-bg-jobs": {
+        "image": "diag16.img",
+        "boot_ok": true,
+        "boot_time": 2.354,
+        "results": [
+          {
+            "cmd": "/opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+            "rc": 0,
+            "timeout": false,
+            "dur": 0.023,
+            "out_head": "/opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh </dev/null > //tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0"
+          },
+          {
+            "cmd": "sleep 1; jobs -l; /opt/homebrew/bin/tmux-src -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+            "rc": 0,
+            "timeout": false,
+            "dur": 1.051,
+            "out_head": "sleep 1; jobs -l; /opt/homebrew/bin/tmux-src -L t ls </dev/null >/tmp/l  22>&1; cat /tmp/l;echo Z$?\n[1]  + done       /opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh < /dev/null >  2>\nx: 1 windows (created ?)\nZ0"
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "fix-fg-recover": {
+        "first_timeout": true,
+        "first_dur": 5.073,
+        "after_ctrlc_raw_len": 0,
+        "probe_timeout": true
+      },
+      "select-fg-recover": {
+        "first_timeout": true,
+        "first_dur": 5.041,
+        "after_ctrlc_raw_len": 0,
+        "probe_timeout": true
+      }
+    },
+    "workaround": "background create + redirect, e.g. tmux -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & then poll tmux -L t ls; session/pane/send-keys work, but the foreground-mode client process remains stuck 'running' until SIGKILL (kill -9) or VM teardown. Terminfo fix not needed for redirected/non-tty detect? Still required for tmux/pane terms.",
+    "extra": {
+      "tmux-select-bg-v": [
+        {
+          "cmd": "cd /tmp; /opt/homebrew/bin/tmux-select -v -L select new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+          "rc": 0,
+          "timeout": false,
+          "out_head": "cd /tmp; /opt/homebrew/bin/tmux-select -v -L select new-session -d -s x  //bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0"
+        },
+        {
+          "cmd": "sleep 1; jobs -l; ls /tmp; head -100 /tmp/tmux-client-*.log 2>/dev/null",
+          "rc": 0,
+          "timeout": false,
+          "out_head": "sleep 1; jobs -l; ls /tmp; head -100 /tmp/tmux-client-*.log 2>/dev/null; eecho Z$?\n[1]  + 27 running    /opt/homebrew/bin/tmux-select -v -L select new-session -d -s x /bin/sh <  >  \no\t\t\ttmux-client-27.log\ntmux-0\t\t\ttmux-server-29.log\n2.295994 client started (27): version next-3.9, socket /tmp/tmux-0/select, protocol 8\n2.296003 on Darwin 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\n2.296023 using libevent 2.1.13-stable select\n2.296046 using utf8proc 2.12.0\n2.296048 using jemalloc (unknown version)\n2.296050 using ncurses 6.0 20150808\n2.296105 flags are 0x4018000000\n2.296107 socket is /tmp/tmux-0/select\n2.296129 trying connect\n2.296134 connect failed: No such file or directory\n2.296150 lock file is /tmp/tmux-0/select.lock\n2.296159 flock succeeded\n2.296161 got lock (6)\n2.296163 trying connect\n2.296167 connect failed: No such file or directory\n2.301297 add peer 0x14ce21630: 7 (0x0)\n2.301457 "
+        }
+      ],
+      "tmux-kq-bg-v": [
+        {
+          "cmd": "cd /tmp; /opt/homebrew/bin/tmux-src -v -L kqueue new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+          "rc": 0,
+          "timeout": false,
+          "out_head": "cd /tmp; /opt/homebrew/bin/tmux-src -v -L kqueue new-session -d -s x /bi nn/sh </dev/null >/tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0"
+        },
+        {
+          "cmd": "sleep 1; jobs -l; ls /tmp; head -100 /tmp/tmux-client-*.log 2>/dev/null",
+          "rc": 0,
+          "timeout": false,
+          "out_head": "sleep 1; jobs -l; ls /tmp; head -100 /tmp/tmux-client-*.log 2>/dev/null; eecho Z$?\nhfs: set VeryLowDisk: vol:XNURoot, freeblks:2, dangerlimit:200\n[1]  + done       /opt/homebrew/bin/tmux-src -v -L kqueue new-session -d -s x /bin/sh <  >  2>&\no\t\t\ttmux-client-27.log\ntmux-0\t\t\ttmux-server-29.log\n2.297625 client started (27): version next-3.9, socket /tmp/tmux-0/kqueue, protocol 8\n2.297631 on Darwin 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\n2.297650 using libevent 2.1.13-stable kqueue\n2.297672 using utf8proc 2.12.0\n2.297674 using jemalloc (unknown version)\n2.297676 using ncurses 6.0 20150808\n2.297761 flags are 0x4018000000\n2.297763 socket is /tmp/tmux-0/kqueue\n2.297792 trying connect\n2.297797 connect failed: No such file or directory\n2.297808 lock file is /tmp/tmux-0/kqueue.lock\n2.297817 flock succeeded\n2.297819 got lock (5)\n2.297821 trying connect\n2.297825 connect failed: No such file o"
+        }
+      ],
+      "tmux-fix-bg-kill9": [
+        {
+          "cmd": "tmux -L k new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & p=$!; echo P$p",
+          "rc": 0,
+          "timeout": false,
+          "out_head": "tmux -L k new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & p=$!; ec hho P$p;echo Z$?\n[1] 27\nP27\nZ0"
+        },
+        {
+          "cmd": "sleep 1; kill -9 $p; sleep 1; jobs; tmux -L k ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+          "rc": 0,
+          "timeout": false,
+          "out_head": "sleep 1; kill -9 $p; sleep 1; jobs; tmux -L k ls </dev/null >/tmp/l 2>&1 ;; cat /tmp/l;echo Z$?\n[1]  + killed     tmux -L k new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1\nx: 1 windows (created ?)\nZ0"
+        }
+      ]
+    },
+    "root_cause": "tmux's Darwin osdep forces libevent select (EVENT_NOKQUEUE=1, EVENT_NOPOLL=1). In the guest, the select-backend client event loop logs 'using libevent 2.1.13-stable select' and stops at 'client loop enter'; it never dispatches the server reply/exit message, so the foreground client never returns even though the server creates the session. The same source with the two setenv lines removed uses kqueue and completes foreground new-session in ~0.03-0.05 s; client log shows peer message 203 and 'client loop exit'.",
+    "isolation": {
+      "terminfo": "baseline fails fast 'can't find terminfo database'; fixed has entries/symlink and less/vim work, but foreground tmux still stalls with all TERM values including dumb; not terminfo search path.",
+      "unpatched_tmux_3.8a": "Homebrew 3.8a behavior matches forced-select master build: foreground stalls, background creates session but client remains running; kqueue patched master works. Primary cause.",
+      "pty": "pty-probe PTY PASS; patched master tmux-pty-test PTY_OK with /dev/ttys000 and status=0; pty allocation/forkpty not cause.",
+      "job_control": "Foreground stall persists with stdin/stdout redirected; backgrounding lets shell continue while tmux client remains 'running' (stuck) and server session works; not a job-control failure, masking wait.",
+      "serial_rx": "Identical foreground stall on serial-patched disposable kernel (SHA 4c921e... from inv-serial read-only), ruling out baseline 16x64-byte RX budget; fix remains separate workstream.",
+      "terminal_capability": "TERM=dumb/vt100/xterm-256color/tmux-256color all stall; redirected stdin skips terminfo read and still stalls; not terminal capability."
+    },
+    "minimal_fix_proposal": {
+      "priority": "Apply existing canonical patches/tmux-allow-kqueue-darwin.patch to tmux osdep-darwin.c (remove the two setenv calls) and rebuild/stage a patched tmux. Local source commit 49a37d45 was built and tested: kqueue binary 09e5b459... works foreground, detached, pane TERM, PTY-backed test. No network clone used.",
+      "3.8a_alternate": "Homebrew tmux 3.8a source is not present locally; apply the same two-line osdep-darwin.c change to 3.8a source and rebuild when available, preserving 3.8a closure. Or stage tested next-3.9 binary (requires same 4 Homebrew dylibs + libresolv already staged) as a product decision.",
+      "interim_workaround": "Until patched binary staged, use backgrounded session creation with redirect and kill -9 the stuck client if cleanup is needed; do not claim interactive foreground/attach support."
+    }
+  },
+  "limitations": [
+    "diff deferred (no pinned source; cmp+sha256sum cover HF1 exactness)",
+    "16 MiB fixed root free 998 blocks (~3.90 MiB bfree / 958 bavail); large HF1 artifact work needs 32 MiB root (5030 blocks free ~19.65 MiB).",
+    "serial RX budget fix not integrated in candidate; separate workstream. Tests on current kernel kept <=15 chunks; patched disposable kernel used only for isolation.",
+    "base64 empty input emits no bytes vs macOS one newline; non-empty outputs match.",
+    "Full root audit-runtime flags unreferenced baseline Homebrew dylibs staged in fixture overlay; overlay-free runtime closure audit PASS 65 ARM64 files.",
+    "Candidate lacks .git metadata; session/runtime prebuilt artifacts copied from read-only matching source worktree snapshots; support diffs prepared against original work-vz."
+  ]
+}

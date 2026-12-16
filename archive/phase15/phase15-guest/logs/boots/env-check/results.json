@@ -1,0 +1,19 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/env-check/image.img",
+  "boot_ok": true,
+  "boot_time": 2.3514205000000175,
+  "chunks": 1,
+  "bytes": 63,
+  "results": [
+    {
+      "cmd": "echo TERM=$TERM; ls -l /dev/console /dev/tty; stty -a",
+      "rc": 0,
+      "dur": 0.0297390000000064,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFRFUk09JFRFUk07IGxzIC1sIC9kZXYvY29uc29sZSAvZGV2L3R0eTsgc3R0eSAtYTtlY2hvIFokPxtbPzIwMDRsDQ0NClRFUk09dnQxMDANDQpjcnctLXctLXctICAxIHJvb3QgIHdoZWVsICAgICAgICAgIDAgSmFuICAxIDAwOjAwIC9kZXYvY29uc29sZQ0NCmNydy1ydy1ydy0gIDEgcm9vdCAgd2hlZWwgIDB4MjAwMDAwMCBKYW4gIDEgMDA6MDAgL2Rldi90dHkNDQpzcGVlZCA5NjAwIGJhdWQ7IDI0IHJvd3M7IDgwIGNvbHVtbnM7DQ0KbGZsYWdzOiBpY2Fub24gaXNpZyBpZXh0ZW4gZWNobyBlY2hvZSAtZWNob2sgZWNob2tlIC1lY2hvbmwgZWNob2N0bA0NCgktZWNob3BydCAtYWx0d2VyYXNlIC1ub2Zsc2ggLXRvc3RvcCAtZmx1c2hvIHBlbmRpbiAtbm9rZXJuaW5mbw0NCgktZXh0cHJvYw0NCmlmbGFnczogLWlzdHJpcCBpY3JubCAtaW5sY3IgLWlnbmNyIGl4b24gLWl4b2ZmIGl4YW55IGltYXhiZWwgLWl1dGY4DQ0KCS1pZ25icmsgYnJraW50IC1pbnBjayAtaWducGFyIC1wYXJtcmsNDQpvZmxhZ3M6IG9wb3N0IG9ubGNyIC1veHRhYnMgLW9ub2NyIC1vbmxyZXQNDQpjZmxhZ3M6IGNyZWFkIGNzOCAtcGFyZW5iIC1wYXJvZGQgLWh1cGNsIGNsb2NhbCAtY3N0b3BiIC1jcnRzY3RzIC1kc3JmbG93DQ0KCS1kdHJmbG93IC1tZG1idWYNDQpjY2hhcnM6IGRpc2NhcmQgPSBeTzsgZHN1c3AgPSBeWTsgZW9mID0gXkQ7IGVvbCA9IDx1bmRlZj47DQ0KCWVvbDIgPSA8dW5kZWY+OyBlcmFzZSA9IF4/OyBpbnRyID0gXkM7IGtpbGwgPSBeVTsgbG5leHQgPSBeVjsNDQoJbWluID0gMTsgcXVpdCA9IF5cOyByZXByaW50ID0gXlI7IHN0YXJ0ID0gXlE7IHN0YXR1cyA9IF5UOw0NCglzdG9wID0gXlM7IHN1c3AgPSBeWjsgdGltZSA9IDA7IHdlcmFzZSA9IF5XOw0NClowDQ==",
+      "out": "echo TERM=$TERM; ls -l /dev/console /dev/tty; stty -a;echo Z$?\nTERM=vt100\ncrw--w--w-  1 root  wheel          0 Jan  1 00:00 /dev/console\ncrw-rw-rw-  1 root  wheel  0x2000000 Jan  1 00:00 /dev/tty\nspeed 9600 baud; 24 rows; 80 columns;\nlflags: icanon isig iexten echo echoe -echok echoke -echonl echoctl\n\t-echoprt -altwerase -noflsh -tostop -flusho pendin -nokerninfo\n\t-extproc\niflags: -istrip icrnl -inlcr -igncr ixon -ixoff ixany imaxbel -iutf8\n\t-ignbrk brkint -inpck -ignpar -parmrk\noflags: opost onlcr -oxtabs -onocr -onlret\ncflags: cread cs8 -parenb -parodd -hupcl clocal -cstopb -crtscts -dsrflow\n\t-dtrflow -mdmbuf\ncchars: discard = ^O; dsusp = ^Y; eof = ^D; eol = <undef>;\n\teol2 = <undef>; erase = ^?; intr = ^C; kill = ^U; lnext = ^V;\n\tmin = 1; quit = ^\\; reprint = ^R; start = ^Q; status = ^T;\n\tstop = ^S; susp = ^Z; time = 0; werase = ^W;\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

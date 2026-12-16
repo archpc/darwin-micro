@@ -1,0 +1,104 @@
+$ diskutil info -plist /dev/disk9
+[rc=0]
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Bootable</key>
+	<false/>
+	<key>BusProtocol</key>
+	<string>Disk Image</string>
+	<key>CanBeMadeBootable</key>
+	<false/>
+	<key>CanBeMadeBootableRequiresDestroy</key>
+	<false/>
+	<key>Content</key>
+	<string></string>
+	<key>DeviceBlockSize</key>
+	<integer>512</integer>
+	<key>DeviceIdentifier</key>
+	<string>disk9</string>
+	<key>DeviceNode</key>
+	<string>/dev/disk9</string>
+	<key>DeviceTreePath</key>
+	<string>IODeviceTree:/</string>
+	<key>Ejectable</key>
+	<true/>
+	<key>EjectableMediaAutomaticUnderSoftwareControl</key>
+	<true/>
+	<key>EjectableOnly</key>
+	<true/>
+	<key>FilesystemName</key>
+	<string>HFS+</string>
+	<key>FilesystemType</key>
+	<string>hfs</string>
+	<key>FilesystemUserVisibleName</key>
+	<string>Mac OS Extended</string>
+	<key>FreeSpace</key>
+	<integer>4415488</integer>
+	<key>GlobalPermissionsEnabled</key>
+	<false/>
+	<key>IOKitSize</key>
+	<integer>16777216</integer>
+	<key>IORegistryEntryName</key>
+	<string>Apple read/write Media</string>
+	<key>Internal</key>
+	<false/>
+	<key>LowLevelFormatSupported</key>
+	<false/>
+	<key>MediaName</key>
+	<string>Disk Image</string>
+	<key>MediaType</key>
+	<string>Generic</string>
+	<key>MountPoint</key>
+	<string>/Volumes/XNURoot</string>
+	<key>OS9DriversInstalled</key>
+	<false/>
+	<key>OSInternalMedia</key>
+	<false/>
+	<key>ParentWholeDisk</key>
+	<string>disk9</string>
+	<key>PartitionMapPartition</key>
+	<false/>
+	<key>RAIDMaster</key>
+	<false/>
+	<key>RAIDSlice</key>
+	<false/>
+	<key>Removable</key>
+	<true/>
+	<key>RemovableMedia</key>
+	<true/>
+	<key>RemovableMediaOrExternalDevice</key>
+	<true/>
+	<key>SMARTDeviceSpecificKeysMayVaryNotGuaranteed</key>
+	<dict/>
+	<key>SMARTStatus</key>
+	<string>Not Supported</string>
+	<key>Size</key>
+	<integer>16777216</integer>
+	<key>SupportsGlobalPermissionsDisable</key>
+	<true/>
+	<key>SystemImage</key>
+	<false/>
+	<key>TotalSize</key>
+	<integer>16777216</integer>
+	<key>VirtualOrPhysical</key>
+	<string>Virtual</string>
+	<key>VolumeAllocationBlockSize</key>
+	<integer>4096</integer>
+	<key>VolumeName</key>
+	<string>XNURoot</string>
+	<key>VolumeSize</key>
+	<integer>16777216</integer>
+	<key>VolumeUUID</key>
+	<string>3D955165-DBEB-32DE-A926-D065B42AA101</string>
+	<key>WholeDisk</key>
+	<true/>
+	<key>Writable</key>
+	<false/>
+	<key>WritableMedia</key>
+	<false/>
+	<key>WritableVolume</key>
+	<false/>
+</dict>
+</plist>

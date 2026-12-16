@@ -1,0 +1,85 @@
+--- /Users/sein/Code/darwin-micro/.worktrees/darwin-micro-work-vz/support/console-build.py	2026-12-15 11:57:18
++++ darwin-mu/support/console-build.py	2026-12-16 06:33:18
+@@ -90,6 +90,29 @@
+     binaries['vim'] = [str(obj) for obj in sorted((session / 'vim/src/objects').glob('*.o'))]
+     binaries['less'] = [str(obj) for obj in sorted((session / 'less').glob('*.o'))
+                         if obj.name not in ['lesskey.o', 'lessecho.o']]
++    # Minimal offline utilities: custom sources + pinned cksum/hexdump.
++    tools = ROOT / 'userspace'
++    binaries['sha256sum'] = [str(o) for o in compile_sources(
++        [tools / 'sha256sum.c', ROOT / 'bearssl/src/hash/sha2small.c',
++         ROOT / 'bearssl/src/codec/dec32be.c', ROOT / 'bearssl/src/codec/enc32be.c'],
++        ['-I' + str(ROOT / 'bearssl/inc'), '-I' + str(ROOT / 'bearssl/src')],
++        BUILD / 'cmd-sha256sum')]
++    binaries['base64'] = [str(o) for o in compile_sources(
++        [tools / 'base64.c'], [], BUILD / 'cmd-base64')]
++    binaries['cmp'] = [str(o) for o in compile_sources(
++        [tools / 'cmp.c'], [], BUILD / 'cmd-cmp')]
++    binaries['cksum'] = [str(o) for o in compile_sources(
++        [ROOT / 'file_cmds/cksum' / n for n in
++         ['cksum.c', 'crc.c', 'crc32.c', 'print.c', 'sum1.c', 'sum2.c']],
++        [], BUILD / 'cmd-cksum')]
++    binaries['od'] = [str(o) for o in compile_sources(
++        [ROOT / 'shell_cmds/hexdump' / n for n in
++         ['hexdump.c', 'hexsyntax.c', 'odsyntax.c', 'parse.c', 'conv.c', 'display.c']],
++        ['-Dbcmp=memcmp', '-Dfreopen=guest_freopen'], BUILD / 'cmd-od')]
++    binaries['od'] += [str(o) for o in compile_sources(
++        [tools / 'guest_freopen.c'], [], BUILD / 'od-compat')]
++    binaries['fsinfo'] = [str(o) for o in compile_sources(
++        [tools / 'fsinfo.c'], [], BUILD / 'cmd-fsinfo')]
+     for name, objects in binaries.items():
+         run(['xcrun', 'ld', '-r', '-arch', 'arm64', '-o', BUILD / (name + '-all.o'), *objects])
+     (BUILD / 'objects.json').write_text(json.dumps({'binaries': binaries, 'components': OBJECTS}, indent=2) + '\n')
+@@ -110,7 +133,8 @@
+     for directory in ['sbin', 'bin', 'dev', 'tmp', 'etc', 'var/tmp', 'var/run', 'var/log', 'var/root',
+                       'usr/libexec']:
+         (root / directory).mkdir(parents=True, exist_ok=True)
+-    for name, directory in [('launchd', 'sbin'), ('sh', 'bin'), ('console-probe', 'usr/libexec'), ('random-probe', 'usr/libexec'), ('zsh', 'bin'), ('vim', 'bin'), ('less', 'bin')]:
++    for name, directory in [('launchd', 'sbin'), ('sh', 'bin'), ('console-probe', 'usr/libexec'), ('random-probe', 'usr/libexec'), ('zsh', 'bin'), ('vim', 'bin'), ('less', 'bin'),
++                            ('sha256sum', 'bin'), ('base64', 'bin'), ('cmp', 'bin'), ('cksum', 'bin'), ('od', 'bin'), ('fsinfo', 'usr/libexec')]:
+         shutil.copy2(BUILD / name, root / directory / name)
+     for name, spec in COMMANDS.items():
+         target = root / spec['install']
+@@ -122,6 +146,20 @@
+     shutil.copy2(ROOT / 'userspace/zshrc', root / 'var/root/.zshrc')
+     shutil.copy2(ROOT / 'userspace/vimrc', root / 'var/root/.vimrc')
+     (root / 'bin/vi').symlink_to('vim')
++    (root / 'bin/hexdump').symlink_to('od')
++    # Preserve the existing VZ fixture bundle (Homebrew tmux/dylibs, locale and
++    # retained phase-0 probes) that was staged outside this script in the baseline.
++    overlay = ROOT / 'support/root-overlay'
++    if overlay.is_dir():
++        for source in overlay.rglob('*'):
++            if source.is_symlink():
++                target = root / source.relative_to(overlay)
++                target.parent.mkdir(parents=True, exist_ok=True)
++                target.symlink_to(os.readlink(source))
++            elif source.is_file():
++                target = root / source.relative_to(overlay)
++                target.parent.mkdir(parents=True, exist_ok=True)
++                shutil.copy2(source, target)
+     functions = root / 'usr/share/zsh/functions'
+     functions.mkdir(parents=True, exist_ok=True)
+     completion = ROOT / 'zsh/zsh/Completion'
+@@ -129,7 +167,8 @@
+     for directory in ['Base', 'Zsh', 'Unix/Type']:
+         sources += [p for p in (completion / directory).rglob('*') if p.is_file() and p.name.startswith('_')]
+     sources += [completion / name for name in ['compinit', 'compaudit', 'compdump', 'compinstall']]
+-    installed = set(COMMANDS) | {'zsh', 'sh', 'vim', 'vi', 'less', '['}
++    installed = set(COMMANDS) | {'zsh', 'sh', 'vim', 'vi', 'less', '[',
++                                'sha256sum', 'base64', 'cmp', 'cksum', 'od', 'hexdump'}
+     for source in completion.rglob('_*'):
+         if source.is_file():
+             header = source.read_text(errors='replace').splitlines()[0:1]
+@@ -141,6 +180,11 @@
+             raise ValueError('conflicting zsh function: ' + source.name)
+         shutil.copy2(source, target)
+     shutil.copytree(ROOT / 'build/session/ncurses/terminfo', root / 'usr/share/terminfo')
++    # Homebrew libncursesw.6.dylib is compiled with this Cellar search path;
++    # point it at the source-built terminfo tree instead of staging Homebrew's.
++    cellar = root / 'opt/homebrew/Cellar/ncurses/6.6/share'
++    cellar.mkdir(parents=True, exist_ok=True)
++    (cellar / 'terminfo').symlink_to('/usr/share/terminfo')
+     shutil.copy2(ROOT / 'userspace/rc', root / 'etc/rc')
+     (root / 'etc/master.passwd').write_text('root:*:0:0::0:0:System Administrator:/var/root:/bin/zsh\n')
+     (root / 'etc/master.passwd').chmod(0o600)

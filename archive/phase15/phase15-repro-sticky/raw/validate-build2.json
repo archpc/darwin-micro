@@ -1,0 +1,101 @@
+{
+  "all_pass": true,
+  "backup_gpt": {
+    "alt_lba": 1,
+    "disk_guid": "dfd545ece4ec7ad0c4f0654aa77b23b7",
+    "entries_crc_calc": 494680923,
+    "entries_crc_stored": 494680923,
+    "entries_lba": 124967,
+    "entry_size": 128,
+    "first_usable": 34,
+    "header_crc_calc": 3032288099,
+    "header_crc_stored": 3032288099,
+    "header_size": 92,
+    "last_usable": 124966,
+    "lba": 124999,
+    "my_lba": 124999,
+    "num_entries": 128,
+    "reserved": 0,
+    "revision": 65536,
+    "signature": "EFI PART"
+  },
+  "checks_failed": 0,
+  "checks_total": 85,
+  "fat": {
+    "bps": 512,
+    "cluster_count": 31160,
+    "cluster_size": 2048,
+    "data_start_sec": 277,
+    "fat_copies_equal": true,
+    "fatsz": 122,
+    "fs_type": "FAT16   ",
+    "heads": 16,
+    "hidden": 0,
+    "label": "EFI        ",
+    "nfats": 2,
+    "reserved": 1,
+    "root_entries": 512,
+    "serial": "80286eec",
+    "spc": 4,
+    "spt": 32,
+    "total_sectors": 124920
+  },
+  "image": "work/build2/esp.img",
+  "image_bytes": 64000000,
+  "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+  "partition0": {
+    "attributes": 0,
+    "last_lba": 124959,
+    "name_empty": true,
+    "primary_backup_entries_equal": true,
+    "start_lba": 40,
+    "type_guid": "28732ac11ff8d211ba4b00a0c93ec93b",
+    "unique_guid": "4d5aed4f5ebcfeda25b25f31d408d6bf"
+  },
+  "payloads": {
+    "BOOTAA64.EFI": {
+      "cluster": 4,
+      "clusters": 8,
+      "sha256": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f",
+      "size": 15872
+    },
+    "KERNEL.MACHO": {
+      "cluster": 12,
+      "clusters": 5621,
+      "sha256": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8",
+      "size": 11510928
+    },
+    "ROOT.HFS": {
+      "cluster": 5633,
+      "clusters": 8192,
+      "sha256": "49ea3426cea8271d3f456aa0fe07e24961af45b25ece89546c0617f1d67f14c6",
+      "size": 16777216
+    }
+  },
+  "primary_gpt": {
+    "alt_lba": 124999,
+    "disk_guid": "dfd545ece4ec7ad0c4f0654aa77b23b7",
+    "entries_crc_calc": 494680923,
+    "entries_crc_stored": 494680923,
+    "entries_lba": 2,
+    "entry_size": 128,
+    "first_usable": 34,
+    "header_crc_calc": 704133309,
+    "header_crc_stored": 704133309,
+    "header_size": 92,
+    "last_usable": 124966,
+    "lba": 1,
+    "my_lba": 1,
+    "num_entries": 128,
+    "reserved": 0,
+    "revision": 65536,
+    "signature": "EFI PART"
+  },
+  "problems": [],
+  "protective_mbr": {
+    "sectors": 124999,
+    "start_lba": 1,
+    "type": "0xEE"
+  },
+  "total_sectors": 125000
+}

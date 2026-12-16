@@ -1,0 +1,14 @@
+prompt_echo: rc=0 timeout=False pass=True
+stdin_is_tty: rc=0 timeout=False pass=True
+tmp_modes: rc=0 timeout=False pass=True
+terminfo_entries: rc=0 timeout=False pass=True
+terminfo_cellar_link: rc=0 timeout=False pass=True
+sha256sum: rc=0 timeout=False pass=True
+base64: rc=0 timeout=False pass=True
+cksum: rc=0 timeout=False pass=True
+od: rc=0 timeout=False pass=True
+cmp: rc=0 timeout=False pass=True
+zsh: rc=0 timeout=False pass=True
+job_control: rc=0 timeout=False pass=True
+final_tools_present: rc=0 timeout=False pass=True
+ALL_PASS

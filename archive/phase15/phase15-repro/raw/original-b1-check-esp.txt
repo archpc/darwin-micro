@@ -1,0 +1,4 @@
+/Users/sein/.hermes/cache/scratch/phase0/e00-b1/build1/esp.img
+PROBLEMS: partition 0: primary/backup type or unique GUID differ
+/Users/sein/.hermes/cache/scratch/phase0/e00-b1/build2/esp.img
+PROBLEMS: partition 0: primary/backup type or unique GUID differ

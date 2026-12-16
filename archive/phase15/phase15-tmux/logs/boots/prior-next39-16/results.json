@@ -1,0 +1,46 @@
+{
+  "image": "/Users/sein/Code/phase15-tmux/work/boots/prior-next39-16/image.img",
+  "boot_ok": true,
+  "boot_time": 2.3344827499999994,
+  "chunks": 7,
+  "bytes": 332,
+  "results": [
+    {
+      "cmd": "/opt/homebrew/bin/tmux-next39-kqueue -V",
+      "rc": 0,
+      "dur": 0.01649441700000054,
+      "timeout": false,
+      "raw_b64": "Lwgvb3B0L2hvbWVicmV3L2Jpbi90bXV4LW5leHQzOS1rcXVldWUgLVY7ZWNobyBaJD8bWz8yMDA0bA0NDQp0bXV4IG5leHQtMy45DQ0KWjAN",
+      "out": "/opt/homebrew/bin/tmux-next39-kqueue -V;echo Z$?\ntmux next-3.9\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "/opt/homebrew/bin/tmux-next39-kqueue -L n39 new-session -d -s x /bin/sh",
+      "rc": 0,
+      "dur": 0.03693970799999846,
+      "timeout": false,
+      "raw_b64": "Lwgvb3B0L2hvbWVicmV3L2Jpbi90bXV4LW5leHQzOS1rcXVldWUgLUwgbjM5IG5ldy1zZXNzaW9uIC1kIC1zIHggL2Jpbi9zaDsgDRtbS2UNZWNobyBaJD8bWz8yMDA0bA0NDQpaMA0=",
+      "out": "/opt/homebrew/bin/tmux-next39-kqueue -L n39 new-session -d -s x /bin/sh; eecho Z$?\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sleep 1; /opt/homebrew/bin/tmux-next39-kqueue -L n39 ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": 0,
+      "dur": 1.0312607500000013,
+      "timeout": false,
+      "raw_b64": "cwhzbGVlcCAxOyAvb3B0L2hvbWVicmV3L2Jpbi90bXV4LW5leHQzOS1rcXVldWUgLUwgbjM5IGxzIDwvZGV2L251bGwgPi90bXAgDRtbSy8NL2wgMj4mMTsgY2F0IC90bXAvbDtlY2hvIFokPxtbPzIwMDRsDQ0NCng6IDEgd2luZG93cyAoY3JlYXRlZCA/KQ0NClowDQ==",
+      "out": "sleep 1; /opt/homebrew/bin/tmux-next39-kqueue -L n39 ls </dev/null >/tmp //l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "/opt/homebrew/bin/tmux-next39-kqueue -L n39 kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k",
+      "rc": 0,
+      "dur": 0.02552129200000053,
+      "timeout": false,
+      "raw_b64": "Lwgvb3B0L2hvbWVicmV3L2Jpbi90bXV4LW5leHQzOS1rcXVldWUgLUwgbjM5IGtpbGwtc2VydmVyIDwvZGV2L251bGwgPi90bXAgDRtbSy8NL2sgMj4mMTsgY2F0IC90bXAvaztlY2hvIFokPxtbPzIwMDRsDQ0NClowDQ==",
+      "out": "/opt/homebrew/bin/tmux-next39-kqueue -L n39 kill-server </dev/null >/tmp //k 2>&1; cat /tmp/k;echo Z$?\nZ0",
+      "chunks": 2
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

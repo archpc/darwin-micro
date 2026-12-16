@@ -1,0 +1,28 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/tmux-select-bg/image.img",
+  "boot_ok": true,
+  "boot_time": 2.348275790999999,
+  "chunks": 4,
+  "bytes": 200,
+  "results": [
+    {
+      "cmd": "/opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+      "rc": 0,
+      "dur": 0.008076250000002005,
+      "timeout": false,
+      "raw_b64": "Lwgvb3B0L2hvbWVicmV3L2Jpbi90bXV4LXNlbGVjdCAtTCB0IG5ldy1zZXNzaW9uIC1kIC1zIHggL2Jpbi9zaCA8L2Rldi9udWwgDRtbS2wNbCA+L3RtcC9vIDI+JjEgJiBlY2hvIEJHJCE7ZWNobyBaJD8bWz8yMDA0bA0NDQpbMV0gMjcNDQpCRzI3DQ0KWjAN",
+      "out": "/opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh </dev/nul ll >/tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sleep 1; /opt/homebrew/bin/tmux-select -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": 0,
+      "dur": 1.0507869999999997,
+      "timeout": false,
+      "raw_b64": "cwhzbGVlcCAxOyAvb3B0L2hvbWVicmV3L2Jpbi90bXV4LXNlbGVjdCAtTCB0IGxzIDwvZGV2L251bGwgPi90bXAvbCAyPiYxOyAgDRtbS2MNY2F0IC90bXAvbDtlY2hvIFokPxtbPzIwMDRsDQ0NCng6IDEgd2luZG93cyAoY3JlYXRlZCA/KQ0NClowDQ==",
+      "out": "sleep 1; /opt/homebrew/bin/tmux-select -L t ls </dev/null >/tmp/l 2>&1;  ccat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0",
+      "chunks": 2
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

@@ -1,0 +1,10 @@
+root.hfs build1 vs build2: equal
+root.hfs build1 vs build3-mtime: equal
+esp.img build1 vs build2: equal
+esp.img build1 vs build3-mtime: equal
+BOOTAA64.EFI build1 vs build2: equal
+BOOTAA64.EFI build1 vs build3-mtime: equal
+loader.o build1 vs build2: equal
+loader.o build1 vs build3-mtime: equal
+kernel.development.vzgeneric build1 vs build2: equal
+kernel.development.vzgeneric build1 vs build3-mtime: equal

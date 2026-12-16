@@ -1,0 +1,180 @@
+{
+  "esp": {
+    "digest": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+    "entries": 5,
+    "equal": true,
+    "manifest_sha256": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+    "per_build": {
+      "build1": {
+        "bytes": 878,
+        "digest": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+        "entries": 5,
+        "kind": "esp",
+        "manifest_sha256": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+        "meta": {
+          "filesystem": "FAT16",
+          "partition_type_guid": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+          "volume_label": "EFI"
+        }
+      },
+      "build2": {
+        "bytes": 878,
+        "digest": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+        "entries": 5,
+        "kind": "esp",
+        "manifest_sha256": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+        "meta": {
+          "filesystem": "FAT16",
+          "partition_type_guid": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+          "volume_label": "EFI"
+        }
+      },
+      "build3-mtime": {
+        "bytes": 878,
+        "digest": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+        "entries": 5,
+        "kind": "esp",
+        "manifest_sha256": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+        "meta": {
+          "filesystem": "FAT16",
+          "partition_type_guid": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+          "volume_label": "EFI"
+        }
+      }
+    }
+  },
+  "hfs": {
+    "digest": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+    "entries": 407,
+    "equal": true,
+    "manifest_sha256": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+    "per_build": {
+      "build1": {
+        "bytes": 61002,
+        "digest": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+        "entries": 407,
+        "kind": "hfs",
+        "manifest_sha256": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+        "meta": {
+          "volume_name": "XNURoot"
+        }
+      },
+      "build2": {
+        "bytes": 61002,
+        "digest": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+        "entries": 407,
+        "kind": "hfs",
+        "manifest_sha256": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+        "meta": {
+          "volume_name": "XNURoot"
+        }
+      },
+      "build3-mtime": {
+        "bytes": 61002,
+        "digest": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+        "entries": 407,
+        "kind": "hfs",
+        "manifest_sha256": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+        "meta": {
+          "volume_name": "XNURoot"
+        }
+      }
+    }
+  },
+  "kernel": {
+    "digest": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+    "entries": 1,
+    "equal": true,
+    "manifest_sha256": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+    "per_build": {
+      "build1": {
+        "bytes": 255,
+        "digest": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+        "entries": 1,
+        "kind": "file",
+        "manifest_sha256": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+        "meta": {}
+      },
+      "build2": {
+        "bytes": 255,
+        "digest": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+        "entries": 1,
+        "kind": "file",
+        "manifest_sha256": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+        "meta": {}
+      },
+      "build3-mtime": {
+        "bytes": 255,
+        "digest": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+        "entries": 1,
+        "kind": "file",
+        "manifest_sha256": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+        "meta": {}
+      }
+    }
+  },
+  "loader": {
+    "digest": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+    "entries": 1,
+    "equal": true,
+    "manifest_sha256": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+    "per_build": {
+      "build1": {
+        "bytes": 249,
+        "digest": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+        "entries": 1,
+        "kind": "file",
+        "manifest_sha256": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+        "meta": {}
+      },
+      "build2": {
+        "bytes": 249,
+        "digest": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+        "entries": 1,
+        "kind": "file",
+        "manifest_sha256": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+        "meta": {}
+      },
+      "build3-mtime": {
+        "bytes": 249,
+        "digest": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+        "entries": 1,
+        "kind": "file",
+        "manifest_sha256": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+        "meta": {}
+      }
+    }
+  },
+  "tree": {
+    "digest": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+    "entries": 407,
+    "equal": true,
+    "manifest_sha256": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+    "per_build": {
+      "build1": {
+        "bytes": 60980,
+        "digest": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+        "entries": 407,
+        "kind": "tree",
+        "manifest_sha256": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+        "meta": {}
+      },
+      "build2": {
+        "bytes": 60980,
+        "digest": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+        "entries": 407,
+        "kind": "tree",
+        "manifest_sha256": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+        "meta": {}
+      },
+      "build3-mtime": {
+        "bytes": 60980,
+        "digest": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+        "entries": 407,
+        "kind": "tree",
+        "manifest_sha256": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+        "meta": {}
+      }
+    }
+  }
+}

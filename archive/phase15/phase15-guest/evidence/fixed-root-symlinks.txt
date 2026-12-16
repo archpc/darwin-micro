@@ -1,0 +1,5 @@
+bin/[ -> test
+bin/hexdump -> od
+bin/tmux -> ../opt/homebrew/bin/tmux
+bin/vi -> vim
+opt/homebrew/Cellar/ncurses/6.6/share/terminfo -> /usr/share/terminfo

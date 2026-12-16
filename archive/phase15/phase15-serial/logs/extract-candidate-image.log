@@ -1,0 +1,39 @@
+
+7-Zip 26.06 (arm64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit arm_v:8.5-A locale=C.UTF-8 Threads:15 OPEN_MAX:4096, ASM
+
+Scanning the drive for archives:
+1 file, 64000000 bytes (62 MiB)
+
+Extracting archive: work/candidate-image/darwin-mu-vz.img
+--
+Path = work/candidate-image/darwin-mu-vz.img
+Type = GPT
+Physical Size = 64000000
+Sector Size = 512
+ID = 9E83A0CA-02EE-4AD8-8E03-56FFFC7DA32C
+----
+Path = 0.img
+Size = 63959040
+File System = EFI System
+Offset = 20480
+ID = 5B6715C8-B641-4220-815F-03DCDD2BBAC8
+--
+Path = 0.img
+Type = FAT
+Physical Size = 63959040
+File System = FAT16
+Cluster Size = 2048
+Free Space = 18720768
+Headers Size = 145920
+Modified = 2026-12-16 06:35:10
+Label = EFI
+Sector Size = 512
+ID = 1254034957
+
+Everything is Ok
+
+Folders: 2
+Files: 5
+Size:       45089496
+Compressed: 64000000

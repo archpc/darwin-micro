@@ -1,0 +1,117 @@
+{
+  "image_src": "/Users/sein/Code/phase15-serial/work/candidate-image/darwin-mu-vz.img",
+  "image_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+  "vars_src_sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+  "boot_to_prompt_s": 2.350632,
+  "fixture_ready": true,
+  "fixture_done": true,
+  "prompt_returned_after_fixture": true,
+  "fixture_receipt_raw": "\r\nGATE_FIXTURE_RESULT received=256 expected=256 stream_sha256=ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b file_bytes=256 file_sha256=ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b write_errors=0 read_errors=0 termios_ok=1\r\nGATE_FIXTURE_DONE",
+  "fixture": {
+    "received": 256,
+    "expected": 256,
+    "stream_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+    "file_bytes": 256,
+    "file_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+    "write_errors": 0,
+    "read_errors": 0,
+    "termios_ok": 1,
+    "host_expected_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+    "stream_match": true,
+    "file_match": true
+  },
+  "probes": [
+    {
+      "cmd": "/usr/libexec/console-probe",
+      "rc": 0,
+      "timeout": false,
+      "dur": 0.025319167000000142,
+      "out": "/usr/libexec/console-probe; echo Z$?\nCONSOLE stderr PASS\nCONSOLE probe PASS: fd0/1/2=console tty=foreground accounts fenv fork-exec-shell\nZ0",
+      "raw_hex": "2f082f7573722f6c6962657865632f636f6e736f6c652d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a434f4e534f4c452073746465727220504153530d0d0a434f4e534f4c452070726f626520504153533a206664302f312f323d636f6e736f6c65207474793d666f726567726f756e64206163636f756e74732066656e7620666f726b2d657865632d7368656c6c0d0d0a5a300d",
+      "tag": "console_probe"
+    },
+    {
+      "cmd": "/usr/libexec/console-probe --signal-mask",
+      "rc": 0,
+      "timeout": false,
+      "dur": 0.1949840829999996,
+      "out": "/usr/libexec/console-probe --signal-mask; echo Z$?\nCONSOLE sigsuspend mask PASS\nZ0",
+      "raw_hex": "2f082f7573722f6c6962657865632f636f6e736f6c652d70726f6265202d2d7369676e616c2d6d61736b3b206563686f205a243f1b5b3f323030346c0d0d0d0a434f4e534f4c452073696773757370656e64206d61736b20504153530d0d0a5a300d",
+      "tag": "console_signal_mask"
+    },
+    {
+      "cmd": "/usr/libexec/pty-probe",
+      "rc": 0,
+      "timeout": false,
+      "dur": 0.024484583000000004,
+      "out": "/usr/libexec/pty-probe; echo Z$?\nPTY_DEVICE /dev/ttys000\nPTY_OUTPUT PTY_CHILD_OK\nPTY PASS\nZ0",
+      "raw_hex": "2f082f7573722f6c6962657865632f7074792d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a5054595f444556494345202f6465762f747479733030300d0d0a5054595f4f5554505554205054595f4348494c445f4f4b0d0d0d0a50545920504153530d0d0a5a300d",
+      "tag": "pty_probe"
+    },
+    {
+      "cmd": "/usr/libexec/socket-probe",
+      "rc": 0,
+      "timeout": false,
+      "dur": 0.016092249999999808,
+      "out": "/usr/libexec/socket-probe; echo Z$?\nSOCKETPAIR r=0 fds=3,4 errno=9\nSOCKET io w=12 r=12 data=SOCKET_DATA\nSOCKETPAIR PASS\nPATH socket lfd=5\nPATH bind=0 listen=0\nPATH connect=0 cfd=6 afd=7\nPATH io w=8 r=8 data=PATH_OK\nPATHNAME PASS\nZ0",
+      "raw_hex": "2f082f7573722f6c6962657865632f736f636b65742d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a534f434b45545041495220723d30206664733d332c34206572726e6f3d390d0d0a534f434b455420696f20773d313220723d313220646174613d534f434b45545f444154410d0d0a534f434b45545041495220504153530d0d0a5041544820736f636b6574206c66643d350d0d0a504154482062696e643d30206c697374656e3d300d0d0a5041544820636f6e6e6563743d30206366643d36206166643d370d0d0a5041544820696f20773d3820723d3820646174613d504154485f4f4b0d0d0a504154484e414d4520504153530d0d0a5a300d",
+      "tag": "socket_probe"
+    },
+    {
+      "cmd": "/usr/libexec/rights-probe",
+      "rc": 0,
+      "timeout": false,
+      "dur": 0.016794417000000283,
+      "out": "/usr/libexec/rights-probe; echo Z$?\nRIGHTS sendmsg w=1 fd=5 errno=9\nRIGHTS recvmsg r=1 data=X rfd=6 errno=9\nKQUEUE fd=7 errno=9\nRIGHTS PASS\nZ0",
+      "raw_hex": "2f082f7573722f6c6962657865632f7269676874732d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a5249474854532073656e646d736720773d312066643d35206572726e6f3d390d0d0a52494748545320726563766d736720723d3120646174613d58207266643d36206572726e6f3d390d0d0a4b51554555452066643d37206572726e6f3d390d0d0a52494748545320504153530d0d0a5a300d",
+      "tag": "rights_probe"
+    },
+    {
+      "cmd": "/usr/libexec/ipc-probe",
+      "rc": 0,
+      "timeout": false,
+      "dur": 0.017298666999999934,
+      "out": "/usr/libexec/ipc-probe; echo Z$?\nIPC sendmsg w=11 recvmsg r=11 data=SENDMSG_OK errno=9\nFORKPTY pid=68 master=5 name=/dev/ttys000 errno=9\nFORKPTY read=68 data=FORKPTY pid=0 master=-1 name=/dev/ttys000 errno=22\nFORKPTY_CHILD\n status=0\nIPC PASS\nZ0",
+      "raw_hex": "2f082f7573722f6c6962657865632f6970632d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a4950432073656e646d736720773d313120726563766d736720723d313120646174613d53454e444d53475f4f4b206572726e6f3d390d0d0a464f524b505459207069643d3638206d61737465723d35206e616d653d2f6465762f74747973303030206572726e6f3d390d0d0a464f524b50545920726561643d363820646174613d464f524b505459207069643d30206d61737465723d2d31206e616d653d2f6465762f74747973303030206572726e6f3d32320d0d0d0a464f524b5054595f4348494c440d0d0d0a207374617475733d300d0d0a49504320504153530d0d0a5a300d",
+      "tag": "ipc_probe"
+    },
+    {
+      "cmd": "/usr/libexec/kevent-probe",
+      "rc": 0,
+      "timeout": false,
+      "dur": 0.01664870900000004,
+      "out": "/usr/libexec/kevent-probe; echo Z$?\nKEV listen br=0 lr=0 lfd=3\nKEV add=0\nKEV connect=0 cfd=5\nKEV wait r=1 ident=3 filter=-1 flags=0x1\nKEV accept afd=6\nKEV PASS\nZ0",
+      "raw_hex": "2f082f7573722f6c6962657865632f6b6576656e742d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a4b4556206c697374656e2062723d30206c723d30206c66643d330d0d0a4b4556206164643d300d0d0a4b455620636f6e6e6563743d30206366643d350d0d0a4b4556207761697420723d31206964656e743d332066696c7465723d2d3120666c6167733d3078310d0d0a4b455620616363657074206166643d360d0d0a4b455620504153530d0d0a5a300d",
+      "tag": "kevent_probe"
+    },
+    {
+      "cmd": "/usr/libexec/select-probe",
+      "rc": 0,
+      "timeout": false,
+      "dur": 0.017122542000000074,
+      "out": "/usr/libexec/select-probe; echo Z$?\nSEL2 listen br=0 lr=0 lfd=3\nSEL2 connect=0 cfd=4\nSEL2 wait n=1 set=8 errno=2\nSEL2 accept afd=5\nSEL2 PASS\nZ0",
+      "raw_hex": "2f082f7573722f6c6962657865632f73656c6563742d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a53454c32206c697374656e2062723d30206c723d30206c66643d330d0d0a53454c3220636f6e6e6563743d30206366643d340d0d0a53454c322077616974206e3d31207365743d38206572726e6f3d320d0d0a53454c3220616363657074206166643d350d0d0a53454c3220504153530d0d0a5a300d",
+      "tag": "select_probe"
+    },
+    {
+      "cmd": "/usr/libexec/uio-probe",
+      "rc": 0,
+      "timeout": false,
+      "dur": 0.01694995900000018,
+      "out": "/usr/libexec/uio-probe; echo Z$?\nUIO writev n=5 errno=9\nUIO readv m=5 first=AA rest=BBB errno=9\nUIO PASS\nZ0",
+      "raw_hex": "2f082f7573722f6c6962657865632f75696f2d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a55494f20777269746576206e3d35206572726e6f3d390d0d0a55494f207265616476206d3d352066697273743d414120726573743d424242206572726e6f3d390d0d0a55494f20504153530d0d0a5a300d",
+      "tag": "uio_probe"
+    },
+    {
+      "cmd": "uname -a",
+      "rc": 0,
+      "timeout": false,
+      "dur": 0.01675283400000005,
+      "out": "uname -a; echo Z$?\nDarwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64\nZ0",
+      "raw_hex": "7508756e616d65202d613b206563686f205a243f1b5b3f323030346c0d0d0d0a44617277696e206c6f63616c686f73742032372e332e302044617277696e204b65726e656c2056657273696f6e2032372e332e303a20547565204465632031352031393a33383a30362045535420323032363b207365696e3a786e752d31323337372e3130312e31352d32342d673063376666333832332d64697274792f4255494c442f6f626a2f444556454c4f504d454e545f41524d36345f565a47454e455249432061726d36340d0d0a5a300d",
+      "tag": "uname"
+    }
+  ],
+  "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+  "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+}

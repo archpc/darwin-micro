@@ -1,0 +1,9 @@
+85915333        0 drwxr-xr-x   10 sein             staff                 320 Dec 16 02:14 /Users/sein/Code/phase15-repro/work/mtime-source-tree
+85915334        0 drwxr-xr-x    5 sein             staff                 160 Dec 31  2000 /Users/sein/Code/phase15-repro/work/mtime-source-tree/usr
+85915661        0 drwxr-xr-x   50 sein             staff                1600 Dec 31  2000 /Users/sein/Code/phase15-repro/work/mtime-source-tree/bin
+85915710        0 drwxr-xr-x    3 sein             staff                  96 Dec 31  2000 /Users/sein/Code/phase15-repro/work/mtime-source-tree/sbin
+85915712        0 drwxr-xr-x    6 sein             staff                 192 Dec 31  2000 /Users/sein/Code/phase15-repro/work/mtime-source-tree/etc
+85915717        0 drwxr-xr-x    6 sein             staff                 192 Jan  1  2001 /Users/sein/Code/phase15-repro/work/mtime-source-tree/var
+85915724        0 drwxr-xr-x    3 sein             staff                  96 Dec 31  2000 /Users/sein/Code/phase15-repro/work/mtime-source-tree/opt
+85915741        0 drwxr-xr-x    2 sein             staff                  64 Dec 31  2000 /Users/sein/Code/phase15-repro/work/mtime-source-tree/dev
+85915742        0 drwxr-xr-t    2 sein             staff                  64 Dec 31  2000 /Users/sein/Code/phase15-repro/work/mtime-source-tree/tmp

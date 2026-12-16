@@ -1,0 +1,4 @@
+$ hdiutil detach /dev/disk9
+[rc=0]
+"disk9" ejected.
+hdiutil: WARNING: 'hdiutil detach ...' is deprecated. Please use 'diskutil eject ...' instead.

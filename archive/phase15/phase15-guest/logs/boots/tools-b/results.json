@@ -1,0 +1,91 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/tools-b/image.img",
+  "boot_ok": true,
+  "boot_time": 2.3487095829999998,
+  "chunks": 9,
+  "bytes": 357,
+  "results": [
+    {
+      "cmd": "printf 'a\\nDERIVED\\n' > /tmp/s",
+      "rc": 0,
+      "dur": 0.0017963750000005163,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJ2FcbkRFUklWRURcbicgPiAvdG1wL3M7ZWNobyBaJD8bWz8yMDA0bA0NDQpaMA0=",
+      "out": "printf 'a\\nDERIVED\\n' > /tmp/s;echo Z$?\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "sha256sum < /tmp/s",
+      "rc": 0,
+      "dur": 0.022877459000000044,
+      "timeout": false,
+      "raw_b64": "cwhzaGEyNTZzdW0gPCAvdG1wL3M7ZWNobyBaJD8bWz8yMDA0bA0NDQoyZDdlM2EyYzJlZjQyMzBhYzM2YzE2NmMzMjRhNTcyMDZkOGVhNzlmMWVjMTY1ZDQzYTg5NjBmYWUyNGIwNGJlICAtDQ0KWjAN",
+      "out": "sha256sum < /tmp/s;echo Z$?\n2d7e3a2c2ef4230ac36c166c324a57206d8ea79f1ec165d43a8960fae24b04be  -\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "base64 < /tmp/s",
+      "rc": 0,
+      "dur": 0.016800834000000542,
+      "timeout": false,
+      "raw_b64": "YghiYXNlNjQgPCAvdG1wL3M7ZWNobyBaJD8bWz8yMDA0bA0NDQpZUXBFUlZKSlZrVkVDZz09DQ0KWjAN",
+      "out": "base64 < /tmp/s;echo Z$?\nYQpERVJJVkVECg==\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "printf 'x\\n' | sha256sum",
+      "rc": 0,
+      "dur": 0.022131790999999623,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJ3hcbicgfCBzaGEyNTZzdW07ZWNobyBaJD8bWz8yMDA0bA0NDQo3M2NiMzg1OGE2ODdhODQ5NGNhMzMyMzA1MzAxNjI4MmYzZGFkMzlkNDJjZjYyY2E0ZTc5ZGRhMmFhYzdkOWFjICAtDQ0KWjAN",
+      "out": "printf 'x\\n' | sha256sum;echo Z$?\n73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac  -\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "printf 'QUJD\\n' | base64 -d; echo B64DEC$?",
+      "rc": 0,
+      "dur": 0.01715333299999955,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJ1FVSkRcbicgfCBiYXNlNjQgLWQ7IGVjaG8gQjY0REVDJD87ZWNobyBaJD8bWz8yMDA0bA0NDQpBQkNCNjRERUMwDQ0KWjAN",
+      "out": "printf 'QUJD\\n' | base64 -d; echo B64DEC$?;echo Z$?\nABCB64DEC0\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "printf 'not!base64' | base64 -d; echo B64BAD$?",
+      "rc": 0,
+      "dur": 0.01687270800000018,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJ25vdCFiYXNlNjQnIHwgYmFzZTY0IC1kOyBlY2hvIEI2NEJBRCQ/O2VjaG8gWiQ/G1s/MjAwNGwNDQ0KYmFzZTY0OiBpbnZhbGlkIGNoYXJhY3RlciAweDIxDQ0KHgtCNjRCQUQxDQ0KWjAN",
+      "out": "printf 'not!base64' | base64 -d; echo B64BAD$?;echo Z$?\nbase64: invalid character 0x21\n\u001e\u000bB64BAD1\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "cksum < /tmp/s",
+      "rc": 0,
+      "dur": 0.011912459000000375,
+      "timeout": false,
+      "raw_b64": "Ywhja3N1bSA8IC90bXAvcztlY2hvIFokPxtbPzIwMDRsDQ0NCjgzMTQwNjAzMSAxMA0NClowDQ==",
+      "out": "cksum < /tmp/s;echo Z$?\n831406031 10\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "printf '' > /tmp/e; base64 /tmp/e | od -An -tx1",
+      "rc": 0,
+      "dur": 0.023409082999999775,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJycgPiAvdG1wL2U7IGJhc2U2NCAvdG1wL2UgfCBvZCAtQW4gLXR4MTtlY2hvIFokPxtbPzIwMDRsDQ0NClowDQ==",
+      "out": "printf '' > /tmp/e; base64 /tmp/e | od -An -tx1;echo Z$?\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "sha256sum /nope; echo MISSING$?",
+      "rc": 0,
+      "dur": 0.010720375000000004,
+      "timeout": false,
+      "raw_b64": "cwhzaGEyNTZzdW0gL25vcGU7IGVjaG8gTUlTU0lORyQ/O2VjaG8gWiQ/G1s/MjAwNGwNDQ0Kc2hhMjU2c3VtOiAvbm9wZTogTm8gc3VjaCBmaWxlIG9yIGRpcmVjdG9yeQ0NCk1JU1NJTkcxDQ0KWjAN",
+      "out": "sha256sum /nope; echo MISSING$?;echo Z$?\nsha256sum: /nope: No such file or directory\nMISSING1\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

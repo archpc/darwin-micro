@@ -1,0 +1,58 @@
+{
+  "all_equal_across_three_builds": true,
+  "esp": {
+    "bytes": 878,
+    "digest": "6d7b2ed578ef1b670a50dcafbcbdb9200f40f4791e5618c760ea653ee64cbf1c",
+    "entries": 5,
+    "equal_across_three_builds": true,
+    "sha256": {
+      "build1": "6d7b2ed578ef1b670a50dcafbcbdb9200f40f4791e5618c760ea653ee64cbf1c",
+      "build2": "6d7b2ed578ef1b670a50dcafbcbdb9200f40f4791e5618c760ea653ee64cbf1c",
+      "build3-mtime": "6d7b2ed578ef1b670a50dcafbcbdb9200f40f4791e5618c760ea653ee64cbf1c"
+    }
+  },
+  "hfs": {
+    "bytes": 61002,
+    "digest": "9bd41acbe66786ccf9c28afee1c42c807bcce269dbb37fca90989c1ff641e920",
+    "entries": 407,
+    "equal_across_three_builds": true,
+    "sha256": {
+      "build1": "9bd41acbe66786ccf9c28afee1c42c807bcce269dbb37fca90989c1ff641e920",
+      "build2": "9bd41acbe66786ccf9c28afee1c42c807bcce269dbb37fca90989c1ff641e920",
+      "build3-mtime": "9bd41acbe66786ccf9c28afee1c42c807bcce269dbb37fca90989c1ff641e920"
+    }
+  },
+  "kernel": {
+    "bytes": 255,
+    "digest": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+    "entries": 1,
+    "equal_across_three_builds": true,
+    "sha256": {
+      "build1": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+      "build2": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+      "build3-mtime": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5"
+    }
+  },
+  "loader": {
+    "bytes": 249,
+    "digest": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+    "entries": 1,
+    "equal_across_three_builds": true,
+    "sha256": {
+      "build1": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+      "build2": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+      "build3-mtime": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716"
+    }
+  },
+  "tree": {
+    "bytes": 60980,
+    "digest": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+    "entries": 407,
+    "equal_across_three_builds": true,
+    "sha256": {
+      "build1": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+      "build2": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+      "build3-mtime": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5"
+    }
+  }
+}

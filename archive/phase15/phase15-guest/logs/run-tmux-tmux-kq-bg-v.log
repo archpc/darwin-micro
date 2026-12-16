@@ -1,0 +1,60 @@
+cd /tmp; /opt/homebrew/bin/tmux-src -v -L kqueue new-session -d -s x /bi nn/sh </dev/null >/tmp/o 2>&1 & echo BG$!;echo Z$?
+[1] 27
+BG27
+Z0
+sleep 1; jobs -l; ls /tmp; head -100 /tmp/tmux-client-*.log 2>/dev/null; eecho Z$?
+hfs: set VeryLowDisk: vol:XNURoot, freeblks:2, dangerlimit:200
+[1]  + done       /opt/homebrew/bin/tmux-src -v -L kqueue new-session -d -s x /bin/sh <  >  2>&
+o			tmux-client-27.log
+tmux-0			tmux-server-29.log
+2.297625 client started (27): version next-3.9, socket /tmp/tmux-0/kqueue, protocol 8
+2.297631 on Darwin 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC
+2.297650 using libevent 2.1.13-stable kqueue
+2.297672 using utf8proc 2.12.0
+2.297674 using jemalloc (unknown version)
+2.297676 using ncurses 6.0 20150808
+2.297761 flags are 0x4018000000
+2.297763 socket is /tmp/tmux-0/kqueue
+2.297792 trying connect
+2.297797 connect failed: No such file or directory
+2.297808 lock file is /tmp/tmux-0/kqueue.lock
+2.297817 flock succeeded
+2.297819 got lock (5)
+2.297821 trying connect
+2.297825 connect failed: No such file or directory
+2.302869 add peer 0x145621470: 6 (0x0)
+2.302995 sending message 111 to peer 0x145621470 (8 bytes)
+2.302998 sending message 111 to peer 0x145621470 (8 bytes)
+2.303000 sending message 101 to peer 0x145621470 (6 bytes)
+2.303002 sending message 109 to peer 0x145621470 (4 bytes)
+2.303004 sending message 102 to peer 0x145621470 (1 bytes)
+2.303006 sending message 108 to peer 0x145621470 (5 bytes)
+2.303008 sending message 104 to peer 0x145621470 (0 bytes)
+2.303010 sending message 110 to peer 0x145621470 (0 bytes)
+2.303011 sending message 107 to peer 0x145621470 (4 bytes)
+2.303013 sending message 105 to peer 0x145621470 (35 bytes)
+2.303015 sending message 105 to peer 0x145621470 (9 bytes)
+2.303017 sending message 105 to peer 0x145621470 (9 bytes)
+2.303018 sending message 105 to peer 0x145621470 (11 bytes)
+2.303020 sending message 105 to peer 0x145621470 (15 bytes)
+2.303022 sending message 105 to peer 0x145621470 (13 bytes)
+2.303023 sending message 105 to peer 0x145621470 (15 bytes)
+2.303025 sending message 105 to peer 0x145621470 (13 bytes)
+2.303027 sending message 105 to peer 0x145621470 (8 bytes)
+2.303028 sending message 105 to peer 0x145621470 (10 bytes)
+2.303030 sending message 105 to peer 0x145621470 (10 bytes)
+2.303032 sending message 105 to peer 0x145621470 (11 bytes)
+2.303033 sending message 105 to peer 0x145621470 (9 bytes)
+2.303035 sending message 105 to peer 0x145621470 (29 bytes)
+2.303037 sending message 106 to peer 0x145621470 (0 bytes)
+2.303166 cmd_pack_argv: argv[0]=new-session
+2.303168 cmd_pack_argv: argv[1]=-d
+2.303170 cmd_pack_argv: argv[2]=-s
+2.303171 cmd_pack_argv: argv[3]=x
+2.303173 cmd_pack_argv: argv[4]=/bin/sh
+2.303175 sending message 200 to peer 0x145621470 (32 bytes)
+2.303177 client loop enter
+2.303368 client_signal: Child exited: 20
+2.367185 peer 0x145621470 message 203
+2.367201 client loop exit
+Z0

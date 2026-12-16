@@ -1,0 +1,35 @@
+tmux-fix-bg-killclient: rc=0 timeout=False dur=0.007 cmd=tmux -L k new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & p=$!; echo P$p
+   out=tmux -L k new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & p=$!; ec hho P$p;echo Z$?
+[1] 27
+P27
+Z0
+tmux-fix-bg-killclient: rc=0 timeout=False dur=2.056 cmd=sleep 1; kill $p; sleep 1; jobs; tmux -L k ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; kill $p; sleep 1; jobs; tmux -L k ls </dev/null >/tmp/l 2>&1; c aat /tmp/l;echo Z$?
+[1]  + running    tmux -L k new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1
+x: 1 windows (created ?)
+Z0
+tmux-select-bg-killclient: rc=0 timeout=False dur=0.007 cmd=/opt/homebrew/bin/tmux-select -L k new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & p=$!; echo P$p
+   out=/opt/homebrew/bin/tmux-select -L k new-session -d -s x /bin/sh </dev/nul ll >/tmp/o 2>&1 & p=$!; echo P$p;echo Z$?
+[1] 27
+P27
+Z0
+tmux-select-bg-killclient: rc=0 timeout=False dur=2.063 cmd=sleep 1; kill $p; sleep 1; jobs; /opt/homebrew/bin/tmux-select -L k ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; kill $p; sleep 1; jobs; /opt/homebrew/bin/tmux-select -L k ls < //dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?
+[1]  + running    /opt/homebrew/bin/tmux-select -L k new-session -d -s x /bin/sh < /dev/null > 
+x: 1 windows (created ?)
+Z0
+tmux-kq-workflow: rc=0 timeout=False dur=0.032 cmd=/opt/homebrew/bin/tmux-src -L w new-session -d -s x /bin/sh
+   out=/opt/homebrew/bin/tmux-src -L w new-session -d -s x /bin/sh;echo Z$?
+Z0
+tmux-kq-workflow: rc=0 timeout=False dur=0.011 cmd=/opt/homebrew/bin/tmux-src -L w send-keys -t x 'echo P_$TERM >/tmp/p' Enter </dev/null >/tmp/s 2>&1
+   out=/opt/homebrew/bin/tmux-src -L w send-keys -t x 'echo P_$TERM >/tmp/p' En tter </dev/null >/tmp/s 2>&1;echo Z$?
+Z0
+tmux-kq-workflow: rc=0 timeout=False dur=1.042 cmd=sleep 1; cat /tmp/p; /opt/homebrew/bin/tmux-src -L w ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; cat /tmp/p; /opt/homebrew/bin/tmux-src -L w ls </dev/null >/tmp //l 2>&1; cat /tmp/l;echo Z$?
+P_tmux-256color
+x: 1 windows (created ?)
+Z0
+tmux-kq-workflow: rc=0 timeout=False dur=0.012 cmd=/opt/homebrew/bin/tmux-src -L w kill-server; echo KS$?
+   out=/opt/homebrew/bin/tmux-src -L w kill-server; echo KS$?;echo Z$?
+KS0
+Z0

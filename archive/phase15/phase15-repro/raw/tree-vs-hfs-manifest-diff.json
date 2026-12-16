@@ -1,0 +1,27 @@
+{
+  "tree_entries": 407,
+  "hfs_entries": 407,
+  "only_in_tree": [],
+  "only_in_hfs": [],
+  "entry_diffs": [
+    {
+      "path": "tmp",
+      "fields": {
+        "mode": [
+          "1755",
+          "0755"
+        ]
+      }
+    },
+    {
+      "path": "var/tmp",
+      "fields": {
+        "mode": [
+          "1755",
+          "0755"
+        ]
+      }
+    }
+  ],
+  "paths_types_sizes_content_equal": true
+}

@@ -1,0 +1,41 @@
+{
+  "image_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+  "tests": [
+    {
+      "bytes": 300,
+      "ready": true,
+      "done": true,
+      "prompt": true,
+      "host_sha256": "ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127",
+      "receipt": "GATE_FIXTURE_RESULT received=300 expected=300 stream_sha256=ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127 file_bytes=300 file_sha256=ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127 write_errors=0 read_errors=0 termios_ok=1\r\nGATE_FIXTURE_DONE",
+      "received": 300,
+      "expected": 300,
+      "stream_sha256": "ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127",
+      "file_bytes": 300,
+      "file_sha256": "ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127",
+      "write_errors": 0,
+      "read_errors": 0,
+      "termios_ok": 1,
+      "match": true
+    },
+    {
+      "bytes": 4096,
+      "host_sha256": "d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2",
+      "guard_reject": true,
+      "rejected": true,
+      "exception": "HostWriteTooLarge",
+      "message": "single host write of 4096 B exceeds proven limit 1024 B; pass chunked=True to split it",
+      "match": true
+    }
+  ],
+  "boot_to_prompt_s": 2.349407,
+  "post_tests": [
+    {
+      "after_bytes": 300,
+      "rc": 0,
+      "pass": true
+    }
+  ],
+  "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+  "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+}

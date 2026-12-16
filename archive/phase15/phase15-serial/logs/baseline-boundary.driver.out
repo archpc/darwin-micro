@@ -1,0 +1,8 @@
+{
+  "boot_to_prompt_s": 2.359314,
+  "accepted_writes": 16,
+  "accepted_chars": "abcdefghijklmnop",
+  "image_unchanged": true
+}
+echoed: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p']
+dropped: ['q', 'r', 's', 't']

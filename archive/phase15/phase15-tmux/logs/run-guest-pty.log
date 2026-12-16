@@ -1,0 +1,17 @@
+pty38-16: rc=0 timeout=False dur=2.081 chunks=1 cmd=/usr/libexec/tmux-pty-test
+   out=/usr/libexec/tmux-pty-test;echo Z$? | TPTY pty=/dev/ttys000 pid=28 | TPTY out[239]=[>c[>q[?2026$p]10;?\]11;?\ | TPTY out[185]= |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [t] 0:sh*"localhost" 00:00 01-Jan-70 | TPTY out[116]= | TPTY out[185]= |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [t] 0:sh*"localhost" 00:00 01-Jan-70 | TPTY out[8]=PTY_OK |  | TPTY ok=1 status=0 | Z0
+pty38-16: rc=0 timeout=False dur=0.029 chunks=1 cmd=tmux ls </dev/null >/tmp/l0 2>&1; cat /tmp/l0
+   out=tmux ls </dev/null >/tmp/l0 2>&1; cat /tmp/l0;echo Z$? | t: 1 windows (created ?) | Z0
+pty38-16: rc=0 timeout=False dur=0.017 chunks=2 cmd=tmux capture-pane -p -t t </dev/null >/tmp/c 2>&1; cat /tmp/c
+   out=tmux capture-pane -p -t t </dev/null >/tmp/c 2>&1; cat /tmp/c;echo Z$? | PTY_OK |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Z0
+pty38-16: rc=0 timeout=False dur=0.017 chunks=1 cmd=tmux kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+pty38-32: rc=0 timeout=False dur=2.082 chunks=1 cmd=/usr/libexec/tmux-pty-test
+   out=/usr/libexec/tmux-pty-test;echo Z$? | TPTY pty=/dev/ttys000 pid=28 | TPTY out[239]=[>c[>q[?2026$p]10;?\]11;?\ | TPTY out[185]= |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [t] 0:sh*"localhost" 00:00 01-Jan-70 | TPTY out[116]= | TPTY out[185]= |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [t] 0:sh*"localhost" 00:00 01-Jan-70 | TPTY out[8]=PTY_OK |  | TPTY ok=1 status=0 | Z0
+pty38-32: rc=0 timeout=False dur=0.029 chunks=1 cmd=tmux ls </dev/null >/tmp/l0 2>&1; cat /tmp/l0
+   out=tmux ls </dev/null >/tmp/l0 2>&1; cat /tmp/l0;echo Z$? | t: 1 windows (created ?) | Z0
+pty38-32: rc=0 timeout=False dur=0.017 chunks=2 cmd=tmux capture-pane -p -t t </dev/null >/tmp/c 2>&1; cat /tmp/c
+   out=tmux capture-pane -p -t t </dev/null >/tmp/c 2>&1; cat /tmp/c;echo Z$? | PTY_OK |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Z0
+pty38-32: rc=0 timeout=False dur=0.017 chunks=1 cmd=tmux kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+DONE ['baseline-stall-16', 'baseline-stall-32', 'bgjobs38-16', 'bgjobs38-32', 'fg38-16', 'fg38-32', 'prior-next39-16', 'prior-next39-32', 'pty38-16', 'pty38-32', 'timing38-16', 'timing38-32', 'workflow38-16', 'workflow38-32']

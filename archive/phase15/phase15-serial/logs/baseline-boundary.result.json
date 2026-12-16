@@ -1,0 +1,157 @@
+{
+  "image_src": "/Users/sein/Code/darwin-micro/build/darwin-mu-vz.img",
+  "image_src_sha256": "a5c606165cb32427027eec71f9121f968ffb55f382d5d11649499a51b0fe62d5",
+  "vars_src": "/Users/sein/Code/darwin-micro/host/vzprobe/vars.bin",
+  "vars_src_sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+  "image_before_sha256": "a5c606165cb32427027eec71f9121f968ffb55f382d5d11649499a51b0fe62d5",
+  "vars_before_sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+  "vzprobe_sha256": "71541ce4dc54edc0dc99b7edbdbb99886e5bbc6063a3ae51e105402e107b745d",
+  "boot_to_prompt_s": 2.359314,
+  "writes": [
+    {
+      "i": 1,
+      "char": "a",
+      "t_send": 2.442617,
+      "echoed": true,
+      "received_hex": "61"
+    },
+    {
+      "i": 2,
+      "char": "b",
+      "t_send": 2.612476,
+      "echoed": true,
+      "received_hex": "086162"
+    },
+    {
+      "i": 3,
+      "char": "c",
+      "t_send": 2.754117,
+      "echoed": true,
+      "received_hex": "63"
+    },
+    {
+      "i": 4,
+      "char": "d",
+      "t_send": 2.949803,
+      "echoed": true,
+      "received_hex": "64"
+    },
+    {
+      "i": 5,
+      "char": "e",
+      "t_send": 3.107065,
+      "echoed": true,
+      "received_hex": "65"
+    },
+    {
+      "i": 6,
+      "char": "f",
+      "t_send": 3.293815,
+      "echoed": true,
+      "received_hex": "66"
+    },
+    {
+      "i": 7,
+      "char": "g",
+      "t_send": 3.479391,
+      "echoed": true,
+      "received_hex": "67"
+    },
+    {
+      "i": 8,
+      "char": "h",
+      "t_send": 3.739488,
+      "echoed": true,
+      "received_hex": "68"
+    },
+    {
+      "i": 9,
+      "char": "i",
+      "t_send": 3.996348,
+      "echoed": true,
+      "received_hex": "69"
+    },
+    {
+      "i": 10,
+      "char": "j",
+      "t_send": 4.206751,
+      "echoed": true,
+      "received_hex": "6a"
+    },
+    {
+      "i": 11,
+      "char": "k",
+      "t_send": 4.313815,
+      "echoed": true,
+      "received_hex": "6b"
+    },
+    {
+      "i": 12,
+      "char": "l",
+      "t_send": 4.426398,
+      "echoed": true,
+      "received_hex": "6c"
+    },
+    {
+      "i": 13,
+      "char": "m",
+      "t_send": 4.528401,
+      "echoed": true,
+      "received_hex": "6d"
+    },
+    {
+      "i": 14,
+      "char": "n",
+      "t_send": 4.69146,
+      "echoed": true,
+      "received_hex": "6e"
+    },
+    {
+      "i": 15,
+      "char": "o",
+      "t_send": 4.900007,
+      "echoed": true,
+      "received_hex": "6f"
+    },
+    {
+      "i": 16,
+      "char": "p",
+      "t_send": 5.109068,
+      "echoed": true,
+      "received_hex": "70"
+    },
+    {
+      "i": 17,
+      "char": "q",
+      "t_send": 5.210997,
+      "echoed": false,
+      "received_hex": ""
+    },
+    {
+      "i": 18,
+      "char": "r",
+      "t_send": 5.466343,
+      "echoed": false,
+      "received_hex": ""
+    },
+    {
+      "i": 19,
+      "char": "s",
+      "t_send": 5.617698,
+      "echoed": false,
+      "received_hex": ""
+    },
+    {
+      "i": 20,
+      "char": "t",
+      "t_send": 5.836337,
+      "echoed": false,
+      "received_hex": ""
+    }
+  ],
+  "accepted_writes": 16,
+  "accepted_chars": "abcdefghijklmnop",
+  "image_after_sha256": "a5c606165cb32427027eec71f9121f968ffb55f382d5d11649499a51b0fe62d5",
+  "vars_after_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+  "image_unchanged": true
+}

@@ -1,0 +1,29 @@
+date=2026-12-16T12:45:36Z
+host=Darwin Honk.local 27.3.0 Darwin Kernel Version 27.3.0: Sat Nov 14 16:59:30 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T6050 arm64
+macos=27.3 build=26C62
+compiler=Apple clang version 21.0.0 (clang-2100.5.3.3)
+brew_libevent=libevent 2.1.13_1
+brew_ncurses=ncurses 6.6
+brew_utf8proc=utf8proc 2.12.0
+brew_jemalloc=jemalloc 5.4.0
+--- git tag resolution ---
+ea54e93f7a70d470a1700883303ea20155857083	refs/tags/3.8a
+f07aba2f99e150d262f28844c2ccd6a8a34fb809	refs/tags/3.8a^{}
+--- release asset metadata ---
+tag_name 3.8a published_at 2026-12-09T14:19:27Z target_commitish master
+asset tmux-3.8a.tar.gz 898084 https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz sha256:fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9
+--- local source archive ---
+fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9  work/tmux-3.8a.tar.gz
+--- patch ---
+89156174982afbd64e32b4b68c98d28566192094af5276bd5ed7215bb2a73046  patches/tmux-3.8a-allow-kqueue-darwin.patch
+--- binary ---
+8938eb3c60ee66f4a7aba78afe5c2cd26f27813ef0a57f4b68a9912080aa2ea8  build/tmux-3.8a-kqueue
+binary_size=1244296
+--- closure ---
+build/tmux-3.8a-kqueue:
+	/opt/homebrew/opt/utf8proc/lib/libutf8proc.3.dylib (compatibility version 3.0.0, current version 3.3.0)
+	/opt/homebrew/opt/ncurses/lib/libncursesw.6.dylib (compatibility version 6.0.0, current version 6.0.0)
+	/opt/homebrew/opt/libevent/lib/libevent_core-2.1.7.dylib (compatibility version 8.0.0, current version 8.2.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/opt/homebrew/opt/jemalloc/lib/libjemalloc.2.dylib (compatibility version 0.0.0, current version 0.0.0)

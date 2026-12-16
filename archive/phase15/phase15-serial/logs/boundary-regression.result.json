@@ -1,0 +1,319 @@
+{
+  "schema": "phase15-serial-boundary-regression-v1",
+  "generated_utc": "2026-12-16T12:41:53.617526+00:00",
+  "status": "pass",
+  "image_src": "/Users/sein/Code/phase15-serial/work/candidate-image/darwin-mu-vz.img",
+  "image_before_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+  "contract": {
+    "max_single_host_write_bytes": 1024,
+    "min_chunk_delay_s": 0.05,
+    "single_write_limit_cause": "host VZ FileHandle serial attachment drops bytes beyond 1024 B in one write; guest RX descriptor/FIFO size changes did not move the cliff"
+  },
+  "tests": [
+    {
+      "name": "guard_reject_delay_0.0",
+      "kind": "guard_param",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "chunk_delay must be >= 0.05 s between chunks"
+    },
+    {
+      "name": "guard_reject_delay_0.01",
+      "kind": "guard_param",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "chunk_delay must be >= 0.05 s between chunks"
+    },
+    {
+      "name": "guard_reject_chunk_size_1025",
+      "kind": "guard_param",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "chunk_size must be 1..1024, got 1025"
+    },
+    {
+      "name": "single_reject_1025",
+      "kind": "guard_reject",
+      "bytes": 1025,
+      "rejected": true,
+      "exception": "HostWriteTooLarge",
+      "message": "single host write of 1025 B exceeds proven limit 1024 B; pass chunked=True to split it",
+      "pass": true
+    },
+    {
+      "name": "single_reject_2048",
+      "kind": "guard_reject",
+      "bytes": 2048,
+      "rejected": true,
+      "exception": "HostWriteTooLarge",
+      "message": "single host write of 2048 B exceeds proven limit 1024 B; pass chunked=True to split it",
+      "pass": true
+    },
+    {
+      "name": "single_reject_4096",
+      "kind": "guard_reject",
+      "bytes": 4096,
+      "rejected": true,
+      "exception": "HostWriteTooLarge",
+      "message": "single host write of 4096 B exceeds proven limit 1024 B; pass chunked=True to split it",
+      "pass": true
+    },
+    {
+      "name": "single_reject_8192",
+      "kind": "guard_reject",
+      "bytes": 8192,
+      "rejected": true,
+      "exception": "HostWriteTooLarge",
+      "message": "single host write of 8192 B exceeds proven limit 1024 B; pass chunked=True to split it",
+      "pass": true
+    },
+    {
+      "name": "single_256",
+      "kind": "fixture_receipt",
+      "bytes": 256,
+      "send_kwargs": {},
+      "host_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+      "fixture_ready": true,
+      "send_to_done_s": 0.011173,
+      "fixture_done": true,
+      "receipt": {
+        "received": 256,
+        "expected": 256,
+        "stream_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+        "file_bytes": 256,
+        "file_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+        "write_errors": 0,
+        "read_errors": 0,
+        "termios_ok": 1
+      },
+      "match": true,
+      "prompt_returned": true,
+      "pass": true,
+      "elapsed_s": 0.033983
+    },
+    {
+      "name": "single_300",
+      "kind": "fixture_receipt",
+      "bytes": 300,
+      "send_kwargs": {},
+      "host_sha256": "ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127",
+      "fixture_ready": true,
+      "send_to_done_s": 0.011265,
+      "fixture_done": true,
+      "receipt": {
+        "received": 300,
+        "expected": 300,
+        "stream_sha256": "ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127",
+        "file_bytes": 300,
+        "file_sha256": "ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127",
+        "write_errors": 0,
+        "read_errors": 0,
+        "termios_ok": 1
+      },
+      "match": true,
+      "prompt_returned": true,
+      "pass": true,
+      "elapsed_s": 0.034035
+    },
+    {
+      "name": "single_1024",
+      "kind": "fixture_receipt",
+      "bytes": 1024,
+      "send_kwargs": {},
+      "host_sha256": "ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3",
+      "fixture_ready": true,
+      "send_to_done_s": 0.011371,
+      "fixture_done": true,
+      "receipt": {
+        "received": 1024,
+        "expected": 1024,
+        "stream_sha256": "ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3",
+        "file_bytes": 1024,
+        "file_sha256": "ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3",
+        "write_errors": 0,
+        "read_errors": 0,
+        "termios_ok": 1
+      },
+      "match": true,
+      "prompt_returned": true,
+      "pass": true,
+      "elapsed_s": 0.033996
+    },
+    {
+      "name": "single_1024_repeat",
+      "kind": "fixture_receipt",
+      "bytes": 1024,
+      "send_kwargs": {},
+      "host_sha256": "ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3",
+      "fixture_ready": true,
+      "send_to_done_s": 0.011412,
+      "fixture_done": true,
+      "receipt": {
+        "received": 1024,
+        "expected": 1024,
+        "stream_sha256": "ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3",
+        "file_bytes": 1024,
+        "file_sha256": "ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3",
+        "write_errors": 0,
+        "read_errors": 0,
+        "termios_ok": 1
+      },
+      "match": true,
+      "prompt_returned": true,
+      "pass": true,
+      "elapsed_s": 0.033999
+    },
+    {
+      "name": "split_2048_2x1024",
+      "kind": "fixture_receipt",
+      "bytes": 2048,
+      "send_kwargs": {
+        "chunked": true
+      },
+      "host_sha256": "6e96b8a0c57da1fc5d223f2a776da3803322c7fb3b3ec7902567f76834e98cf9",
+      "fixture_ready": true,
+      "send_to_done_s": 0.130365,
+      "fixture_done": true,
+      "receipt": {
+        "received": 2048,
+        "expected": 2048,
+        "stream_sha256": "6e96b8a0c57da1fc5d223f2a776da3803322c7fb3b3ec7902567f76834e98cf9",
+        "file_bytes": 2048,
+        "file_sha256": "6e96b8a0c57da1fc5d223f2a776da3803322c7fb3b3ec7902567f76834e98cf9",
+        "write_errors": 0,
+        "read_errors": 0,
+        "termios_ok": 1
+      },
+      "match": true,
+      "prompt_returned": true,
+      "pass": true,
+      "elapsed_s": 0.152988
+    },
+    {
+      "name": "split_4096_4x1024",
+      "kind": "fixture_receipt",
+      "bytes": 4096,
+      "send_kwargs": {
+        "chunked": true
+      },
+      "host_sha256": "d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2",
+      "fixture_ready": true,
+      "send_to_done_s": 0.419587,
+      "fixture_done": true,
+      "receipt": {
+        "received": 4096,
+        "expected": 4096,
+        "stream_sha256": "d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2",
+        "file_bytes": 4096,
+        "file_sha256": "d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2",
+        "write_errors": 0,
+        "read_errors": 0,
+        "termios_ok": 1
+      },
+      "match": true,
+      "prompt_returned": true,
+      "pass": true,
+      "elapsed_s": 0.442165
+    },
+    {
+      "name": "split_8192_8x1024",
+      "kind": "fixture_receipt",
+      "bytes": 8192,
+      "send_kwargs": {
+        "chunked": true
+      },
+      "host_sha256": "b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc",
+      "fixture_ready": true,
+      "send_to_done_s": 0.861965,
+      "fixture_done": true,
+      "receipt": {
+        "received": 8192,
+        "expected": 8192,
+        "stream_sha256": "b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc",
+        "file_bytes": 8192,
+        "file_sha256": "b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc",
+        "write_errors": 0,
+        "read_errors": 0,
+        "termios_ok": 1
+      },
+      "match": true,
+      "prompt_returned": true,
+      "pass": true,
+      "elapsed_s": 0.884363
+    },
+    {
+      "name": "split_4096_16x256",
+      "kind": "fixture_receipt",
+      "bytes": 4096,
+      "send_kwargs": {
+        "chunked": true,
+        "chunk_size": 256
+      },
+      "host_sha256": "d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2",
+      "fixture_ready": true,
+      "send_to_done_s": 1.847496,
+      "fixture_done": true,
+      "receipt": {
+        "received": 4096,
+        "expected": 4096,
+        "stream_sha256": "d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2",
+        "file_bytes": 4096,
+        "file_sha256": "d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2",
+        "write_errors": 0,
+        "read_errors": 0,
+        "termios_ok": 1
+      },
+      "match": true,
+      "prompt_returned": true,
+      "pass": true,
+      "elapsed_s": 1.870218
+    },
+    {
+      "name": "split_8192_chunk300",
+      "kind": "fixture_receipt",
+      "bytes": 8192,
+      "send_kwargs": {
+        "chunked": true,
+        "chunk_size": 300
+      },
+      "host_sha256": "b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc",
+      "fixture_ready": true,
+      "send_to_done_s": 3.089377,
+      "fixture_done": true,
+      "receipt": {
+        "received": 8192,
+        "expected": 8192,
+        "stream_sha256": "b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc",
+        "file_bytes": 8192,
+        "file_sha256": "b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc",
+        "write_errors": 0,
+        "read_errors": 0,
+        "termios_ok": 1
+      },
+      "match": true,
+      "prompt_returned": true,
+      "pass": true,
+      "elapsed_s": 3.111445
+    }
+  ],
+  "boot_to_prompt_s": 2.346173,
+  "post_rejection_shell": {
+    "rc": 0,
+    "pass": true
+  },
+  "post_test_shell": {
+    "rc": 0,
+    "pass": true
+  },
+  "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+  "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178",
+  "image_unchanged": true,
+  "checks": {
+    "boot_prompt": true,
+    "all_tests_pass": true,
+    "post_rejection_shell": true,
+    "post_test_shell": true,
+    "image_unchanged": true
+  },
+  "failures": []
+}

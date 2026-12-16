@@ -1,0 +1,51 @@
+{
+  "tag": "measure-base16",
+  "source_image": "base16.img",
+  "image_sha256_before": "8aff6ad056a62bb2d1f4462e49b0943c47d31af2d69196b18382c653721935e6",
+  "image_sha256_after": "8aff6ad056a62bb2d1f4462e49b0943c47d31af2d69196b18382c653721935e6",
+  "image_unchanged": true,
+  "boot_time": 2.348398083,
+  "fsinfo": {
+    "cmd": "/usr/libexec/fsinfo",
+    "rc": 0,
+    "dur": 0.008464499999999653,
+    "timeout": false,
+    "raw_b64": "LwgvdXNyL2xpYmV4ZWMvZnNpbmZvO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KYmxvY2tzPTQwOTYgYnNpemU9NDA5NiBiZnJlZT0xMDY0IGJhdmFpbD0xMDI0IGZyZWVfYnl0ZXM9NDM1ODE0NA0NClowDQ==",
+    "out": "/usr/libexec/fsinfo;echo Z$?\nblocks=4096 bsize=4096 bfree=1064 bavail=1024 free_bytes=4358144\nZ0",
+    "chunks": 1
+  }
+}
+{
+  "tag": "measure-fix16",
+  "source_image": "fix16.img",
+  "image_sha256_before": "ab8673b4fe07055762d881c70be968fac897836d705f039ab733b651ff5e7194",
+  "image_sha256_after": "ab8673b4fe07055762d881c70be968fac897836d705f039ab733b651ff5e7194",
+  "image_unchanged": true,
+  "boot_time": 2.355424917,
+  "fsinfo": {
+    "cmd": "/usr/libexec/fsinfo",
+    "rc": 0,
+    "dur": 0.020450207999999748,
+    "timeout": false,
+    "raw_b64": "LwgvdXNyL2xpYmV4ZWMvZnNpbmZvO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KYmxvY2tzPTQwOTYgYnNpemU9NDA5NiBiZnJlZT05OTggYmF2YWlsPTk1OCBmcmVlX2J5dGVzPTQwODc4MDgNDQpaMA0=",
+    "out": "/usr/libexec/fsinfo;echo Z$?\nblocks=4096 bsize=4096 bfree=998 bavail=958 free_bytes=4087808\nZ0",
+    "chunks": 1
+  }
+}
+{
+  "tag": "measure-fix32",
+  "source_image": "fix32.img",
+  "image_sha256_before": "4073fe83c90a1851a9540a0d90bb51c8669a10a1dcbd8459d8fd29a6984d7227",
+  "image_sha256_after": "4073fe83c90a1851a9540a0d90bb51c8669a10a1dcbd8459d8fd29a6984d7227",
+  "image_unchanged": true,
+  "boot_time": 2.354624209,
+  "fsinfo": {
+    "cmd": "/usr/libexec/fsinfo",
+    "rc": 0,
+    "dur": 0.007513459000000111,
+    "timeout": false,
+    "raw_b64": "LwgvdXNyL2xpYmV4ZWMvZnNpbmZvO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KYmxvY2tzPTgxOTIgYnNpemU9NDA5NiBiZnJlZT01MDMwIGJhdmFpbD00OTQ5IGZyZWVfYnl0ZXM9MjA2MDI4ODANDQpaMA0=",
+    "out": "/usr/libexec/fsinfo;echo Z$?\nblocks=8192 bsize=4096 bfree=5030 bavail=4949 free_bytes=20602880\nZ0",
+    "chunks": 1
+  }
+}

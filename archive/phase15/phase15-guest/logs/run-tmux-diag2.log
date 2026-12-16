@@ -1,0 +1,18 @@
+tmux-kq-fg: rc=127 timeout=False dur=0.021 cmd=tmux-src -L fg new-session -d -s x /bin/sh
+   out=tmux-src -L fg new-session -d -s x /bin/sh;echo Z$?\nzsh: command not found: tmux-src\nZ127
+tmux-kq-fg-redirboth: rc=0 timeout=False dur=0.013 cmd=tmux-src -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o
+   out=tmux-src -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat  //tmp/o;echo Z$?\nzsh: command not found: tmux-src\nZ0
+tmux-kq-bg: rc=0 timeout=False dur=0.021 cmd=tmux-src -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=tmux-src -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo   BG$!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-kq-bg: rc=0 timeout=False dur=1.035 cmd=sleep 1; tmux-src -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=\n[1]  + exit 127   tmux-src -L t new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1\ndarwin# sleep 1; tmux-src -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nzsh: command not found: tmux-src\nZ0
+tmux-kq-pty: rc=0 timeout=False dur=2.090 cmd=/usr/libexec/tmux-pty-test
+   out=/usr/libexec/tmux-pty-test;echo Z$?\nTPTY pty=/dev/ttys000 pid=28\nTPTY out[261]=[>c[>q[?2026$p]7501;?\]10;?\]11;?\\nTPTY out[191]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*"localhost" 00:00 01-Jan-70\nTPTY out[118]=\nTPTY out[191]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*"localhost" 00:00 01-Jan-70\nTPTY out[26]=PTY_OK\n\nTPTY ok=1 status=0\nZ0
+tmux-select-fg: rc=127 timeout=False dur=0.007 cmd=tmux-select -L fg new-session -d -s x /bin/sh
+   out=tmux-select -L fg new-session -d -s x /bin/sh;echo Z$?\nzsh: command not found: tmux-select\nZ127
+tmux-select-fg-redirboth: rc=0 timeout=False dur=0.014 cmd=tmux-select -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o
+   out=tmux-select -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; c aat /tmp/o;echo Z$?\nzsh: command not found: tmux-select\nZ0
+tmux-select-bg: rc=0 timeout=False dur=0.007 cmd=tmux-select -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=tmux-select -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & e ccho BG$!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-select-bg: rc=0 timeout=False dur=1.035 cmd=sleep 1; tmux-select -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=\n[1]  + exit 127   tmux-select -L t new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1\ndarwin# sleep 1; tmux-select -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$ ?\nzsh: command not found: tmux-select\nZ0

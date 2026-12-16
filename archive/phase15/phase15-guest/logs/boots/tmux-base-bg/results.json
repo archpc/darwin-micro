@@ -1,0 +1,28 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/tmux-base-bg/image.img",
+  "boot_ok": true,
+  "boot_time": 2.3496107090000002,
+  "chunks": 4,
+  "bytes": 150,
+  "results": [
+    {
+      "cmd": "tmux -L b new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+      "rc": 0,
+      "dur": 0.008046584000000578,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGIgbmV3LXNlc3Npb24gLWQgLXMgeCAvYmluL3NoIDwvZGV2L251bGwgPi90bXAvbyAyPiYxICYgZWNobyBCRyQgDRtbSyENITtlY2hvIFokPxtbPzIwMDRsDQ0NClsxXSAyNw0NCkJHMjcNDQpaMA0=",
+      "out": "tmux -L b new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$ !!;echo Z$?\n[1] 27\nBG27\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sleep 1; tmux -L b ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": 0,
+      "dur": 1.045614875,
+      "timeout": false,
+      "raw_b64": "cwhzbGVlcCAxOyB0bXV4IC1MIGIgbHMgPC9kZXYvbnVsbCA+L3RtcC9sIDI+JjE7IGNhdCAvdG1wL2w7ZWNobyBaJD8bWz8yMDA0bA0NDQp4OiAxIHdpbmRvd3MgKGNyZWF0ZWQgPykNDQpaMA0=",
+      "out": "sleep 1; tmux -L b ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0",
+      "chunks": 2
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

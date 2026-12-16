@@ -1,0 +1,28 @@
+{
+  "image": "work/boots/tmux-fix-bg-kill9/image.img",
+  "boot_ok": true,
+  "boot_time": 2.34887575,
+  "chunks": 4,
+  "bytes": 182,
+  "results": [
+    {
+      "cmd": "tmux -L k new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & p=$!; echo P$p",
+      "rc": 0,
+      "dur": 0.023001459000000057,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGsgbmV3LXNlc3Npb24gLWQgLXMgeCAvYmluL3NoIDwvZGV2L251bGwgPi90bXAvbyAyPiYxICYgcD0kITsgZWMgDRtbS2gNaG8gUCRwO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWzFdIDI3DQ0KUDI3DQ0KWjAN",
+      "out": "tmux -L k new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & p=$!; ec hho P$p;echo Z$?\n[1] 27\nP27\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sleep 1; kill -9 $p; sleep 1; jobs; tmux -L k ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": 0,
+      "dur": 2.055894,
+      "timeout": false,
+      "raw_b64": "cwhzbGVlcCAxOyBraWxsIC05ICRwOyBzbGVlcCAxOyBqb2JzOyB0bXV4IC1MIGsgbHMgPC9kZXYvbnVsbCA+L3RtcC9sIDI+JjEgDRtbSzsNOyBjYXQgL3RtcC9sO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWzFdICArIGtpbGxlZCAgICAgdG11eCAtTCBrIG5ldy1zZXNzaW9uIC1kIC1zIHggL2Jpbi9zaCA8IC9kZXYvbnVsbCA+IC90bXAvbyAyPiYxDQ0KeDogMSB3aW5kb3dzIChjcmVhdGVkID8pDQ0KWjAN",
+      "out": "sleep 1; kill -9 $p; sleep 1; jobs; tmux -L k ls </dev/null >/tmp/l 2>&1 ;; cat /tmp/l;echo Z$?\n[1]  + killed     tmux -L k new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1\nx: 1 windows (created ?)\nZ0",
+      "chunks": 2
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

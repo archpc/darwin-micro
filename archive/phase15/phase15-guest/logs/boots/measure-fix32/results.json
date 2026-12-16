@@ -1,0 +1,19 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/measure-fix32/image.img",
+  "boot_ok": true,
+  "boot_time": 2.354624209,
+  "chunks": 1,
+  "bytes": 29,
+  "results": [
+    {
+      "cmd": "/usr/libexec/fsinfo",
+      "rc": 0,
+      "dur": 0.007513459000000111,
+      "timeout": false,
+      "raw_b64": "LwgvdXNyL2xpYmV4ZWMvZnNpbmZvO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KYmxvY2tzPTgxOTIgYnNpemU9NDA5NiBiZnJlZT01MDMwIGJhdmFpbD00OTQ5IGZyZWVfYnl0ZXM9MjA2MDI4ODANDQpaMA0=",
+      "out": "/usr/libexec/fsinfo;echo Z$?\nblocks=8192 bsize=4096 bfree=5030 bavail=4949 free_bytes=20602880\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "0d2a726cb4539d819556466bb65bc29379b4ceac9b73097421d75b650e10feff"
+}

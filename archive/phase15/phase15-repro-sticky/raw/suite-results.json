@@ -1,0 +1,385 @@
+{
+  "image": "work/build1/esp.img",
+  "suite": [
+    {
+      "name": "ls",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/bin/ls /usr/libexec",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.3532100419999997,
+      "seconds_command": 0.024363541000000044,
+      "load_before": [
+        3.2568359375,
+        2.73193359375,
+        2.4130859375
+      ],
+      "load_after": [
+        3.2568359375,
+        2.73193359375,
+        2.4130859375
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5514,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 210 microsec\nvm_page_bootstrap: 16037 free pages, 12635 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\nipc_kernel_copy_map     : 0xfffffff03b200000 - 0xfffffff03ba00000 (8M)\nzone_meta               : 0xfffffff03ba00000 - 0xfffffff041a60000 (96M)\ngIOKitPageableFixed     : 0xfffffff041a60000 - 0xfffffff0a1a60000 (1536M)\nkmem_io                 : 0xfffffff0a1a60000 - 0xfffffff0e1a60000 (1024M)\nbufferhdr               : 0xfffffff0e1a60000 - 0xfffffff0e1a8e000 (184K)\nipc_kernel_map          : 0xfffffff0e1a8e000 - 0xfffffff0e3a8e000 (32M)\nkmem_data_private_range : 0xfffffff0e3a8e000 - 0xfffffff295309000 (6G)\nkmem_data_shared_range  : 0xfffffff295309000 - 0xfffffff446b84000 (6G)\nbsd_pageable            : 0xfffffff446b84000 - 0xfffffff447406000 (8M)\nkmem_ptr_range_0        : 0xfffffff447406000 - 0xfffffff5f8c82000 (6G)\nzones                   : 0xfffffff5f8c82000 - 0xfffffffbf8c82000 (24G)\nmb                      : 0xfffffffbf8c82000 - 0xfffffffbf8cc2000 (256K)\ncompressor              : 0xfffffffbf8cc2000 - 0xfffffffbffcfc000 (112M)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff5f8c82000:0xfffffff6df2e7000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff6df2e7000:0xfffffff72bfbe000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff72bfbe000:0xfffffff812623000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff812623000:0xfffffff8f8c88000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff8f8c88000:0xfffffff9df2ee000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff9df2ee000:0xfffffffac5954000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffffac5954000:0xfffffffbf8c82000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffff03ba10000:0xfffffff041a10000 (96M)\nzone_init: metabits  0xfffffff041a10000:0xfffffff041a50000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nVZPlatformExpert: super start returned 1\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZCPU: before ml_cpu_init_completed (cpus=1)\nVZPlatformExpert: start end\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 76860166) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 76860166), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nconsole-probe\t\tpty-probe\t\tsession-test.sh\nevloop-probe\t\trandom-probe\t\tshell-commands-test.sh\nevprobe\t\t\trights-probe\t\tsocket-libc-probe\nipc-probe\t\tselect-probe\t\tsocket-probe\nkevent-probe\t\tselw-probe\t\tuio-probe\nkqcheck\t\t\tselx-probe",
+      "expected_substrings": [
+        "console-probe",
+        "pty-probe",
+        "session-test.sh"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    },
+    {
+      "name": "console-probe",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/usr/libexec/console-probe",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.3530736670000003,
+      "seconds_command": 0.009648000000000323,
+      "load_before": [
+        3.2568359375,
+        2.73193359375,
+        2.4130859375
+      ],
+      "load_after": [
+        3.31591796875,
+        2.7529296875,
+        2.42236328125
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5383,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 217 microsec\nvm_page_bootstrap: 16035 free pages, 12637 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\nipc_kernel_copy_map     : 0xfffffff02c1a9000 - 0xfffffff02c9a9000 (8M)\nzone_meta               : 0xfffffff02c9a9000 - 0xfffffff032a09000 (96M)\nbufferhdr               : 0xfffffff032a09000 - 0xfffffff032a37000 (184K)\nipc_kernel_map          : 0xfffffff032a37000 - 0xfffffff034a37000 (32M)\nkmem_ptr_range_0        : 0xfffffff034a37000 - 0xfffffff1eb2d0000 (6G)\ncompressor              : 0xfffffff1eb2d0000 - 0xfffffff1f230a000 (112M)\nmb                      : 0xfffffff1f230a000 - 0xfffffff1f234a000 (256K)\ngIOKitPageableFixed     : 0xfffffff1f234a000 - 0xfffffff25234a000 (1536M)\nbsd_pageable            : 0xfffffff25234a000 - 0xfffffff252bcc000 (8M)\nkmem_io                 : 0xfffffff252bcc000 - 0xfffffff292bcc000 (1024M)\nkmem_data_shared_range  : 0xfffffff292bcc000 - 0xfffffff449464000 (6G)\nzones                   : 0xfffffff449464000 - 0xfffffffa49464000 (24G)\nkmem_data_private_range : 0xfffffffa49464000 - 0xfffffffbffcfc000 (6G)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff449464000:0xfffffff52fac9000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff52fac9000:0xfffffff57c7a0000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff57c7a0000:0xfffffff662e05000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff662e05000:0xfffffff74946a000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff74946a000:0xfffffff82fad0000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff82fad0000:0xfffffff916136000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffff916136000:0xfffffffa49464000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffff02c9b9000:0xfffffff0329b9000 (96M)\nzone_init: metabits  0xfffffff0329b9000:0xfffffff0329f9000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nVZPlatformExpert: super start returned 1\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZCPU: before ml_cpu_init_completed (cpus=1)\nVZPlatformExpert: start end\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 77653833) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 77653833), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nCONSOLE stderr PASS\nCONSOLE probe PASS: fd0/1/2=console tty=foreground accounts fenv fork-exec-shell",
+      "expected_substrings": [
+        "CONSOLE probe PASS"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    },
+    {
+      "name": "pty-probe",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/usr/libexec/pty-probe",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.351103958,
+      "seconds_command": 0.011227541999999868,
+      "load_before": [
+        3.31591796875,
+        2.7529296875,
+        2.42236328125
+      ],
+      "load_after": [
+        3.31591796875,
+        2.7529296875,
+        2.42236328125
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5340,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 203 microsec\nvm_page_bootstrap: 16036 free pages, 12636 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\nmb                      : 0xfffffff02d86a000 - 0xfffffff02d8aa000 (256K)\nkmem_io                 : 0xfffffff02d8aa000 - 0xfffffff06d8aa000 (1024M)\nbufferhdr               : 0xfffffff06d8aa000 - 0xfffffff06d8d8000 (184K)\nipc_kernel_map          : 0xfffffff06d8d8000 - 0xfffffff06f8d8000 (32M)\nzone_meta               : 0xfffffff06f8d8000 - 0xfffffff075938000 (96M)\nzones                   : 0xfffffff075938000 - 0xfffffff675938000 (24G)\nkmem_data_private_range : 0xfffffff675938000 - 0xfffffff82ba3a000 (6G)\nipc_kernel_copy_map     : 0xfffffff82ba3a000 - 0xfffffff82c23a000 (8M)\nbsd_pageable            : 0xfffffff82c23a000 - 0xfffffff82cabc000 (8M)\ncompressor              : 0xfffffff82cabc000 - 0xfffffff833af6000 (112M)\nkmem_ptr_range_0        : 0xfffffff833af6000 - 0xfffffff9e9bf9000 (6G)\nkmem_data_shared_range  : 0xfffffff9e9bf9000 - 0xfffffffb9fcfb000 (6G)\ngIOKitPageableFixed     : 0xfffffffb9fcfb000 - 0xfffffffbffcfb000 (1536M)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff075938000:0xfffffff15bf9d000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff15bf9d000:0xfffffff1a8c74000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff1a8c74000:0xfffffff28f2d9000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff28f2d9000:0xfffffff37593e000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff37593e000:0xfffffff45bfa4000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff45bfa4000:0xfffffff54260a000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffff54260a000:0xfffffff675938000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffff06f8e8000:0xfffffff0758e8000 (96M)\nzone_init: metabits  0xfffffff0758e8000:0xfffffff075928000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZCPU: before ml_cpu_init_completed (cpus=1)\nVZPlatformExpert: super start returned 1\nVZPlatformExpert: start end\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 76162833) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 76162833), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nPTY_DEVICE /dev/ttys000\nPTY_OUTPUT PTY_CHILD_OK\nPTY PASS\n",
+      "expected_substrings": [
+        "PTY PASS"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    },
+    {
+      "name": "socket-probe",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/usr/libexec/socket-probe",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.3541978749999997,
+      "seconds_command": 0.009819333999999902,
+      "load_before": [
+        3.31591796875,
+        2.7529296875,
+        2.42236328125
+      ],
+      "load_after": [
+        3.37060546875,
+        2.7734375,
+        2.43115234375
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5488,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 213 microsec\nvm_page_bootstrap: 16037 free pages, 12635 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\nzone_meta               : 0xfffffff02a0f1000 - 0xfffffff030151000 (96M)\nipc_kernel_copy_map     : 0xfffffff030151000 - 0xfffffff030951000 (8M)\ngIOKitPageableFixed     : 0xfffffff030951000 - 0xfffffff090951000 (1536M)\ncompressor              : 0xfffffff090951000 - 0xfffffff09798b000 (112M)\nipc_kernel_map          : 0xfffffff09798b000 - 0xfffffff09998b000 (32M)\nzones                   : 0xfffffff09998b000 - 0xfffffff69998b000 (24G)\nmb                      : 0xfffffff69998b000 - 0xfffffff6999cb000 (256K)\nbufferhdr               : 0xfffffff6999cb000 - 0xfffffff6999f9000 (184K)\nkmem_data_shared_range  : 0xfffffff6999f9000 - 0xfffffff850d79000 (6G)\nkmem_ptr_range_0        : 0xfffffff850d79000 - 0xfffffffa080fa000 (6G)\nkmem_data_private_range : 0xfffffffa080fa000 - 0xfffffffbbf47a000 (6G)\nbsd_pageable            : 0xfffffffbbf47a000 - 0xfffffffbbfcfc000 (8M)\nkmem_io                 : 0xfffffffbbfcfc000 - 0xfffffffbffcfc000 (1024M)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff09998b000:0xfffffff17fff0000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff17fff0000:0xfffffff1cccc7000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff1cccc7000:0xfffffff2b332c000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff2b332c000:0xfffffff399991000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff399991000:0xfffffff47fff7000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff47fff7000:0xfffffff56665d000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffff56665d000:0xfffffff69998b000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffff02a101000:0xfffffff030101000 (96M)\nzone_init: metabits  0xfffffff030101000:0xfffffff030141000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZCPU: before ml_cpu_init_completed (cpus=1)\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZPlatformExpert: super start returned 1\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nVZPlatformExpert: start end\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 77950291) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 77950291), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nSOCKETPAIR r=0 fds=3,4 errno=9\nSOCKET io w=12 r=12 data=SOCKET_DATA\nSOCKETPAIR PASS\nPATH socket lfd=5\nPATH bind=0 listen=0\nPATH connect=0 cfd=6 afd=7\nPATH io w=8 r=8 data=PATH_OK\nPATHNAME PASS\n",
+      "expected_substrings": [
+        "SOCKETPAIR PASS",
+        "PATHNAME PASS"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    },
+    {
+      "name": "rights-probe",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/usr/libexec/rights-probe",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.351587583,
+      "seconds_command": 0.007811958000000008,
+      "load_before": [
+        3.37060546875,
+        2.7734375,
+        2.43115234375
+      ],
+      "load_after": [
+        3.37060546875,
+        2.7734375,
+        2.43115234375
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5396,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 193 microsec\nvm_page_bootstrap: 16035 free pages, 12637 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\nipc_kernel_copy_map     : 0xfffffff03a0f6000 - 0xfffffff03a8f6000 (8M)\nzone_meta               : 0xfffffff03a8f6000 - 0xfffffff040956000 (96M)\nbufferhdr               : 0xfffffff040956000 - 0xfffffff040984000 (184K)\nzones                   : 0xfffffff040984000 - 0xfffffff640984000 (24G)\ngIOKitPageableFixed     : 0xfffffff640984000 - 0xfffffff6a0984000 (1536M)\nmb                      : 0xfffffff6a0984000 - 0xfffffff6a09c4000 (256K)\nipc_kernel_map          : 0xfffffff6a09c4000 - 0xfffffff6a29c4000 (32M)\nkmem_data_private_range : 0xfffffff6a29c4000 - 0xfffffff8547ed000 (6G)\nbsd_pageable            : 0xfffffff8547ed000 - 0xfffffff85506f000 (8M)\nkmem_data_shared_range  : 0xfffffff85506f000 - 0xfffffffa06e98000 (6G)\ncompressor              : 0xfffffffa06e98000 - 0xfffffffa0ded2000 (112M)\nkmem_ptr_range_0        : 0xfffffffa0ded2000 - 0xfffffffbbfcfc000 (6G)\nkmem_io                 : 0xfffffffbbfcfc000 - 0xfffffffbffcfc000 (1024M)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff040984000:0xfffffff126fe9000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff126fe9000:0xfffffff173cc0000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff173cc0000:0xfffffff25a325000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff25a325000:0xfffffff34098a000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff34098a000:0xfffffff426ff0000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff426ff0000:0xfffffff50d656000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffff50d656000:0xfffffff640984000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffff03a906000:0xfffffff040906000 (96M)\nzone_init: metabits  0xfffffff040906000:0xfffffff040946000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nVZPlatformExpert: super start returned 1\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZCPU: before ml_cpu_init_completed (cpus=1)\nVZPlatformExpert: start end\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 77683625) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 77683625), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nRIGHTS sendmsg w=1 fd=5 errno=9\nRIGHTS recvmsg r=1 data=X rfd=6 errno=9\nKQUEUE fd=7 errno=9\nRIGHTS PASS\n\u001b[1m\u001b",
+      "expected_substrings": [
+        "RIGHTS PASS"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    },
+    {
+      "name": "select-probe",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/usr/libexec/select-probe",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.347325291,
+      "seconds_command": 0.010843084000000225,
+      "load_before": [
+        3.37060546875,
+        2.7734375,
+        2.43115234375
+      ],
+      "load_after": [
+        3.4208984375,
+        2.79345703125,
+        2.43994140625
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5394,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 225 microsec\nvm_page_bootstrap: 16037 free pages, 12635 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\nipc_kernel_map          : 0xfffffff03300e000 - 0xfffffff03500e000 (32M)\ngIOKitPageableFixed     : 0xfffffff03500e000 - 0xfffffff09500e000 (1536M)\ncompressor              : 0xfffffff09500e000 - 0xfffffff09c048000 (112M)\nkmem_io                 : 0xfffffff09c048000 - 0xfffffff0dc048000 (1024M)\nbufferhdr               : 0xfffffff0dc048000 - 0xfffffff0dc076000 (184K)\nzone_meta               : 0xfffffff0dc076000 - 0xfffffff0e20d6000 (96M)\nbsd_pageable            : 0xfffffff0e20d6000 - 0xfffffff0e2958000 (8M)\nkmem_ptr_range_0        : 0xfffffff0e2958000 - 0xfffffff296d24000 (6G)\nkmem_data_private_range : 0xfffffff296d24000 - 0xfffffff44b0f0000 (6G)\nipc_kernel_copy_map     : 0xfffffff44b0f0000 - 0xfffffff44b8f0000 (8M)\nkmem_data_shared_range  : 0xfffffff44b8f0000 - 0xfffffff5ffcbc000 (6G)\nzones                   : 0xfffffff5ffcbc000 - 0xfffffffbffcbc000 (24G)\nmb                      : 0xfffffffbffcbc000 - 0xfffffffbffcfc000 (256K)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff5ffcbc000:0xfffffff6e6321000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff6e6321000:0xfffffff732ff8000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff732ff8000:0xfffffff81965d000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff81965d000:0xfffffff8ffcc2000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff8ffcc2000:0xfffffff9e6328000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff9e6328000:0xfffffffacc98e000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffffacc98e000:0xfffffffbffcbc000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffff0dc086000:0xfffffff0e2086000 (96M)\nzone_init: metabits  0xfffffff0e2086000:0xfffffff0e20c6000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZPlatformExpert: super start returned 1\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZCPU: before ml_cpu_init_completed (cpus=1)\nVZPlatformExpert: start end\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 76941458) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 76941458), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nSEL2 listen br=0 lr=0 lfd=3\nSEL2 connect=0 cfd=4\nSEL2 wait n=1 set=8 errno=2\nSEL2 accept afd=5\nSEL2 PASS\n",
+      "expected_substrings": [
+        "SEL2 PASS"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    },
+    {
+      "name": "kevent-probe",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/usr/libexec/kevent-probe",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.353588458,
+      "seconds_command": 0.009773124999999716,
+      "load_before": [
+        3.4208984375,
+        2.79345703125,
+        2.43994140625
+      ],
+      "load_after": [
+        3.4208984375,
+        2.79345703125,
+        2.43994140625
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5415,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 206 microsec\nvm_page_bootstrap: 16037 free pages, 12635 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\nkmem_ptr_range_0        : 0xfffffff024112000 - 0xfffffff1dd488000 (6G)\ncompressor              : 0xfffffff1dd488000 - 0xfffffff1e44c2000 (112M)\ngIOKitPageableFixed     : 0xfffffff1e44c2000 - 0xfffffff2444c2000 (1536M)\nmb                      : 0xfffffff2444c2000 - 0xfffffff244502000 (256K)\nipc_kernel_copy_map     : 0xfffffff244502000 - 0xfffffff244d02000 (8M)\nbufferhdr               : 0xfffffff244d02000 - 0xfffffff244d30000 (184K)\nzones                   : 0xfffffff244d30000 - 0xfffffff844d30000 (24G)\nkmem_io                 : 0xfffffff844d30000 - 0xfffffff884d30000 (1024M)\nzone_meta               : 0xfffffff884d30000 - 0xfffffff88ad90000 (96M)\nkmem_data_private_range : 0xfffffff88ad90000 - 0xfffffffa44105000 (6G)\nipc_kernel_map          : 0xfffffffa44105000 - 0xfffffffa46105000 (32M)\nbsd_pageable            : 0xfffffffa46105000 - 0xfffffffa46987000 (8M)\nkmem_data_shared_range  : 0xfffffffa46987000 - 0xfffffffbffcfc000 (6G)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff244d30000:0xfffffff32b395000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff32b395000:0xfffffff37806c000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff37806c000:0xfffffff45e6d1000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff45e6d1000:0xfffffff544d36000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff544d36000:0xfffffff62b39c000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff62b39c000:0xfffffff711a02000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffff711a02000:0xfffffff844d30000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffff884d40000:0xfffffff88ad40000 (96M)\nzone_init: metabits  0xfffffff88ad40000:0xfffffff88ad80000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZPlatformExpert: super start returned 1\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZPlatformExpert: start end\nVZCPU: before ml_cpu_init_completed (cpus=1)\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 76812541) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 76812541), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nKEV listen br=0 lr=0 lfd=3\nKEV add=0\nKEV connect=0 cfd=5\nKEV wait r=1 ident=3 filter=-1 flags=0x1\nKEV accept afd=6\nKEV PASS\n",
+      "expected_substrings": [
+        "KEV PASS"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    },
+    {
+      "name": "ipc-probe",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/usr/libexec/ipc-probe",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.349426625,
+      "seconds_command": 0.009293875000000007,
+      "load_before": [
+        3.4208984375,
+        2.79345703125,
+        2.43994140625
+      ],
+      "load_after": [
+        3.466796875,
+        2.8134765625,
+        2.44873046875
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5499,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 216 microsec\nvm_page_bootstrap: 16036 free pages, 12636 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\nipc_kernel_map          : 0xfffffff015999000 - 0xfffffff017999000 (32M)\nipc_kernel_copy_map     : 0xfffffff017999000 - 0xfffffff018199000 (8M)\ngIOKitPageableFixed     : 0xfffffff018199000 - 0xfffffff078199000 (1536M)\nbufferhdr               : 0xfffffff078199000 - 0xfffffff0781c7000 (184K)\ncompressor              : 0xfffffff0781c7000 - 0xfffffff07f201000 (112M)\nbsd_pageable            : 0xfffffff07f201000 - 0xfffffff07fa83000 (8M)\nkmem_ptr_range_0        : 0xfffffff07fa83000 - 0xfffffff23db21000 (6G)\nkmem_io                 : 0xfffffff23db21000 - 0xfffffff27db21000 (1024M)\nkmem_data_private_range : 0xfffffff27db21000 - 0xfffffff43bbbe000 (6G)\nzones                   : 0xfffffff43bbbe000 - 0xfffffffa3bbbe000 (24G)\nzone_meta               : 0xfffffffa3bbbe000 - 0xfffffffa41c1e000 (96M)\nmb                      : 0xfffffffa41c1e000 - 0xfffffffa41c5e000 (256K)\nkmem_data_shared_range  : 0xfffffffa41c5e000 - 0xfffffffbffcfb000 (6G)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff43bbbe000:0xfffffff522223000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff522223000:0xfffffff56eefa000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff56eefa000:0xfffffff65555f000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff65555f000:0xfffffff73bbc4000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff73bbc4000:0xfffffff82222a000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff82222a000:0xfffffff908890000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffff908890000:0xfffffffa3bbbe000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffffa3bbce000:0xfffffffa41bce000 (96M)\nzone_init: metabits  0xfffffffa41bce000:0xfffffffa41c0e000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nVZPlatformExpert: super start returned 1\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZCPU: before ml_cpu_init_completed (cpus=1)\nVZPlatformExpert: start end\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 77543375) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 77543375), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nIPC sendmsg w=11 recvmsg r=11 data=SENDMSG_OK errno=9\nFORKPTY pid=28 master=5 name=/dev/ttys000 errno=9\nFORKPTY read=68 data=FORKPTY pid=0 master=-1 name=/dev/ttys000 errno=22\nFORKPTY_CHILD\n status=0\nIPC PASS\n",
+      "expected_substrings": [
+        "IPC PASS"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    },
+    {
+      "name": "random-probe",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/usr/libexec/random-probe",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.357627458,
+      "seconds_command": 0.015577041999999874,
+      "load_before": [
+        3.466796875,
+        2.8134765625,
+        2.44873046875
+      ],
+      "load_after": [
+        3.466796875,
+        2.8134765625,
+        2.44873046875
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5364,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 208 microsec\nvm_page_bootstrap: 16038 free pages, 12634 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\ncompressor              : 0xfffffff04a134000 - 0xfffffff05116e000 (112M)\nzones                   : 0xfffffff05116e000 - 0xfffffff65116e000 (24G)\nipc_kernel_map          : 0xfffffff65116e000 - 0xfffffff65316e000 (32M)\nbufferhdr               : 0xfffffff65316e000 - 0xfffffff65319c000 (184K)\nmb                      : 0xfffffff65319c000 - 0xfffffff6531dc000 (256K)\ngIOKitPageableFixed     : 0xfffffff6531dc000 - 0xfffffff6b31dc000 (1536M)\nkmem_data_shared_range  : 0xfffffff6b31dc000 - 0xfffffff85fa9b000 (6G)\nbsd_pageable            : 0xfffffff85fa9b000 - 0xfffffff86031d000 (8M)\nipc_kernel_copy_map     : 0xfffffff86031d000 - 0xfffffff860b1d000 (8M)\nzone_meta               : 0xfffffff860b1d000 - 0xfffffff866b7d000 (96M)\nkmem_ptr_range_0        : 0xfffffff866b7d000 - 0xfffffffa1343d000 (6G)\nkmem_data_private_range : 0xfffffffa1343d000 - 0xfffffffbbfcfc000 (6G)\nkmem_io                 : 0xfffffffbbfcfc000 - 0xfffffffbffcfc000 (1024M)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff05116e000:0xfffffff1377d3000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff1377d3000:0xfffffff1844aa000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff1844aa000:0xfffffff26ab0f000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff26ab0f000:0xfffffff351174000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff351174000:0xfffffff4377da000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff4377da000:0xfffffff51de40000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffff51de40000:0xfffffff65116e000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffff860b2d000:0xfffffff866b2d000 (96M)\nzone_init: metabits  0xfffffff866b2d000:0xfffffff866b6d000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZPlatformExpert: super start returned 1\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZCPU: before ml_cpu_init_completed (cpus=1)\nVZPlatformExpert: start end\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 77593916) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 77593916), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nRANDOM APIs PASS: getentropy, random/urandom, arc4random, bounds, fork and threads\n",
+      "expected_substrings": [
+        "RANDOM APIs PASS"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    },
+    {
+      "name": "shell-commands-test",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/bin/sh /usr/libexec/shell-commands-test.sh",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.3507302919999997,
+      "seconds_command": 0.03784387499999964,
+      "load_before": [
+        3.466796875,
+        2.8134765625,
+        2.44873046875
+      ],
+      "load_after": [
+        3.58935546875,
+        2.849609375,
+        2.46337890625
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5378,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 215 microsec\nvm_page_bootstrap: 16038 free pages, 12634 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\nmb                      : 0xfffffff01e0dc000 - 0xfffffff01e11c000 (256K)\nipc_kernel_copy_map     : 0xfffffff01e11c000 - 0xfffffff01e91c000 (8M)\nbufferhdr               : 0xfffffff01e91c000 - 0xfffffff01e94a000 (184K)\nkmem_data_shared_range  : 0xfffffff01e94a000 - 0xfffffff1d9cd1000 (6G)\nzone_meta               : 0xfffffff1d9cd1000 - 0xfffffff1dfd31000 (96M)\nkmem_data_private_range : 0xfffffff1dfd31000 - 0xfffffff39b0b8000 (6G)\nbsd_pageable            : 0xfffffff39b0b8000 - 0xfffffff39b93a000 (8M)\nkmem_ptr_range_0        : 0xfffffff39b93a000 - 0xfffffff556cc2000 (6G)\ngIOKitPageableFixed     : 0xfffffff556cc2000 - 0xfffffff5b6cc2000 (1536M)\nzones                   : 0xfffffff5b6cc2000 - 0xfffffffbb6cc2000 (24G)\nkmem_io                 : 0xfffffffbb6cc2000 - 0xfffffffbf6cc2000 (1024M)\nipc_kernel_map          : 0xfffffffbf6cc2000 - 0xfffffffbf8cc2000 (32M)\ncompressor              : 0xfffffffbf8cc2000 - 0xfffffffbffcfc000 (112M)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff5b6cc2000:0xfffffff69d327000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff69d327000:0xfffffff6e9ffe000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff6e9ffe000:0xfffffff7d0663000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff7d0663000:0xfffffff8b6cc8000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff8b6cc8000:0xfffffff99d32e000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff99d32e000:0xfffffffa83994000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffffa83994000:0xfffffffbb6cc2000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffff1d9ce1000:0xfffffff1dfce1000 (96M)\nzone_init: metabits  0xfffffff1dfce1000:0xfffffff1dfd21000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZPlatformExpert: super start returned 1\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZCPU: before ml_cpu_init_completed (cpus=1)\nVZPlatformExpert: start end\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 76916708) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 76916708), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nCOMMANDS PASS: 15 standalone utilities, arguments, status, files and pipelines\n",
+      "expected_substrings": [
+        "COMMANDS PASS: 15 standalone utilities"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    },
+    {
+      "name": "session-test",
+      "image": "work/build1/esp.img",
+      "image_sha256": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "command": "/bin/sh /usr/libexec/session-test.sh",
+      "exit_code": 0,
+      "boot_reached_prompt": true,
+      "seconds_to_prompt": 2.352085708,
+      "seconds_command": 0.058741334000000034,
+      "load_before": [
+        3.58935546875,
+        2.849609375,
+        2.46337890625
+      ],
+      "load_after": [
+        3.58935546875,
+        2.849609375,
+        2.46337890625
+      ],
+      "image_sha256_before": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_sha256_after": "d319fca799d0dee15eadcb79e5acaeec2aa9297ab4b332d63aa2866e2821075f",
+      "image_unchanged": true,
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_mutated": true,
+      "serial_bytes": 5360,
+      "stderr": "vzprobe: starting\nvzprobe: started\n",
+      "output": "LOADER: entering XNU kernel\nXNU-EARLY-BOUNDARY-OK\nDarwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC\npmap_startup() init/release time: 221 microsec\nvm_page_bootstrap: 16038 free pages, 12634 wired pages\nVM bootstrap: 73 maps, 128 entries and 16 nodes available\nEnable all vm_debug options with boot-arg vm_debug=1\nMaximum number of VM swap files: 5\nbsd_pageable            : 0xfffffff0471b7000 - 0xfffffff047a39000 (8M)\ngIOKitPageableFixed     : 0xfffffff047a39000 - 0xfffffff0a7a39000 (1536M)\ncompressor              : 0xfffffff0a7a39000 - 0xfffffff0aea73000 (112M)\nipc_kernel_map          : 0xfffffff0aea73000 - 0xfffffff0b0a73000 (32M)\nkmem_io                 : 0xfffffff0b0a73000 - 0xfffffff0f0a73000 (1024M)\nmb                      : 0xfffffff0f0a73000 - 0xfffffff0f0ab3000 (256K)\nkmem_data_shared_range  : 0xfffffff0f0ab3000 - 0xfffffff29e346000 (6G)\nkmem_ptr_range_0        : 0xfffffff29e346000 - 0xfffffff44bbda000 (6G)\nipc_kernel_copy_map     : 0xfffffff44bbda000 - 0xfffffff44c3da000 (8M)\nzone_meta               : 0xfffffff44c3da000 - 0xfffffff45243a000 (96M)\nkmem_data_private_range : 0xfffffff45243a000 - 0xfffffff5ffccd000 (6G)\nbufferhdr               : 0xfffffff5ffccd000 - 0xfffffff5ffcfb000 (184K)\nzones                   : 0xfffffff5ffcfb000 - 0xfffffffbffcfb000 (24G)\nvm: \"vm_compressor_mode\" is 2\nUnable to find vm tag  for btlog\nzone_init: map VM    0xfffffff5ffcfb000:0xfffffff6e6360000 (3686M, 3686M usable)\nzone_init: map RO    0xfffffff6e6360000:0xfffffff733037000 (1228M, 1228M usable)\nzone_init: map GEN0  0xfffffff733037000:0xfffffff81969c000 (3686M, 3686M usable)\nzone_init: map GEN1  0xfffffff81969c000:0xfffffff8ffd01000 (3686M, 3686M usable)\nzone_init: map GEN2  0xfffffff8ffd01000:0xfffffff9e6367000 (3686M, 3686M usable)\nzone_init: map GEN3  0xfffffff9e6367000:0xfffffffacc9cd000 (3686M, 3686M usable)\nzone_init: map DATA  0xfffffffacc9cd000:0xfffffffbffcfb000 (4915M, 4915M usable)\nzone_init: metadata  0xfffffff44c3ea000:0xfffffff4523ea000 (96M)\nzone_init: metabits  0xfffffff4523ea000:0xfffffff45242a000 (256K)\nzone_init: extra     0:0 (0B)\nVM bootstrap done: 71 maps, 104 entries and 12 nodes left\nstandard timeslicing quantum is 10000 us\nstandard background quantum is 2500 us\nOSLog stream configured: stream: 8192 bytes, cache: 2112 bytes\nOSLog stream verification: 0\nLong logs support configured: size: 16384\nFirehose configured: 16 chunks, 8 io pages\nLog queues configured: slot count: 9, per-slot size: 32768, total size: 294912\n[trap_telemetry] trap_telemetry_init\nmig_table_max_displ = 90 mach_kobj_count = 381\ndebug_log_init: Error!! gPanicBase is still not initialized\niBoot version: \niBoot Stage 2 version: \nPE_init_iokit: before InitIOKit\nPE_init_iokit: before ConfigureIOKit\nPE_init_iokit: after ConfigureIOKit\nvm: creating swapout thread\nvm: creating swapfile creation thread\nvm: creating swapfile GC thread\nlockdown_mode: error getting state from nvram\nlockdown_mode: lockdown mode in nvram is off\nStartIOKitMatching: before startIOServiceMatching\nStartIOKitMatching: after startIOServiceMatching ok=1\nstartup: after PE_lockdown_iokit\nstartup: after bcm_wait_for_all_cpus\nstartup: before bsd_init\nCopyright (c) 1982, 1986, 1989, 1991, 1993\n\tThe Regents of the University of California. All rights reserved.\n\nMAC Framework successfully initialized\nusing 326 buffer headers and 326 cluster IO buffer headers\nVZPlatformExpert: start begin\nIOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf\nIOServicePH::systemPowerChange to 0x30\nIOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf\nVZPlatformExpert: super start returned 1\nVZCPU: initCPU(boot=1)\nVZCPU: registered CPU 0 (MPIDR 0x0)\nVZCPU: before ml_cpu_init_completed (cpus=1)\nVZPlatformExpert: start end\nVZCPU: after ml_cpu_init_completed\nVZCPU: after cpusRunning\nVZCPU: after publish gIOAllCPUInitializedKey\nVZCPU: after registerService\nmbinit: done [0 MB total pool size, (0/0) split]\nNew aio workqueue implementation selected\nAdded memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000001000000\nBSD root: md0, major 1, minor 0\nspec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)\nhfs: mounted XNURoot on device b(1, 0)\nstartup: after bsd_init\nvm: initializing swap\nvm: starting swapout thread\nvm: starting swapfile creation thread\nvm: starting swapfile GC thread\nVM Swap Subsystem is ON\nload_init_program: attempting to load /usr/appleinternal/sbin/launchd.development\nload_init_program: attempting to load /sbin/launchd\nload_init_program: /sbin/launchd exec succeeded\ninit: PID 1 ready\nvnode_create_internal: alias vnode (vid = 76930750) is in state of change (start) v_flags = 0x820 v_numoutput = 0\nvnode_create_internal: alias vnode (vid = 76930750), is in state of change (end) v_flags = 0x820 v_numoutput = 0\ninit: HFS RAM root is writable\nrc: startup complete\ninit: start pid=2 status=0\ninit: startup PASS\nSESSION workflow PASS: files, text, scripts, math, accounts and pager",
+      "expected_substrings": [
+        "SESSION workflow PASS"
+      ],
+      "missing_substrings": [],
+      "pass": true
+    }
+  ],
+  "suite_all_pass": true,
+  "passed": 11,
+  "total": 11
+}

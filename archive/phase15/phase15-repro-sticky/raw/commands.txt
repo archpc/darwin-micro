@@ -1,0 +1,84 @@
+# Phase 1.5 deterministic image builder sticky-bit/mode fix — exact key commands
+# Workspace: /Users/sein/Code/phase15-repro-sticky
+# Read-only references: /Users/sein/Code/phase15-repro/{REPORT.md,ref,raw,work}
+# and /Users/sein/.hermes/cache/scratch/phase15/repro; canonical repos untouched.
+
+# 0. Workspace setup: copy reference scripts, then patch determinize.py + build script
+mkdir -p /Users/sein/Code/phase15-repro-sticky/{ref,raw,work}
+cp -p /Users/sein/Code/phase15-repro/ref/* /Users/sein/Code/phase15-repro-sticky/ref/
+# Edits (see raw/determinize-mode-patch.diff, raw/build-script-mode-patch.diff):
+#   ref/determinize.py hfs --modes-from-tree DIR: collect source-tree mode & 0o7777 for
+#     all entries + root, resolve HFS catalog folder/file paths (excluding private HFS+
+#     metadata), require exact path-set equality, patch 16-bit catalog fileMode at
+#     data_off+42 preserving type bits; report changes in JSON.
+#   ref/build-deterministic-full.sh: pass --modes-from-tree "$BASE/root-tree" to determinize.py hfs.
+#   ref/check-mode-equality.py: added verifier comparing tree vs HFS manifest entries incl. modes.
+
+# 1. Inputs baseline: host info, hashes, canonical repo heads/status, fresh mtime-varied tree
+sw_vers; uname -a; sysctl -n machdep.cpu.brand_string; sysctl -n hw.memsize; clang --version; /opt/homebrew/bin/ld.lld --version; python3 --version > raw/host-info.txt
+shasum -a 256 .../vars.bin .../vzprobe .../kernel.development.vzgeneric .../loader.c > raw/input-hashes.txt
+git -C ~/Code/darwin-micro rev-parse HEAD > raw/canonical-darwin-micro-head-before.txt
+git -C ~/Code/darwin-micro status --porcelain > raw/canonical-darwin-micro-status-before.txt
+git -C ~/Code/darwin9-research rev-parse HEAD > raw/canonical-darwin9-research-head-before.txt
+git -C ~/Code/darwin9-research status --porcelain > raw/canonical-darwin9-research-status-before.txt
+rm -rf work/mtime-source-tree
+cp -Rp /Users/sein/.hermes/cache/scratch/phase0/shared/root-tree work/mtime-source-tree
+python3 - <<'PY'  # set every entry mtime = 2001-01-01T00:00:00Z + index*137 s
+...os.utime(p, (978307200 + i*137, ...), follow_symlinks=False)
+PY
+# mtime manifest sha256: 78c45fb6f0875a471c771c2d193ca11152af249843f23a8268dc6fb7c865d423
+shasum -a 256 ref/* > raw/ref-sha256.txt
+
+# 2. Two clean builds + one mtime-varied build (different dirs/times)
+mkdir -p work/build1 work/build2 work/build3-mtime
+/usr/bin/time -p sh ref/build-deterministic-full.sh work/build1 \
+  /Users/sein/.hermes/cache/scratch/phase0/shared/root-tree \
+  /Users/sein/Code/darwin-micro/.worktrees/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric \
+  /Users/sein/Code/darwin-micro/probes/xnu-early/loader.c > raw/build1.log 2> raw/build1.time
+sleep 3
+/usr/bin/time -p sh ref/build-deterministic-full.sh work/build2 <same args> > raw/build2.log 2> raw/build2.time
+/usr/bin/time -p sh ref/build-deterministic-full.sh work/build3-mtime work/mtime-source-tree <same kernel/loader> \
+  > raw/build3-mtime.log 2> raw/build3-mtime.time
+# cmp all artifacts between build1/build2/build3-mtime > raw/byte-comparisons.txt
+
+# 3. Content manifests v1 across all three builds + tree-vs-HFS exact entry/mode comparison
+for b in build1 build2 build3-mtime; do
+  python3 ref/content-manifest.py tree work/$b/root-tree --output raw/manifests/$b/tree.manifest.json > raw/manifests/$b/tree.summary.json
+  python3 ref/content-manifest.py hfs work/$b/root.hfs --output raw/manifests/$b/hfs.manifest.json > raw/manifests/$b/hfs.summary.json
+  python3 ref/content-manifest.py esp work/$b/esp.img --output raw/manifests/$b/esp.manifest.json > raw/manifests/$b/esp.summary.json
+  python3 ref/content-manifest.py file work/$b/kernel.development.vzgeneric --normalize macho --output raw/manifests/$b/kernel.manifest.json > raw/manifests/$b/kernel.summary.json
+  python3 ref/content-manifest.py file work/$b/BOOTAA64.EFI --normalize pe-coff --output raw/manifests/$b/loader.manifest.json > raw/manifests/$b/loader.summary.json
+done
+python3 ... > raw/manifest-equality.json
+for b in build1 build2 build3-mtime; do
+  python3 ref/check-mode-equality.py --tree work/$b/root-tree --hfs work/$b/root.hfs --out raw/tree-vs-hfs-$b.json
+done
+
+# 4. GPT/FAT geometry + payload validation all three builds
+for b in build1 build2 build3-mtime; do
+  python3 ref/determinize.py check-esp work/$b/esp.img > raw/check-esp-$b.txt
+  python3 ref/validate-image.py work/$b/esp.img --efi work/$b/BOOTAA64.EFI \
+    --kernel work/$b/kernel.development.vzgeneric --hfs work/$b/root.hfs > raw/validate-$b.json
+done
+
+# 5. Host fsck/mount checks (build1; all images byte-identical)
+python3 ref/validate-host.py --image work/build1/esp.img --efi work/build1/BOOTAA64.EFI \
+  --kernel work/build1/kernel.development.vzgeneric --hfs work/build1/root.hfs \
+  --tree work/build1/root-tree --out raw/host-validation-build1.json --rawdir raw/host-build1 \
+  > raw/host-validation-build1.stdout.json
+/sbin/fsck_hfs -n work/build1/root.hfs > raw/hfs-fsck-regular-file.log 2>&1 || true
+
+# 6. VZ boot: prompt smoke, guest mode probe, baseline suite + timed boots (fresh image/vars copies)
+python3 ref/run-vz.py --image work/build1/esp.img --name quickboot --outdir raw/vz \
+  --cmd '/bin/ls /usr/libexec' --boot-timeout 15 --cmd-timeout 30 > raw/vz-quickboot.stdout.json
+python3 ref/run-vz.py --image work/build1/esp.img --name modes --outdir raw/vz \
+  --cmd '/bin/ls -ld /tmp /var/tmp' --boot-timeout 15 --cmd-timeout 30 > raw/vz-modes.stdout.json
+python3 ref/run-suite.py --image work/build1/esp.img --outdir raw/vz \
+  --results raw/suite-results.json --timed raw/timed-boots.json > raw/suite-run.log
+
+# 7. Canonical repo after-state
+git -C ~/Code/darwin-micro rev-parse HEAD > raw/canonical-darwin-micro-head-after.txt
+git -C ~/Code/darwin-micro status --porcelain > raw/canonical-darwin-micro-status-after.txt
+git -C ~/Code/darwin9-research rev-parse HEAD > raw/canonical-darwin9-research-head-after.txt
+git -C ~/Code/darwin9-research status --porcelain > raw/canonical-darwin9-research-status-after.txt
+cmp before/after > raw/canonical-repos-untouched.txt

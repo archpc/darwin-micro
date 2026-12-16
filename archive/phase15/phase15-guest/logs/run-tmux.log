@@ -1,0 +1,62 @@
+tmux-base-fg: rc=1 timeout=False dur=0.032 cmd=tmux -L b new -d -s x 'echo hi'
+   out=tmux -L b new -d -s x 'echo hi';echo Z$?\ncan't find terminfo database\nZ1
+tmux-base-fg-env: rc=None timeout=True dur=5.037 cmd=TERMINFO=/usr/share/terminfo tmux -L b new -d -s x 'echo hi'
+   out=
+tmux-base-bg: rc=0 timeout=False dur=0.008 cmd=tmux -L b new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=tmux -L b new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$ !!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-base-bg: rc=0 timeout=False dur=1.046 cmd=sleep 1; tmux -L b ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; tmux -L b ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0
+tmux-fix-fg: rc=None timeout=True dur=6.003 cmd=tmux -L fg new-session -d -s x /bin/sh
+   out=
+tmux-fix-fg-redirboth: rc=None timeout=True dur=6.013 cmd=tmux -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o
+   out=
+tmux-fix-fg-redirin: rc=None timeout=True dur=6.053 cmd=tmux -L fg new-session -d -s x /bin/sh </dev/null
+   out=
+tmux-fix-fg-redirout: rc=None timeout=True dur=6.027 cmd=tmux -L fg new-session -d -s x /bin/sh >/tmp/o 2>&1; cat /tmp/o
+   out=
+tmux-fix-bg-noredir: rc=0 timeout=False dur=0.022 cmd=tmux -L bg new-session -d -s x /bin/sh & echo BG$!
+   out=tmux -L bg new-session -d -s x /bin/sh & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-fix-bg-noredir: rc=0 timeout=False dur=1.051 cmd=sleep 1; tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0
+tmux-fix-bg-workaround: rc=0 timeout=False dur=0.021 cmd=tmux -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=tmux -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$ !!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-fix-bg-workaround: rc=0 timeout=False dur=1.051 cmd=sleep 1; tmux -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; tmux -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0
+tmux-fix-bg-workaround: rc=0 timeout=False dur=0.021 cmd=tmux -L t send-keys -t x 'echo P_$TERM >/tmp/p' Enter </dev/null >/tmp/s 2>&1
+   out=tmux -L t send-keys -t x 'echo P_$TERM >/tmp/p' Enter </dev/null >/tmp/s   2>&1;echo Z$?\nZ0
+tmux-fix-bg-workaround: rc=0 timeout=False dur=1.027 cmd=sleep 1; cat /tmp/p
+   out=sleep 1; cat /tmp/p;echo Z$?\nP_tmux-256color\nZ0
+tmux-fix-term-dumb: rc=None timeout=True dur=6.026 cmd=TERM=dumb tmux -L d new-session -d -s x /bin/sh
+   out=
+tmux-fix-term-vt100: rc=None timeout=True dur=6.023 cmd=TERM=vt100 tmux -L v new-session -d -s x /bin/sh
+   out=
+tmux-fix-term-xterm: rc=None timeout=True dur=6.023 cmd=TERM=xterm-256color tmux -L x new-session -d -s x /bin/sh
+   out=
+tmux-fix-term-tmux: rc=None timeout=True dur=6.020 cmd=TERM=tmux-256color tmux -L m new-session -d -s x /bin/sh
+   out=
+tmux-fix-serial-fg: rc=None timeout=True dur=6.029 cmd=tmux -L fg new-session -d -s x /bin/sh
+   out=
+tmux-fix-serial-fg-redirboth: rc=None timeout=True dur=6.073 cmd=tmux -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o
+   out=
+tmux-kq-fg: rc=127 timeout=False dur=0.021 cmd=tmux-src -L fg new-session -d -s x /bin/sh
+   out=tmux-src -L fg new-session -d -s x /bin/sh;echo Z$?\nzsh: command not found: tmux-src\nZ127
+tmux-kq-fg-redirboth: rc=0 timeout=False dur=0.013 cmd=tmux-src -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o
+   out=tmux-src -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat  //tmp/o;echo Z$?\nzsh: command not found: tmux-src\nZ0
+tmux-kq-bg: rc=0 timeout=False dur=0.021 cmd=tmux-src -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=tmux-src -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo   BG$!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-kq-bg: rc=0 timeout=False dur=1.035 cmd=sleep 1; tmux-src -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=\n[1]  + exit 127   tmux-src -L t new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1\ndarwin# sleep 1; tmux-src -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nzsh: command not found: tmux-src\nZ0
+tmux-kq-pty: rc=0 timeout=False dur=2.107 cmd=/usr/libexec/tmux-pty-test
+   out=/usr/libexec/tmux-pty-test;echo Z$?\nTPTY pty=/dev/ttys000 pid=28\nTPTY out[261]=[>c[>q[?2026$p]7501;?\]10;?\]11;?\\nTPTY out[191]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*"localhost" 00:00 01-Jan-70\nTPTY out[118]=\nTPTY out[191]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*"localhost" 00:00 01-Jan-70\nTPTY out[26]=PTY_OK\n\nTPTY ok=1 status=0\nZ0
+tmux-select-fg: rc=127 timeout=False dur=0.022 cmd=tmux-select -L fg new-session -d -s x /bin/sh
+   out=tmux-select -L fg new-session -d -s x /bin/sh;echo Z$?\nzsh: command not found: tmux-select\nZ127
+tmux-select-fg-redirboth: rc=0 timeout=False dur=0.029 cmd=tmux-select -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o
+   out=tmux-select -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; c aat /tmp/o;echo Z$?\nzsh: command not found: tmux-select\nZ0
+tmux-select-bg: rc=0 timeout=False dur=0.022 cmd=tmux-select -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=tmux-select -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & e ccho BG$!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-select-bg: rc=0 timeout=False dur=1.035 cmd=sleep 1; tmux-select -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=\n[1]  + exit 127   tmux-select -L t new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1\ndarwin# sleep 1; tmux-select -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$ ?\nzsh: command not found: tmux-select\nZ0
+pty-probe: rc=0 timeout=False dur=0.023 cmd=/usr/libexec/pty-probe
+   out=/usr/libexec/pty-probe;echo Z$?\nPTY_DEVICE /dev/ttys000\nPTY_OUTPUT PTY_CHILD_OK\nPTY PASS\nZ0
+env-check: rc=0 timeout=False dur=0.030 cmd=echo TERM=$TERM; ls -l /dev/console /dev/tty; stty -a
+   out=echo TERM=$TERM; ls -l /dev/console /dev/tty; stty -a;echo Z$?\nTERM=vt100\ncrw--w--w-  1 root  wheel          0 Jan  1 00:00 /dev/console\ncrw-rw-rw-  1 root  wheel  0x2000000 Jan  1 00:00 /dev/tty\nspeed 9600 baud; 24 rows; 80 columns;\nlflags: icanon isig iexten echo echoe -echok echoke -echonl echoctl\n	-echoprt -altwerase -noflsh -tostop -flusho pendin -nokerninfo\n	-extproc\niflags: -istrip icrnl -inlcr -igncr ixon -ixoff ixany imaxbel -iutf8\n	-ignbrk brkint -inpck -ignpar -parmrk\noflags

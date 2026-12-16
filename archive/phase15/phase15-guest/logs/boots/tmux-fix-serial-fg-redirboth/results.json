@@ -1,0 +1,19 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/tmux-fix-serial-fg-redirboth/image.img",
+  "boot_ok": true,
+  "boot_time": 2.3531975419999895,
+  "chunks": 2,
+  "bytes": 84,
+  "results": [
+    {
+      "cmd": "tmux -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o",
+      "rc": null,
+      "dur": 6.072977499999993,
+      "timeout": true,
+      "raw_b64": "",
+      "out": "",
+      "chunks": 2
+    }
+  ],
+  "vars_sha256": "007089f5b986a88f9fc54d4eef9442b632a40dc22c768fdcd0368529f1c18803"
+}

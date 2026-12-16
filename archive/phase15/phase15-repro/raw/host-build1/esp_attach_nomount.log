@@ -1,0 +1,5 @@
+$ hdiutil attach -nobrowse -readonly -nomount -imagekey diskimage-class=CRawDiskImage /Users/sein/Code/phase15-repro/work/build1/esp.img
+[rc=0]
+/dev/disk9          	GUID_partition_scheme          	
+/dev/disk9s1        	EFI                            	
+hdiutil: WARNING: 'hdiutil attach -nobrowse -readonly -nomount ...' is deprecated. Please use 'diskutil image attach --mountOptions nobrowse --readOnly --noMount ...' instead.

@@ -1,0 +1,73 @@
+{
+  "image": "/Users/sein/Code/phase15-tmux/work/boots/workflow38-16/image.img",
+  "boot_ok": true,
+  "boot_time": 2.333815542,
+  "chunks": 12,
+  "bytes": 516,
+  "results": [
+    {
+      "cmd": "tmux -L w new-session -d -s x '/bin/sh -c \"echo HELLO; sleep 60\"'",
+      "rc": 0,
+      "dur": 0.035955707999999476,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIHcgbmV3LXNlc3Npb24gLWQgLXMgeCAnL2Jpbi9zaCAtYyAiZWNobyBIRUxMTzsgc2xlZXAgNjAiJztlY2hvIFogDRtbSyQNJD8bWz8yMDA0bA0NDQpaMA0=",
+      "out": "tmux -L w new-session -d -s x '/bin/sh -c \"echo HELLO; sleep 60\"';echo Z $$?\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "tmux -L w ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": 0,
+      "dur": 0.020673207999999832,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIHcgbHMgPC9kZXYvbnVsbCA+L3RtcC9sIDI+JjE7IGNhdCAvdG1wL2w7ZWNobyBaJD8bWz8yMDA0bA0NDQp4OiAxIHdpbmRvd3MgKGNyZWF0ZWQgPykNDQpaMA0=",
+      "out": "tmux -L w ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "tmux -L w split-window -d -t x /bin/sh </dev/null >/tmp/s 2>&1; cat /tmp/s",
+      "rc": 0,
+      "dur": 0.01975841700000025,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIHcgc3BsaXQtd2luZG93IC1kIC10IHggL2Jpbi9zaCA8L2Rldi9udWxsID4vdG1wL3MgMj4mMTsgY2F0IC90bXAgDRtbSy8NL3M7ZWNobyBaJD8bWz8yMDA0bA0NDQpaMA0=",
+      "out": "tmux -L w split-window -d -t x /bin/sh </dev/null >/tmp/s 2>&1; cat /tmp //s;echo Z$?\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "tmux -L w list-panes -t x -F '#{pane_id}' </dev/null >/tmp/p 2>&1; cat /tmp/p",
+      "rc": 0,
+      "dur": 0.014371708000000538,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIHcgbGlzdC1wYW5lcyAtdCB4IC1GICcje3BhbmVfaWR9JyA8L2Rldi9udWxsID4vdG1wL3AgMj4mMTsgY2F0IC8gDRtbS3QNdG1wL3A7ZWNobyBaJD8bWz8yMDA0bA0NDQolMA0NCiUxDQ0KWjAN",
+      "out": "tmux -L w list-panes -t x -F '#{pane_id}' </dev/null >/tmp/p 2>&1; cat / ttmp/p;echo Z$?\n%0\n%1\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sleep 1; tmux -L w capture-pane -p -t x.0 </dev/null >/tmp/c 2>&1; cat /tmp/c",
+      "rc": 0,
+      "dur": 1.0287520420000007,
+      "timeout": false,
+      "raw_b64": "cwhzbGVlcCAxOyB0bXV4IC1MIHcgY2FwdHVyZS1wYW5lIC1wIC10IHguMCA8L2Rldi9udWxsID4vdG1wL2MgMj4mMTsgY2F0IC8gDRtbS3QNdG1wL2M7ZWNobyBaJD8bWz8yMDA0bA0NDQpIRUxMTw0NCg0NCg0NCg0NCg0NCg0NCg0NCg0NCg0NCg0NCg0NCg0NClowDQ==",
+      "out": "sleep 1; tmux -L w capture-pane -p -t x.0 </dev/null >/tmp/c 2>&1; cat / ttmp/c;echo Z$?\nHELLO\n\n\n\n\n\n\n\n\n\n\n\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "tmux -L w kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k",
+      "rc": 0,
+      "dur": 0.025252332999999183,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIHcga2lsbC1zZXJ2ZXIgPC9kZXYvbnVsbCA+L3RtcC9rIDI+JjE7IGNhdCAvdG1wL2s7ZWNobyBaJD8bWz8yMDA0bA0NDQpaMA0=",
+      "out": "tmux -L w kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$?\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "tmux -L w ls </dev/null >/tmp/e 2>&1; cat /tmp/e",
+      "rc": 0,
+      "dur": 0.01618575,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIHcgbHMgPC9kZXYvbnVsbCA+L3RtcC9lIDI+JjE7IGNhdCAvdG1wL2U7ZWNobyBaJD8bWz8yMDA0bA0NDQpubyBzZXJ2ZXIgcnVubmluZyBvbiAvdG1wL3RtdXgtMC93DQ0KWjAN",
+      "out": "tmux -L w ls </dev/null >/tmp/e 2>&1; cat /tmp/e;echo Z$?\nno server running on /tmp/tmux-0/w\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

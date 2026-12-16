@@ -1,0 +1,46 @@
+{
+  "image": "work/boots/tmux-kq-workflow/image.img",
+  "boot_ok": true,
+  "boot_time": 2.348124917,
+  "chunks": 7,
+  "bytes": 343,
+  "results": [
+    {
+      "cmd": "/opt/homebrew/bin/tmux-src -L w new-session -d -s x /bin/sh",
+      "rc": 0,
+      "dur": 0.03217829199999933,
+      "timeout": false,
+      "raw_b64": "Lwgvb3B0L2hvbWVicmV3L2Jpbi90bXV4LXNyYyAtTCB3IG5ldy1zZXNzaW9uIC1kIC1zIHggL2Jpbi9zaDtlY2hvIFokPxtbPzIwMDRsDQ0NClowDQ==",
+      "out": "/opt/homebrew/bin/tmux-src -L w new-session -d -s x /bin/sh;echo Z$?\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "/opt/homebrew/bin/tmux-src -L w send-keys -t x 'echo P_$TERM >/tmp/p' Enter </dev/null >/tmp/s 2>&1",
+      "rc": 0,
+      "dur": 0.011300834000000037,
+      "timeout": false,
+      "raw_b64": "Lwgvb3B0L2hvbWVicmV3L2Jpbi90bXV4LXNyYyAtTCB3IHNlbmQta2V5cyAtdCB4ICdlY2hvIFBfJFRFUk0gPi90bXAvcCcgRW4gDRtbS3QNdGVyIDwvZGV2L251bGwgPi90bXAvcyAyPiYxO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWjAN",
+      "out": "/opt/homebrew/bin/tmux-src -L w send-keys -t x 'echo P_$TERM >/tmp/p' En tter </dev/null >/tmp/s 2>&1;echo Z$?\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sleep 1; cat /tmp/p; /opt/homebrew/bin/tmux-src -L w ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": 0,
+      "dur": 1.0416838339999988,
+      "timeout": false,
+      "raw_b64": "cwhzbGVlcCAxOyBjYXQgL3RtcC9wOyAvb3B0L2hvbWVicmV3L2Jpbi90bXV4LXNyYyAtTCB3IGxzIDwvZGV2L251bGwgPi90bXAgDRtbSy8NL2wgMj4mMTsgY2F0IC90bXAvbDtlY2hvIFokPxtbPzIwMDRsDQ0NClBfdG11eC0yNTZjb2xvcg0NCng6IDEgd2luZG93cyAoY3JlYXRlZCA/KQ0NClowDQ==",
+      "out": "sleep 1; cat /tmp/p; /opt/homebrew/bin/tmux-src -L w ls </dev/null >/tmp //l 2>&1; cat /tmp/l;echo Z$?\nP_tmux-256color\nx: 1 windows (created ?)\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "/opt/homebrew/bin/tmux-src -L w kill-server; echo KS$?",
+      "rc": 0,
+      "dur": 0.012341417000000021,
+      "timeout": false,
+      "raw_b64": "Lwgvb3B0L2hvbWVicmV3L2Jpbi90bXV4LXNyYyAtTCB3IGtpbGwtc2VydmVyOyBlY2hvIEtTJD87ZWNobyBaJD8bWz8yMDA0bA0NDQpLUzANDQpaMA0=",
+      "out": "/opt/homebrew/bin/tmux-src -L w kill-server; echo KS$?;echo Z$?\nKS0\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

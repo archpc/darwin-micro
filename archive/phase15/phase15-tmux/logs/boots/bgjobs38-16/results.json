@@ -1,0 +1,64 @@
+{
+  "image": "/Users/sein/Code/phase15-tmux/work/boots/bgjobs38-16/image.img",
+  "boot_ok": true,
+  "boot_time": 2.3325415,
+  "chunks": 9,
+  "bytes": 373,
+  "results": [
+    {
+      "cmd": "tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!",
+      "rc": 0,
+      "dur": 0.014101415999999922,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGJnIG5ldy1zZXNzaW9uIC1kIC1zIHggL2Jpbi9zaCA8L2Rldi9udWxsID4vdG1wL28gMj4mMSAmIGVjaG8gQkcgDRtbSyQNJCE7ZWNobyBaJD8bWz8yMDA0bA0NDQpbMV0gMjcNDQpCRzI3DQ0KWjAN",
+      "out": "tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG $$!;echo Z$?\n[1] 27\nBG27\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sleep 1; jobs -l",
+      "rc": 0,
+      "dur": 1.0318100000000001,
+      "timeout": false,
+      "raw_b64": "cwhzbGVlcCAxOyBqb2JzIC1sO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWzFdICArIGRvbmUgICAgICAgdG11eCAtTCBiZyBuZXctc2Vzc2lvbiAtZCAtcyB4IC9iaW4vc2ggPCAvZGV2L251bGwgPiAvdG1wL28gMj4mMQ0NClowDQ==",
+      "out": "sleep 1; jobs -l;echo Z$?\n[1]  + done       tmux -L bg new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": 0,
+      "dur": 0.029972208000000222,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGJnIGxzIDwvZGV2L251bGwgPi90bXAvbCAyPiYxOyBjYXQgL3RtcC9sO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KeDogMSB3aW5kb3dzIChjcmVhdGVkID8pDQ0KWjAN",
+      "out": "tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "tmux -L bg new-window -d -t x '/bin/sh -c \"sleep 1; echo BGOK >/tmp/bg\"' </dev/null >/tmp/n 2>&1",
+      "rc": 0,
+      "dur": 0.011477958000000399,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGJnIG5ldy13aW5kb3cgLWQgLXQgeCAnL2Jpbi9zaCAtYyAic2xlZXAgMTsgZWNobyBCR09LID4vdG1wL2JnIicgDRtbSyANIDwvZGV2L251bGwgPi90bXAvbiAyPiYxO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWjAN",
+      "out": "tmux -L bg new-window -d -t x '/bin/sh -c \"sleep 1; echo BGOK >/tmp/bg\"'   </dev/null >/tmp/n 2>&1;echo Z$?\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sleep 2; cat /tmp/bg",
+      "rc": 0,
+      "dur": 2.0217553750000006,
+      "timeout": false,
+      "raw_b64": "cwhzbGVlcCAyOyBjYXQgL3RtcC9iZztlY2hvIFokPxtbPzIwMDRsDQ0NCkJHT0sNDQpaMA0=",
+      "out": "sleep 2; cat /tmp/bg;echo Z$?\nBGOK\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "tmux -L bg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k",
+      "rc": 0,
+      "dur": 0.023978041999999533,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGJnIGtpbGwtc2VydmVyIDwvZGV2L251bGwgPi90bXAvayAyPiYxOyBjYXQgL3RtcC9rO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWjAN",
+      "out": "tmux -L bg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$?\nZ0",
+      "chunks": 2
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

@@ -1,0 +1,5 @@
+ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3  work/gate/expected-stream.bin
+c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6  work/candidate-image/darwin-mu-vz.img
+3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387  work/candidate-image/root32.hfs
+111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a  work/candidate-extract/EFI/BOOT/KERNEL.MACHO
+111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a  darwin-mu/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric

@@ -1,0 +1,112 @@
+conflicts: 10 shift/reduce
+/Users/sein/Code/phase15-guest/darwin-mu/text_cmds/tail/tail.c:141:4: warning: passing 'off_t *' (aka 'long long *') to parameter of type 'uint64_t *' (aka 'unsigned long long *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  141 |                         ARG(512, FBYTES, RBYTES);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/Users/sein/Code/phase15-guest/darwin-mu/text_cmds/tail/tail.c:112:28: note: expanded from macro 'ARG'
+  112 |         if (expand_number(optarg, &off))                                \
+      |                                   ^~~~
+/Users/sein/Code/phase15-guest/darwin-mu/libutil/libutil.h:61:47: note: passing argument to parameter '_num' here
+   61 | int     expand_number(const char *_buf, uint64_t *_num);
+      |                                                   ^
+/Users/sein/Code/phase15-guest/darwin-mu/text_cmds/tail/tail.c:144:4: warning: passing 'off_t *' (aka 'long long *') to parameter of type 'uint64_t *' (aka 'unsigned long long *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  144 |                         ARG(1, FBYTES, RBYTES);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~
+/Users/sein/Code/phase15-guest/darwin-mu/text_cmds/tail/tail.c:112:28: note: expanded from macro 'ARG'
+  112 |         if (expand_number(optarg, &off))                                \
+      |                                   ^~~~
+/Users/sein/Code/phase15-guest/darwin-mu/libutil/libutil.h:61:47: note: passing argument to parameter '_num' here
+   61 | int     expand_number(const char *_buf, uint64_t *_num);
+      |                                                   ^
+/Users/sein/Code/phase15-guest/darwin-mu/text_cmds/tail/tail.c:150:4: warning: passing 'off_t *' (aka 'long long *') to parameter of type 'uint64_t *' (aka 'unsigned long long *') converts between pointers to integer types with different sign [-Wpointer-sign]
+  150 |                         ARG(1, FLINES, RLINES);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~
+/Users/sein/Code/phase15-guest/darwin-mu/text_cmds/tail/tail.c:112:28: note: expanded from macro 'ARG'
+  112 |         if (expand_number(optarg, &off))                                \
+      |                                   ^~~~
+/Users/sein/Code/phase15-guest/darwin-mu/libutil/libutil.h:61:47: note: passing argument to parameter '_num' here
+   61 | int     expand_number(const char *_buf, uint64_t *_num);
+      |                                                   ^
+3 warnings generated.
+/Users/sein/Code/phase15-guest/darwin-mu/adv_cmds/stty/print.c:187:17: warning: adding 'int' to a string does not append to the string [-Wstring-plus-int]
+  187 |         bput("-parenb" + on(PARENB));
+      |              ~~~~~~~~~~^~~~~~~~~~~~
+/Users/sein/Code/phase15-guest/darwin-mu/adv_cmds/stty/print.c:187:17: note: use array indexing to silence this warning
+  187 |         bput("-parenb" + on(PARENB));
+      |                        ^           
+      |              &         [           ]
+1 warning generated.
+In file included from /Users/sein/Code/phase15-guest/darwin-mu/openlibm/src/e_pow.c:61:
+/Users/sein/Code/phase15-guest/darwin-mu/openlibm/include/openlibm_math.h:82:9: warning: 'INFINITY' macro redefined [-Wmacro-redefined]
+   82 | #define INFINITY        __builtin_inff()
+      |         ^
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_infinity_nan.h:17:9: note: previous definition is here
+   17 | #define INFINITY (__builtin_inff())
+      |         ^
+In file included from /Users/sein/Code/phase15-guest/darwin-mu/openlibm/src/e_pow.c:61:
+/Users/sein/Code/phase15-guest/darwin-mu/openlibm/include/openlibm_math.h:83:9: warning: 'NAN' macro redefined [-Wmacro-redefined]
+   83 | #define NAN             __builtin_nanf("")
+      |         ^
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_infinity_nan.h:18:9: note: previous definition is here
+   18 | #define NAN (__builtin_nanf(""))
+      |         ^
+2 warnings generated.
+In file included from /Users/sein/Code/phase15-guest/darwin-mu/openlibm/src/e_log10.c:26:
+/Users/sein/Code/phase15-guest/darwin-mu/openlibm/include/openlibm_math.h:82:9: warning: 'INFINITY' macro redefined [-Wmacro-redefined]
+   82 | #define INFINITY        __builtin_inff()
+      |         ^
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_infinity_nan.h:17:9: note: previous definition is here
+   17 | #define INFINITY (__builtin_inff())
+      |         ^
+In file included from /Users/sein/Code/phase15-guest/darwin-mu/openlibm/src/e_log10.c:26:
+/Users/sein/Code/phase15-guest/darwin-mu/openlibm/include/openlibm_math.h:83:9: warning: 'NAN' macro redefined [-Wmacro-redefined]
+   83 | #define NAN             __builtin_nanf("")
+      |         ^
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_infinity_nan.h:18:9: note: previous definition is here
+   18 | #define NAN (__builtin_nanf(""))
+      |         ^
+2 warnings generated.
+In file included from /Users/sein/Code/phase15-guest/darwin-mu/openlibm/src/s_exp2.c:31:
+/Users/sein/Code/phase15-guest/darwin-mu/openlibm/include/openlibm_math.h:82:9: warning: 'INFINITY' macro redefined [-Wmacro-redefined]
+   82 | #define INFINITY        __builtin_inff()
+      |         ^
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_infinity_nan.h:17:9: note: previous definition is here
+   17 | #define INFINITY (__builtin_inff())
+      |         ^
+In file included from /Users/sein/Code/phase15-guest/darwin-mu/openlibm/src/s_exp2.c:31:
+/Users/sein/Code/phase15-guest/darwin-mu/openlibm/include/openlibm_math.h:83:9: warning: 'NAN' macro redefined [-Wmacro-redefined]
+   83 | #define NAN             __builtin_nanf("")
+      |         ^
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_infinity_nan.h:18:9: note: previous definition is here
+   18 | #define NAN (__builtin_nanf(""))
+      |         ^
+2 warnings generated.
+In file included from /Users/sein/Code/phase15-guest/darwin-mu/openlibm/src/e_log.c:69:
+/Users/sein/Code/phase15-guest/darwin-mu/openlibm/include/openlibm_math.h:82:9: warning: 'INFINITY' macro redefined [-Wmacro-redefined]
+   82 | #define INFINITY        __builtin_inff()
+      |         ^
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_infinity_nan.h:17:9: note: previous definition is here
+   17 | #define INFINITY (__builtin_inff())
+      |         ^
+In file included from /Users/sein/Code/phase15-guest/darwin-mu/openlibm/src/e_log.c:69:
+/Users/sein/Code/phase15-guest/darwin-mu/openlibm/include/openlibm_math.h:83:9: warning: 'NAN' macro redefined [-Wmacro-redefined]
+   83 | #define NAN             __builtin_nanf("")
+      |         ^
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_infinity_nan.h:18:9: note: previous definition is here
+   18 | #define NAN (__builtin_nanf(""))
+      |         ^
+2 warnings generated.
+In file included from /Users/sein/Code/phase15-guest/darwin-mu/openlibm/src/s_scalbn.c:23:
+/Users/sein/Code/phase15-guest/darwin-mu/openlibm/include/openlibm_math.h:82:9: warning: 'INFINITY' macro redefined [-Wmacro-redefined]
+   82 | #define INFINITY        __builtin_inff()
+      |         ^
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_infinity_nan.h:17:9: note: previous definition is here
+   17 | #define INFINITY (__builtin_inff())
+      |         ^
+In file included from /Users/sein/Code/phase15-guest/darwin-mu/openlibm/src/s_scalbn.c:23:
+/Users/sein/Code/phase15-guest/darwin-mu/openlibm/include/openlibm_math.h:83:9: warning: 'NAN' macro redefined [-Wmacro-redefined]
+   83 | #define NAN             __builtin_nanf("")
+      |         ^
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_infinity_nan.h:18:9: note: previous definition is here
+   18 | #define NAN (__builtin_nanf(""))
+      |         ^
+2 warnings generated.

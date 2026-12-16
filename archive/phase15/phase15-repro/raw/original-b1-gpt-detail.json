@@ -1,0 +1,56 @@
+{
+  "phase0-build1": {
+    "backup": {
+      "disk_guid": "2c9f09e715d4ba46b5b0b251dcd63c40",
+      "entries_crc_calc": 3770168951,
+      "entries_crc_stored": 3770168951,
+      "entries_lba": 124967,
+      "header_crc_calc": 2952647079,
+      "header_crc_stored": 2952647079,
+      "last_lba": 124959,
+      "start_lba": 40,
+      "type_guid": "a2a0d0ebe5b9334487c068b6b72699c7",
+      "unique_guid": "5250b000246325409e7843d7d922fc9f"
+    },
+    "entries_arrays_equal": false,
+    "primary": {
+      "disk_guid": "2c9f09e715d4ba46b5b0b251dcd63c40",
+      "entries_crc_calc": 1617960621,
+      "entries_crc_stored": 1617960621,
+      "entries_lba": 2,
+      "header_crc_calc": 2744414906,
+      "header_crc_stored": 2744414906,
+      "last_lba": 124959,
+      "start_lba": 40,
+      "type_guid": "28732ac11ff8d211ba4b00a0c93ec93b",
+      "unique_guid": "5250b000246325409e7843d7d922fc9f"
+    }
+  },
+  "phase0-build2": {
+    "backup": {
+      "disk_guid": "1d13e4efaf6f1d4baaff51e9213e8e3a",
+      "entries_crc_calc": 3540820303,
+      "entries_crc_stored": 3540820303,
+      "entries_lba": 124967,
+      "header_crc_calc": 1138321584,
+      "header_crc_stored": 1138321584,
+      "last_lba": 124959,
+      "start_lba": 40,
+      "type_guid": "a2a0d0ebe5b9334487c068b6b72699c7",
+      "unique_guid": "7183c549c9dca645bc0f1911a3141d4b"
+    },
+    "entries_arrays_equal": false,
+    "primary": {
+      "disk_guid": "1d13e4efaf6f1d4baaff51e9213e8e3a",
+      "entries_crc_calc": 1405389205,
+      "entries_crc_stored": 1405389205,
+      "entries_lba": 2,
+      "header_crc_calc": 1336986541,
+      "header_crc_stored": 1336986541,
+      "last_lba": 124959,
+      "start_lba": 40,
+      "type_guid": "28732ac11ff8d211ba4b00a0c93ec93b",
+      "unique_guid": "7183c549c9dca645bc0f1911a3141d4b"
+    }
+  }
+}

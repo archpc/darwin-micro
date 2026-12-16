@@ -1,0 +1,46 @@
+{
+  "tag": "tmux-fix-fg-recover",
+  "first": {
+    "cmd": "tmux -L fg new-session -d -s x /bin/sh",
+    "rc": null,
+    "dur": 5.073403167,
+    "timeout": true,
+    "raw_b64": "",
+    "out": "",
+    "chunks": 1
+  },
+  "after_ctrlc_raw": "",
+  "after_ctrlc_text": "",
+  "probe": {
+    "cmd": "tmux -L fg ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+    "rc": null,
+    "dur": 6.026656459,
+    "timeout": true,
+    "raw_b64": "",
+    "out": "",
+    "chunks": 1
+  }
+}
+{
+  "tag": "tmux-select-fg-recover",
+  "first": {
+    "cmd": "/opt/homebrew/bin/tmux-select -L fg new-session -d -s x /bin/sh",
+    "rc": null,
+    "dur": 5.040542374999998,
+    "timeout": true,
+    "raw_b64": "",
+    "out": "",
+    "chunks": 2
+  },
+  "after_ctrlc_raw": "",
+  "after_ctrlc_text": "",
+  "probe": {
+    "cmd": "/opt/homebrew/bin/tmux-select -L fg ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+    "rc": null,
+    "dur": 6.028921665999999,
+    "timeout": true,
+    "raw_b64": "",
+    "out": "",
+    "chunks": 2
+  }
+}

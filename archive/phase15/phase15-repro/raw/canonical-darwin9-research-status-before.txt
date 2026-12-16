@@ -1,0 +1,4 @@
+?? .DS_Store
+?? .gitignore
+?? wave2/.DS_Store
+?? wave3/.DS_Store

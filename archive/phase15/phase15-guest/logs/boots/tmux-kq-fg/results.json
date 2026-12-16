@@ -1,0 +1,19 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/tmux-kq-fg/image.img",
+  "boot_ok": true,
+  "boot_time": 2.354704541,
+  "chunks": 2,
+  "bytes": 70,
+  "results": [
+    {
+      "cmd": "/opt/homebrew/bin/tmux-src -L fg new-session -d -s x /bin/sh",
+      "rc": 0,
+      "dur": 0.04673666699999979,
+      "timeout": false,
+      "raw_b64": "Lwgvb3B0L2hvbWVicmV3L2Jpbi90bXV4LXNyYyAtTCBmZyBuZXctc2Vzc2lvbiAtZCAtcyB4IC9iaW4vc2g7ZWNobyBaJD8bWz8yMDA0bA0NDQpaMA0=",
+      "out": "/opt/homebrew/bin/tmux-src -L fg new-session -d -s x /bin/sh;echo Z$?\nZ0",
+      "chunks": 2
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

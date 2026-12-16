@@ -1,0 +1,18 @@
+tmux-kq-fg: rc=0 timeout=False dur=0.047 cmd=/opt/homebrew/bin/tmux-src -L fg new-session -d -s x /bin/sh
+   out=/opt/homebrew/bin/tmux-src -L fg new-session -d -s x /bin/sh;echo Z$?\nZ0
+tmux-kq-fg-redirboth: rc=0 timeout=False dur=0.040 cmd=/opt/homebrew/bin/tmux-src -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o
+   out=/opt/homebrew/bin/tmux-src -L fg new-session -d -s x /bin/sh </dev/null  >>/tmp/o 2>&1; cat /tmp/o;echo Z$?\nZ0
+tmux-kq-bg: rc=0 timeout=False dur=0.023 cmd=/opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=/opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh </dev/null > //tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-kq-bg: rc=0 timeout=False dur=1.051 cmd=sleep 1; /opt/homebrew/bin/tmux-src -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; /opt/homebrew/bin/tmux-src -L t ls </dev/null >/tmp/l 2>&1; cat   /tmp/l;echo Z$?\n[1]  + done       /opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh < /dev/null >  2>\nx: 1 windows (created ?)\nZ0
+tmux-kq-pty: rc=0 timeout=False dur=2.109 cmd=/usr/libexec/tmux-pty-test
+   out=/usr/libexec/tmux-pty-test;echo Z$?\nTPTY pty=/dev/ttys000 pid=28\nTPTY out[261]=[>c[>q[?2026$p]7501;?\]10;?\]11;?\\nTPTY out[191]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*"localhost" 00:00 01-Jan-70\nTPTY out[118]=\nTPTY out[191]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*"localhost" 00:00 01-Jan-70\nTPTY out[26]=PTY_OK\n\nTPTY ok=1 status=0\nZ0
+tmux-select-fg: rc=None timeout=True dur=6.009 cmd=/opt/homebrew/bin/tmux-select -L fg new-session -d -s x /bin/sh
+   out=
+tmux-select-fg-redirboth: rc=None timeout=True dur=6.029 cmd=/opt/homebrew/bin/tmux-select -L fg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1; cat /tmp/o
+   out=
+tmux-select-bg: rc=0 timeout=False dur=0.008 cmd=/opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=/opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh </dev/nul ll >/tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-select-bg: rc=0 timeout=False dur=1.051 cmd=sleep 1; /opt/homebrew/bin/tmux-select -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; /opt/homebrew/bin/tmux-select -L t ls </dev/null >/tmp/l 2>&1;  ccat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0

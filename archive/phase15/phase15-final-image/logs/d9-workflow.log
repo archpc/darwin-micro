@@ -1,0 +1,225 @@
+{
+  "image": "/Users/sein/Code/darwin-micro/build/darwin-mu-vz.img",
+  "image_sha256": "89b8c7e428124f176c3b86d3b053cab4d33a5574d78f6ed228efdb4a9e4a41c8",
+  "boot_to_prompt_s": 2.3392687079999996,
+  "boot_prompt_ok": true,
+  "rc": 0,
+  "timeout": false,
+  "dur": 2.1767087089999997,
+  "raw_hex_len": 30400,
+  "post_probes": [
+    {
+      "name": "status_after",
+      "rc": 0,
+      "out": "/usr/libexec/d9 --root /tmp/d9store --json status; echo Z$?\n{\"type\":\"status\",\"initialized\":\"true\",\"events\":\"13\",\"next_seq\":\"14\",\"last_hash\":\"a2c547fc12f3a82507871bcfde74afb5904d9c892ac15e7e84bbdfaaf196ed8a\",\"actors\":\"3\",\"spaces\":\"2\",\"artifacts\":\"0\",\"refs\":\"0\",\"obligations\":\"1\",\"grants\":\"2\",\"grants_active\":\"2\",\"approvals\":\"1\",\"records\":\"2\",\"receipts\":\"4\",\"torn_tail_truncated\":\"0\",\"root\":\"/tmp/d9store\"}\nZ0",
+      "timeout": false
+    },
+    {
+      "name": "verify_after",
+      "rc": 0,
+      "out": "/usr/libexec/d9 --root /tmp/d9store --json verify; echo Z$?\n{\"type\":\"verify\",\"ok\":\"true\",\"events\":\"13\",\"last_hash\":\"a2c547fc12f3a82507871bcfde74afb5904d9c892ac15e7e84bbdfaaf196ed8a\",\"artifacts\":\"0\",\"records\":\"2\",\"torn_tail_truncated\":\"0\"}\nZ0",
+      "timeout": false
+    },
+    {
+      "name": "torn_tail_still_repaired",
+      "rc": 0,
+      "out": "/usr/libexec/d9 --root /tmp/d9crash --json verify; echo Z$?\n{\"type\":\"verify\",\"ok\":\"true\",\"events\":\"13\",\"last_hash\":\"a2c547fc12f3a82507871bcfde74afb5904d9c892ac15e7e84bbdfaaf196ed8a\",\"artifacts\":\"0\",\"records\":\"2\",\"torn_tail_truncated\":\"0\"}\nZ0",
+      "timeout": false
+    }
+  ],
+  "vm_close": {
+    "image_after_sha256": "89b8c7e428124f176c3b86d3b053cab4d33a5574d78f6ed228efdb4a9e4a41c8",
+    "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+  },
+  "image_unchanged": true,
+  "checks": {
+    "rc_zero": true,
+    "complete_marker": true,
+    "init_ok": true,
+    "actors_spaces": true,
+    "cas": true,
+    "records": true,
+    "default_deny": true,
+    "grants": true,
+    "obligations": true,
+    "approvals_gate": true,
+    "obligation_transition": true,
+    "verify": true,
+    "cross_process_lock": true,
+    "restart_copy": true,
+    "torn_tail": true,
+    "corrupt_cas": true,
+    "post_status_ok": true,
+    "post_verify_ok": true,
+    "torn_tail_verify_ok": true,
+    "image_unchanged": true
+  },
+  "all_pass": true
+}
+--- output head ---
+/bin/sh /usr/libexec/d9-guest-workflow.sh; echo Z$?
+WF STEP 1 init
+WF CMD: --root /tmp/d9store init --owner owner --space main --idem init-1
+type=init owner=owner space=main seq=1
+WF RC: 0
+WF STEP 2 actor-space
+WF CMD: --root /tmp/d9store space add --actor owner --id other --name Other --idem sp-other
+type=space id=other name=Other owner=owner status=active epoch=1 members=owner
+WF RC: 0
+WF CMD: --root /tmp/d9store actor add --actor owner --id agent --kind agent --display Guest Agent --sponsor owner --idem ag-1
+type=actor id=agent kind=agent display=Guest Agent sponsor=owner status=active epoch=1
+WF RC: 0
+WF CMD: --root /tmp/d9store actor add --actor owner --id svc --kind service --display Guest Svc --sponsor owner --idem svc-1
+type=actor id=svc kind=service display=Guest Svc sponsor=owner status=active epoch=1
+WF RC: 0
+WF CMD: --root /tmp/d9store space add-member --actor owner --space main --member agent --idem mem-1
+type=space id=main name=Main owner=owner status=active epoch=2 members=owner,agent
+WF RC: 0
+WF CMD: --root /tmp/d9store --json actor list
+{"type":"actor","id":"owner","kind":"principal","display":"Owner","sponsor":"-","status":"active","epoch":"1"}
+{"type":"actor","id":"agent","kind":"agent","display":"Guest Agent","sponsor":"owner","status":"active","epoch":"1"}
+{"type":"actor","id":"svc","kind":"service","display":"Guest Svc","sponsor":"owner","status":"active","epoch":"1"}
+WF RC: 0
+WF CMD: --root /tmp/d9store --json space list
+{"type":"space","id":"main","name":"Main","owner":"owner","status":"active","epoch":"2","members":"owner,agent"}
+{"type":"space","id":"other","name":"Other","owner":"owner","status":"active","epoch":"1","members":"owner"}
+WF RC: 0
+WF STEP 3 cas
+WF CMD: --root /tmp/d9store --json cas put --content release notes v1
+{"type":"cas","hash":"3ca18fb072324f4ccc1cf90adf3d9bb8c26f53c5608f218d44ef122a39c71912","size":"16","deduped":"false"}
+WF RC: 0
+WF CAS_HASH=3ca18fb072324f4ccc1cf90adf3d9bb8c26f53c5608f218d44ef122a39c71912
+WF CMD: --root /tmp/d9store --json cas put --content release notes v1
+{"type":"cas","hash":"3ca18fb072324f4ccc1cf90adf3d9bb8c26f53c5608f218d44ef122a39c71912","size":"16","deduped":"true"}
+WF RC: 0
+WF CMD: --root /tmp/d9store --json cas get --hash 3ca18fb072324f4ccc1cf90adf3d9bb8c26f53c5608f218d44ef122a39c71912
+{"type":"cas","hash":"3ca18fb072324f4ccc1cf90adf3d9bb8c26f53c5608f218d44ef122a39c71912","size":"16","content":"release notes v1"}
+WF RC: 0
+WF CMD: --root /tmp/d9store cas verify --hash 3ca18fb072324f4ccc1cf90adf3d9bb8c26f53c5608f218d44ef122a39c71912
+type=cas ok=true hash=3ca18fb072324f4ccc1cf90adf3d9bb8c26f53c5608f218d44ef122a39c71912 size=16
+WF RC: 0
+WF STEP 4 record-owner
+WF CMD: --root /tmp/d9store record add --actor owner --space main --kind note --content owner guest note --provenance guest:owner --idem rec-owner-1
+type=receipt execution_id=ex-6 fence=6 state=committed idempotent_replay=false actor=owner action=record.add action_digest=636d1a67b0517979b0c6ef3ae170d3cf123e2b170fe78945b0c6f8d89a875275 space=main resource=space:main resource_generation=2 grant_id=owner approval_id=- lease=owner outcome=applied result_id=rec-6 result_extra=- seq=6
+WF RC: 0
+WF CMD: --root /tmp/d9store --json record list --actor owner --space main
+{"type":"record","id":"rec-6","space":"main","kind":"note","content_ref":"af0ec5e325f651c5f866c027807054a6094d86700a0e824f0ffdbfdc5885b309","author":"owner","provenance":"guest:owner","state":"active","supersedes":"-","superseded_by":"-","reason":"-","created_seq":"6"}
+WF RC: 0
+WF OWNER_REC=rec-6
+WF CMD: --root /tmp/d9store --json record show --actor owner --id rec-6
+{"type":"record","id":"rec-6","space":"main","kind":"note","content_ref":"af0ec5e325f651c5f866c027807054a6094d86700a0e824f0ffdbfdc5885b309","author":"owner","provenance":"guest:owner","state":"active","supersedes":"-","superseded_by":"-","reason":"-","created_seq":"6"}
+WF RC: 0
+WF STEP 5 default-deny
+WF CMD: --root /tmp/d9store record add --actor agent --space main --kind note --content no grant --provenance guest:agent --idem deny-1
+error: denied: no matching grant (default deny)
+WF RC: 1
+WF CMD: --root /tmp/d9store --json gate check --actor agent --action record.add --space main --kind note --content no grant --provenance guest:agent
+{"type":"gate","allowed":"false","reason":"no matching grant (default deny)","authority":"none","actor":"agent","action":"record.add","action_digest":"3fe230023a427f52d8c9c076c6345977b9132a25d95b43cb47c9f459156b5f0a","space":"main","resource":"space:main","resource_generation":"2","grant_id":"-","approval_id":"-"}
+WF RC: 1
+WF STEP 6 grants
+WF CMD: --root /tmp/d9store grant add --actor owner --space main --subject agent --rights obligation.add,obligation.transition --max-uses 2 --expires-seq 999 --idem gr-obl
+type=grant id=grt-7 issuer=owner subject=agent rights=obligation.add,obligation.transition space=main resource=space:main resource_generation=2 purpose= expires_seq=999 max_uses=2 uses_remaining=2 approval_mode=none status=active created_seq=7 revoked_seq=0
+WF RC: 0
+WF CMD: --root /tmp/d9store grant add --actor owner --space main --subject agent --rights record.add --max-uses 1 --approval-mode required --idem gr-rec
+type=grant id=grt-8 issuer=owner subject=agent rights=record.add space=main resource=space:main resource_generation=2 purpose= expires_seq=0 max_uses=1 uses_remaining=1 approval_mode=required status=active created_seq=8 revoked_seq=0
+WF RC: 0
+WF CMD: --root /tmp/d9store --json grant list --space main
+{"type":"grant","id":"grt-7","issuer":"owner","subject":"agent","rights":"obligation.add,obligation.transition","space":"main","resource":"space:main","resource_generation":"2","purpose":"","expires_seq":"999","max_uses":"2","uses_remaining":"2","approval_mode":"none","status":"active","created_seq":"7","revoked_seq":"0"}
+{"type":"grant","id":"grt-8","issuer":"owner","subject":"agent","rights":"record.add","space":"main","resource":"space:main","resource_generation":"2","purpose":"","expires_seq":"0","max_uses":"1","uses_remaining":"1","approval_mode":"required","status":"active","created_seq":"8","revoked_seq":"0"}
+WF RC: 0
+WF STEP 7 obligation
+WF CMD: --root /tmp/d9store --json obligation add --actor agent --space main --kind commitment --prose produce release notes --idem obl-1
+{"type":"receipt","execution_id":"ex-9","fence":"9","state":"committed","idempotent_replay":"false","actor":"agent","action":"obligation.add","action_digest":"bb9763c76bd47c7e4f552b6afc3b48a048a2d17fa6c0a8bf9207aa0f5195d95b","space":"main","resource":"space:main","resource_generation":"2","grant_id":"grt-7","approval_id":"-","lease":"grt-7","outcome":"applied","result_id":"obl-9","result_extra":"-","seq":"9"}
+WF RC: 0
+WF CMD: --root /tmp/d9store --json obligation list --actor agent --space main
+{"type":"obligation","id":"obl-9","space":"main","kind":"commitment","prose":"produce release notes","owner":"agent","creditor":"-","state":"open","evidence":"","created_seq":"9","closed_seq":"0"}
+WF RC: 0
+WF OBL=obl-9
+WF STEP 8 approval-gate-record
+WF CMD: --root /tmp/d9store record add --actor agent --space main --kind note --content guest reviewed note --provenance guest:agent --idem rec-agent-1
+error: denied: approval required (none requested)
+WF RC: 1
+WF CMD: --root /tmp/d9store --json approval request --actor agent --action record.add --space main --kind note --content guest reviewed note --provenance guest:agent --idem ar-1
+{"type":"approval","id":"apr-10","kind":"consent","space":"main","subject":"agent","action_type":"record.add","action_digest":"345e12b9ac1b926364f611f396e2ea6a0ae34a99859add1d266bc0c2dcfc3751","resource":"space:main","resource_generation":"2","expires_seq":"0","status":"pending","decided_by":"-","used_seq":"0","requested_seq":"10","reason":""}
+WF RC: 0
+WF CMD: --root /tmp/d9store --json approval list --subject agent --space main
+{"type":"approval","id":"apr-10","kind":"consent","space":"main","subject":"agent","action_type":"record.add","action_digest":"345e12b9ac1b926364f611f396e2ea6a0ae34a99859add1d266bc0c2dcfc3751","resource":"space:main","resource_generation":"2","expires_seq":"0","status":"pending","decided_by":"-","used_seq":"0","requested_seq":"10","reason":""}
+WF RC: 0
+WF APR=apr-10
+WF CMD: --root /tmp/d9store approval approve --actor agent --id apr-10 --idem self-apr-1
+error: self-approval denied: decider must not be subject
+WF RC: 1
+WF CMD: --root /tmp/d9store --json approval approve --actor owner --id apr-10 --idem ok-apr-1
+{"type":"approval","id":"apr-10","kind":"consent","space":"main","subject":"agent","action_type":"record.add","action_digest":"345e12b9ac1b926364f611f396e2ea6a0ae34a99859add1d266bc0c2dcfc3751","resource":"space:main","resource_generation":"2","expires_seq":"0","status":"approved","decided_by":"owner","used_seq":"0","requested_seq":"10","reason":""}
+WF RC: 0
+WF CMD: --root /tmp/d9store --json gate check --actor agent --action record.add --space main --kind note --content guest reviewed note --provenance guest:agent --approval apr-10
+{"type":"gate","allowed":"true","reason":"grant authority","authority":"grant","actor":"agent","action":"record.add","action_digest":"345e12b9ac1b926364f611f396e2ea6a0ae34a99859add1d266bc0c2dcfc3751","space":"main","resource":"space:main","resource_generation":"2","grant_id":"grt-8","approval_id":"apr-10"}
+WF RC: 0
+WF CMD: --root /tmp/d9store --json record add --actor agent --space main --kind note --content guest reviewed note --provenance guest:agent --approval apr-10 --idem rec-agent-1
+{"type":"receipt","execution_id":"ex-12","fence":"12","state":"committed","idempotent_replay":"false","actor":"agent","action":"record.add","action_digest":"345e12b9ac1b926364f611f396e2ea6a0ae34a99859add1d266bc0c2dcfc3751","space":"main","resource":"space:main","resource_generation":"2","grant_id":"grt-8","approval_id":"apr-10","lease":"grt-8","outcome":"applied","result_id":"rec-12","result_extra":"-","seq":"12"}
+WF RC: 0
+WF CMD: --root /tmp/d9store --json record add --actor agent --space main --kind note --content guest reviewed note --provenance guest:agent --approval apr-10 --idem rec-agent-1
+{"type":"receipt","execution_id":"ex-12","fence":"12","state":"committed","idempotent_replay":"true","actor":"agent","action":"record.add","action_digest":"345e12b9ac1b926364f611f396e2ea6a0ae34a99859add1d266bc0c2dcfc3751","space":"main","resource":"space:main","resource_generation":"2","grant_id":"grt-8","approval_id":"apr-10","lease":"grt-8","outcome":"applied","result_id":"rec-12","result_extra":"-","seq":"12"}
+WF RC: 0
+WF CMD: --root /tmp/d9store --json status
+{"type":"status","initialized":"true","events":"12","next_seq":"13","last_hash":"08f25b0473718d5a11f9f5a229f7f5763c6908289f70f59cad22bce47cf2d21e","actors":"3","spaces":"2","artifacts":"0","refs":"0","obligations":"1","grants":"2","grants_active":"2","approvals":"1","records":"2","receipts":"3","torn_tail_truncated":"0","root":"/tmp/d9store"}
+WF RC: 0
+WF STEP 9 obligation-transition
+WF CMD: --root /tmp/d9store --json obligation state --actor agent --space main --id obl-9 --state done --evidence rec-6 --idem obl-2
+{"type":"receipt","execution_id":"ex-13","fence":"13","state":"committed","idempotent_replay":"false","actor":"agent","action":"obligation.transition","action_digest":"ec32f798ac652ccf926c17f4669ba4dc6b76d83fc10e1e3cf6e9cb9f469daa0b","space":"main","resource":"space:main","resource_generation":"2","grant_id":"grt-7","approval_id":"-","lease":"grt-7","outcome":"applied","result_id":"obl-9","result_extra":"-","seq":"13"}
+WF RC: 0
+WF STEP 10 verify
+WF CMD: --root /tmp/d9store --json verify
+{"type":"verify","ok":"true","events":"13","last_hash":"a2c547fc12f3a82507871bcfde74afb5904d9c892ac15e7e84bbdfaaf196ed8a","artifacts":"0","records":"2","torn_tail_truncated":"0"}
+WF RC: 0
+WF CMD: --root /tmp/d9store --json status
+{"type":"status","initialized":"true","events":"13","next_seq":"14","last_hash":"a2c547fc12f3a82507871bcfde74afb5904d9c892ac15e7e84bbdfaaf196ed8a","actors":"3","spaces":"2","artifacts":"0","refs":"0","obligations":"1","grants":"2","grants_active":"2","approvals":"1","records":"2","receipts":"4","torn_tail_truncated":"0","root":"/tmp/d9store"}
+WF RC: 0
+WF STEP 11 cross-process-lock
+WF CMD: --root /tmp/d9store --json status
+error: steward lock busy: another process holds the lock
+WF RC: 1
+type=lock ok=true held_ms=2000
+WF LOCKHOLD_RC=0
+WF CMD: --root /tmp/d9store --json status
+{"type":"status","initialized":"true","events":"13","next_seq":"14","last_hash":"a2c547fc12f3a82507871bcfde74afb5904d9c892ac15e7e84bbdfaaf196ed8a","actors":"3","spaces":"2","artifacts":"0","refs":"0","obligations":"1","grants":"2","grants_active":"2","approvals":"1","records":"2","receipts":"4","torn_tail_truncated":"0","root":"/tmp/d9store"}
+WF RC: 0
+WF STEP 12 restart-copy
+WF CMD: --root /tmp/d9store-copy --json verify
+{"type":"verify","ok":"true","events":"13","last_hash":"a2c547fc12f3a82507871bcfde74afb5904d9c892ac15e7e84bbdfaaf196ed8a","artifacts":"0","records":"2","torn_tail_truncated":"0"}
+WF RC: 0
+WF CMD: --root /tmp/d9store-copy --json status
+{"type":"status","initialized":"true","events":"13","next_seq":"14","last_hash":"a2c547fc12f3a82507871bcfde74afb5904d9c892ac15e7e84bbdfaaf196ed8a","actors":"3","spaces":"2","artifacts":"0","refs":"0","obligations":"1","grants":"2","grants_active":"2","approvals":"1","records":"2","receipts":"4","torn_tail_truncated":"0","root":"/tmp/d9store-copy"}
+WF RC: 0
+WF STEP 13 torn-tail
+WF CMD: --root /tmp/d9crash --json verify
+{"type":"verify","ok":"true","events":"13","last_hash":"a2c547fc12f3a82507871bcfde74afb5904d9c892ac15e7e84bbdfaaf196ed8a","artifacts":"0","records":"2","torn_tail_truncated":"34"}
+WF RC: 0
+WF CMD: --root /tmp/d9crash --json verify
+{"type":"verify","ok":"true","events":"13","last_hash":"a2c547fc12f3a82507871bcfde74afb5904d9c892ac15e7e84bbdfaaf196ed8a","artifacts":"0","records":"2","torn_tail_truncated":"0"}
+WF RC: 0
+WF STEP 14 corrupt-cas
+WF REFERENCED_RECORD_BLOB=af0ec5e325f651c5f866c027807054a6094d86700a0e824f0ffdbfdc5885b309
+WF CMD: --root /tmp/d9bad --json verify
+error: cas corruption: hash mismatch for af0ec5e325f651c5f866c027807054a6094d86700a0e824f0ffdbfdc5885b309
+WF RC: 1
+WF STEP 15 files
+/tmp/d9store:
+total 16
+drwx------  5 root  20   170 Jan  1 00:00 cas
+-rw-------  1 root  20     0 Jan  1 00:00 lock
+-rw-------  1 root  20  5490 Jan  1 00:00 log
+drwx------  2 root  20    68 Jan  1 00:00 tmp
+
+/tmp/d9store/cas:
+total 24
+-rw-------  1 root  20  16 Jan  1 00:00 3ca18fb072324f4ccc1cf90adf3d9bb8c26f53c5608f218d44ef122a39c71912
+-rw-------  1 root  20  19 Jan  1 00:00 96f7166399139dadaa0ed1df41f4efe7cf0d4de8972531fabb4f7fae4e08dc42
+-rw-------  1 root  20  16 Jan  1 00:00 af0ec5e325f651c5f866c027807054a6094d86700a0e824f0ffdbfdc5885b309
+
+/tmp/d9store/tmp:
+total 0
+WF CAS_HASH=3ca18fb072324f4ccc1cf90adf3d9bb8c26f53c5608f218d44ef122a39c71912
+WF COMPLETE
+Z0
+ALL_PASS

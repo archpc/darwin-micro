@@ -1,0 +1,91 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/terminfo-a/image.img",
+  "boot_ok": true,
+  "boot_time": 2.344662625,
+  "chunks": 10,
+  "bytes": 543,
+  "results": [
+    {
+      "cmd": "ls -l /usr/share/terminfo/74/tmux-256color /usr/share/terminfo/73/screen /usr/share/terminfo/73/screen-256color",
+      "rc": 0,
+      "dur": 0.01095366699999989,
+      "timeout": false,
+      "raw_b64": "bAhscyAtbCAvdXNyL3NoYXJlL3Rlcm1pbmZvLzc0L3RtdXgtMjU2Y29sb3IgL3Vzci9zaGFyZS90ZXJtaW5mby83My9zY3JlZW4gDRtbSyANIC91c3Ivc2hhcmUvdGVybWluZm8vNzMvc2NyZWVuLTI1NmNvbG9yO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KLXJ3LXItLXItLUAgMSByb290ICB3aGVlbCAgMTU4NyBEZWMgMTYgIDIwMjYgL3Vzci9zaGFyZS90ZXJtaW5mby83My9zY3JlZW4NDQotcnctci0tci0tQCAxIHJvb3QgIHdoZWVsICAxOTEyIERlYyAxNiAgMjAyNiAvdXNyL3NoYXJlL3Rlcm1pbmZvLzczL3NjcmVlbi0yNTZjb2xvcg0NCi1ydy1yLS1yLS1AIDEgcm9vdCAgd2hlZWwgIDIwMTAgRGVjIDE2ICAyMDI2IC91c3Ivc2hhcmUvdGVybWluZm8vNzQvdG11eC0yNTZjb2xvcg0NClowDQ==",
+      "out": "ls -l /usr/share/terminfo/74/tmux-256color /usr/share/terminfo/73/screen   /usr/share/terminfo/73/screen-256color;echo Z$?\n-rw-r--r--@ 1 root  wheel  1587 Dec 16  2026 /usr/share/terminfo/73/screen\n-rw-r--r--@ 1 root  wheel  1912 Dec 16  2026 /usr/share/terminfo/73/screen-256color\n-rw-r--r--@ 1 root  wheel  2010 Dec 16  2026 /usr/share/terminfo/74/tmux-256color\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "ls -l /opt/homebrew/Cellar/ncurses/6.6/share/terminfo",
+      "rc": 0,
+      "dur": 0.015830875000000688,
+      "timeout": false,
+      "raw_b64": "bAhscyAtbCAvb3B0L2hvbWVicmV3L0NlbGxhci9uY3Vyc2VzLzYuNi9zaGFyZS90ZXJtaW5mbztlY2hvIFokPxtbPzIwMDRsDQ0NCmxyd3hyLXhyLXhAIDEgNTAxICAyMCAgMTkgRGVjIDE2ICAyMDI2IC9vcHQvaG9tZWJyZXcvQ2VsbGFyL25jdXJzZXMvNi42L3NoYXJlL3Rlcm1pbmZvIC0+IC91c3Ivc2hhcmUvdGVybWluZm8NDQpaMA0=",
+      "out": "ls -l /opt/homebrew/Cellar/ncurses/6.6/share/terminfo;echo Z$?\nlrwxr-xr-x@ 1 501  20  19 Dec 16  2026 /opt/homebrew/Cellar/ncurses/6.6/share/terminfo -> /usr/share/terminfo\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "printf 'ALPHA\\nbeta\\n' > /tmp/n",
+      "rc": 0,
+      "dur": 0.01064079100000015,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJ0FMUEhBXG5iZXRhXG4nID4gL3RtcC9uO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWjAN",
+      "out": "printf 'ALPHA\\nbeta\\n' > /tmp/n;echo Z$?\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "TERM=tmux-256color less -F /tmp/n </dev/null",
+      "rc": 0,
+      "dur": 0.02408479099999994,
+      "timeout": false,
+      "raw_b64": "VAhURVJNPXRtdXgtMjU2Y29sb3IgbGVzcyAtRiAvdG1wL24gPC9kZXYvbnVsbDtlY2hvIFokPxtbPzIwMDRsDQ0NCg1BTFBIQQ0NCmJldGENDQoNG1tLWjAN",
+      "out": "TERM=tmux-256color less -F /tmp/n </dev/null;echo Z$?\nALPHA\nbeta\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "printf 'q!\\n' | TERM=tmux-256color vim -es /tmp/n",
+      "rc": 0,
+      "dur": 0.02414900000000042,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJ3EhXG4nIHwgVEVSTT10bXV4LTI1NmNvbG9yIHZpbSAtZXMgL3RtcC9uO2VjaG8gWiQ/G1s/MjAwNGwNDQ0Kdm06IGhvc3Rfc3RhdGlzdGljczY0KCkgY291bnQgaXMgbGFyZ2VyIHRoYW4gZXhwZWN0ZWQgKGFjdHVhbDoxMDQgPiBIT1NUX1ZNX0lORk82NF9DT1VOVDo2MikuIFRoaXMgaXMgbW9zdCBsaWtlbHkgYSBidWcgaW4gdmltIFszMV0gYW5kIGlzIGxpa2VseSB0byByZXN1bHQgaW4gbWVtb3J5IGNvcnJ1cHRpb24uIFRoZSBidWZmZXIgY291bnQgbXVzdCBiZSBwYXNzZWQgaW4gdW5pdHMgb2YgaW50ZWdlcl90J3MuIEhPU1RfVk1fSU5GTzY0X0NPVU5UWjAN",
+      "out": "printf 'q!\\n' | TERM=tmux-256color vim -es /tmp/n;echo Z$?\nvm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in vim [31] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNTZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "TERM=screen less -F /tmp/n </dev/null",
+      "rc": 0,
+      "dur": 0.009130124999999545,
+      "timeout": false,
+      "raw_b64": "VAhURVJNPXNjcmVlbiBsZXNzIC1GIC90bXAvbiA8L2Rldi9udWxsO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KDUFMUEhBDQ0KYmV0YQ0NCg0bW0taMA0=",
+      "out": "TERM=screen less -F /tmp/n </dev/null;echo Z$?\nALPHA\nbeta\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "printf 'q!\\n' | TERM=screen vim -es /tmp/n",
+      "rc": 0,
+      "dur": 0.022459958999999863,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJ3EhXG4nIHwgVEVSTT1zY3JlZW4gdmltIC1lcyAvdG1wL247ZWNobyBaJD8bWz8yMDA0bA0NDQp2bTogaG9zdF9zdGF0aXN0aWNzNjQoKSBjb3VudCBpcyBsYXJnZXIgdGhhbiBleHBlY3RlZCAoYWN0dWFsOjEwNCA+IEhPU1RfVk1fSU5GTzY0X0NPVU5UOjYyKS4gVGhpcyBpcyBtb3N0IGxpa2VseSBhIGJ1ZyBpbiB2aW0gWzM0XSBhbmQgaXMgbGlrZWx5IHRvIHJlc3VsdCBpbiBtZW1vcnkgY29ycnVwdGlvbi4gVGhlIGJ1ZmZlciBjb3VudCBtdXN0IGJlIHBhc3NlZCBpbiB1bml0cyBvZiBpbnRlZ2VyX3Qncy4gSE9TVF9WTV9JTkZPNjRfQ09VTlRaMA0=",
+      "out": "printf 'q!\\n' | TERM=screen vim -es /tmp/n;echo Z$?\nvm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in vim [34] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNTZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "printf 'q!\\n' | TERM=vt100 vim -es /tmp/n",
+      "rc": 0,
+      "dur": 0.016444125000000476,
+      "timeout": false,
+      "raw_b64": "cAhwcmludGYgJ3EhXG4nIHwgVEVSTT12dDEwMCB2aW0gLWVzIC90bXAvbjtlY2hvIFokPxtbPzIwMDRsDQ0NClowDQ==",
+      "out": "printf 'q!\\n' | TERM=vt100 vim -es /tmp/n;echo Z$?\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "TERM=xterm-256color less -F /tmp/n </dev/null",
+      "rc": 0,
+      "dur": 0.01222399999999979,
+      "timeout": false,
+      "raw_b64": "VAhURVJNPXh0ZXJtLTI1NmNvbG9yIGxlc3MgLUYgL3RtcC9uIDwvZGV2L251bGw7ZWNobyBaJD8bWz8yMDA0bA0NDQoNQUxQSEENDQpiZXRhDQ0KDRtbS1owDQ==",
+      "out": "TERM=xterm-256color less -F /tmp/n </dev/null;echo Z$?\nALPHA\nbeta\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

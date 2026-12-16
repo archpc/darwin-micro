@@ -1,0 +1,76 @@
+# Phase 1.5 workstream 3 — deterministic image builder boot-test — exact key commands
+# Workspace: /Users/sein/Code/phase15-repro
+# Reference scripts copied unchanged from inv-repro/ref; see raw/ref-sha256.txt.
+
+# 0. Workspace setup
+mkdir -p /Users/sein/Code/phase15-repro/{ref,raw,work}
+cp -p /Users/sein/.hermes/cache/scratch/phase1/inv-repro/ref/{build-deterministic-full.sh,build-esp.py,content-manifest.py,determinize.py,root-image.py,verify-manifests.sh} /Users/sein/Code/phase15-repro/ref/
+
+# 1. Two clean builds, different directories, 3 s apart (identical inputs)
+mkdir -p work/build1 work/build2
+sh ref/build-deterministic-full.sh work/build1 \
+  /Users/sein/.hermes/cache/scratch/phase0/shared/root-tree \
+  /Users/sein/Code/darwin-micro/.worktrees/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric \
+  /Users/sein/Code/darwin-micro/probes/xnu-early/loader.c
+sleep 3
+sh ref/build-deterministic-full.sh work/build2 \
+  /Users/sein/.hermes/cache/scratch/phase0/shared/root-tree \
+  /Users/sein/Code/darwin-micro/.worktrees/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric \
+  /Users/sein/Code/darwin-micro/probes/xnu-early/loader.c
+
+# 2. Third build from a tree with every entry mtime changed (2001-01-01 + i*137 s)
+#    work/mtime-source-tree was copied from shared/root-tree and os.utime() applied to
+#    every entry; mtime manifest sha256 39c57369c87bf0e53412ce4291c804adc40eeba4facb4d657d2f0cec141246e1
+mkdir -p work/build3-mtime
+sh ref/build-deterministic-full.sh work/build3-mtime work/mtime-source-tree \
+  /Users/sein/Code/darwin-micro/.worktrees/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric \
+  /Users/sein/Code/darwin-micro/probes/xnu-early/loader.c
+
+# 3. SHA-256 / byte comparison across build1, build2, build3-mtime
+shasum -a 256 work/build{1,2,3-mtime}/{root.hfs,esp.img,BOOTAA64.EFI,loader.o,kernel.development.vzgeneric}
+
+# 4. Content manifest v1 for root tree, HFS, ESP, kernel (Mach-O normalized), loader (PE normalized)
+for b in build1 build2 build3-mtime; do
+  python3 ref/content-manifest.py tree work/$b/root-tree --output raw/manifests/$b/tree.manifest.json
+  python3 ref/content-manifest.py hfs  work/$b/root.hfs --output raw/manifests/$b/hfs.manifest.json
+  python3 ref/content-manifest.py esp  work/$b/esp.img --output raw/manifests/$b/esp.manifest.json
+  python3 ref/content-manifest.py file work/$b/kernel.development.vzgeneric --normalize macho --output raw/manifests/$b/kernel.manifest.json
+  python3 ref/content-manifest.py file work/$b/BOOTAA64.EFI --normalize pe-coff --output raw/manifests/$b/loader.manifest.json
+done
+
+# 5. Geometry / GPT / FAT / payload validation
+for b in build1 build2 build3-mtime; do
+  python3 ref/determinize.py check-esp work/$b/esp.img
+  python3 ref/validate-image.py work/$b/esp.img \
+    --efi work/$b/BOOTAA64.EFI --kernel work/$b/kernel.development.vzgeneric --hfs work/$b/root.hfs \
+    > raw/validate-$b.json
+done
+
+# 6. Host-side fsck / GPT recognition / read-only mount checks (build1; all three images byte-identical)
+python3 ref/validate-host.py --image work/build1/esp.img --efi work/build1/BOOTAA64.EFI \
+  --kernel work/build1/kernel.development.vzgeneric --hfs work/build1/root.hfs \
+  --tree work/build1/root-tree --out raw/host-validation-build1.json --rawdir raw/host-build1
+# Underlying commands logged in raw/host-build1/:
+#   hdiutil attach -nobrowse -readonly -nomount -imagekey diskimage-class=CRawDiskImage work/build1/esp.img
+#   diskutil list /dev/disk9
+#   /sbin/fsck_msdos -n /dev/disk9s1
+#   diskutil mount readOnly /dev/disk9s1
+#   hdiutil attach -nobrowse -readonly -imagekey diskimage-class=CRawDiskImage work/build1/root.hfs
+#   diff -qr work/build1/root-tree /Volumes/XNURoot
+#   diskutil unmount /dev/disk9s1; hdiutil detach /dev/disk9
+
+# 7. Original B1 backup-GPT inconsistency cross-check (read-only reference images)
+python3 ref/determinize.py check-esp /Users/sein/.hermes/cache/scratch/phase0/e00-b1/build1/esp.img
+python3 ref/determinize.py check-esp /Users/sein/.hermes/cache/scratch/phase0/e00-b1/build2/esp.img
+
+# 8. VZ boot smoke test + baseline suite + 5 timed boots (fresh image/vars copy per boot)
+python3 ref/run-vz.py --image work/build1/esp.img --name quickboot --outdir raw/vz \
+  --cmd '/bin/ls /usr/libexec' --boot-timeout 15 --cmd-timeout 30
+python3 ref/run-suite.py --image work/build1/esp.img --outdir raw/vz \
+  --results raw/suite-results.json --timed raw/timed-boots.json
+# Per-boot underlying invocation (from run-vz.py):
+#   vzprobe <fresh-copy-esp.img> <fresh-copy-vars.bin> 90
+#   boot until 'darwin# ', send '<cmd>; echo __MU_RC=$?\r', read until __MU_RC=<n>
+
+# 9. Known HFS regular-file fsck limitation check
+/sbin/fsck_hfs -n work/build1/root.hfs   # rc=8, "Can't get device block size (Inappropriate ioctl for device)"

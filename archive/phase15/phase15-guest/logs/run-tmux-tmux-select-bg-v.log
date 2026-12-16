@@ -1,0 +1,56 @@
+cd /tmp; /opt/homebrew/bin/tmux-select -v -L select new-session -d -s x  //bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!;echo Z$?
+[1] 27
+BG27
+Z0
+sleep 1; jobs -l; ls /tmp; head -100 /tmp/tmux-client-*.log 2>/dev/null; eecho Z$?
+[1]  + 27 running    /opt/homebrew/bin/tmux-select -v -L select new-session -d -s x /bin/sh <  >  
+o			tmux-client-27.log
+tmux-0			tmux-server-29.log
+2.295994 client started (27): version next-3.9, socket /tmp/tmux-0/select, protocol 8
+2.296003 on Darwin 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC
+2.296023 using libevent 2.1.13-stable select
+2.296046 using utf8proc 2.12.0
+2.296048 using jemalloc (unknown version)
+2.296050 using ncurses 6.0 20150808
+2.296105 flags are 0x4018000000
+2.296107 socket is /tmp/tmux-0/select
+2.296129 trying connect
+2.296134 connect failed: No such file or directory
+2.296150 lock file is /tmp/tmux-0/select.lock
+2.296159 flock succeeded
+2.296161 got lock (6)
+2.296163 trying connect
+2.296167 connect failed: No such file or directory
+2.301297 add peer 0x14ce21630: 7 (0x0)
+2.301457 sending message 111 to peer 0x14ce21630 (8 bytes)
+2.301461 sending message 111 to peer 0x14ce21630 (8 bytes)
+2.301463 sending message 101 to peer 0x14ce21630 (6 bytes)
+2.301465 sending message 109 to peer 0x14ce21630 (4 bytes)
+2.301466 sending message 102 to peer 0x14ce21630 (1 bytes)
+2.301468 sending message 108 to peer 0x14ce21630 (5 bytes)
+2.301471 sending message 104 to peer 0x14ce21630 (0 bytes)
+2.301473 sending message 110 to peer 0x14ce21630 (0 bytes)
+2.301474 sending message 107 to peer 0x14ce21630 (4 bytes)
+2.301476 sending message 105 to peer 0x14ce21630 (35 bytes)
+2.301478 sending message 105 to peer 0x14ce21630 (9 bytes)
+2.301480 sending message 105 to peer 0x14ce21630 (9 bytes)
+2.301481 sending message 105 to peer 0x14ce21630 (11 bytes)
+2.301483 sending message 105 to peer 0x14ce21630 (15 bytes)
+2.301485 sending message 105 to peer 0x14ce21630 (13 bytes)
+2.301486 sending message 105 to peer 0x14ce21630 (15 bytes)
+2.301488 sending message 105 to peer 0x14ce21630 (13 bytes)
+2.301490 sending message 105 to peer 0x14ce21630 (8 bytes)
+2.301491 sending message 105 to peer 0x14ce21630 (10 bytes)
+2.301493 sending message 105 to peer 0x14ce21630 (10 bytes)
+2.301495 sending message 105 to peer 0x14ce21630 (11 bytes)
+2.301496 sending message 105 to peer 0x14ce21630 (9 bytes)
+2.301498 sending message 105 to peer 0x14ce21630 (32 bytes)
+2.301500 sending message 106 to peer 0x14ce21630 (0 bytes)
+2.301648 cmd_pack_argv: argv[0]=new-session
+2.301650 cmd_pack_argv: argv[1]=-d
+2.301652 cmd_pack_argv: argv[2]=-s
+2.301653 cmd_pack_argv: argv[3]=x
+2.301655 cmd_pack_argv: argv[4]=/bin/sh
+2.301657 sending message 200 to peer 0x14ce21630 (32 bytes)
+2.301659 client loop enter
+Z0

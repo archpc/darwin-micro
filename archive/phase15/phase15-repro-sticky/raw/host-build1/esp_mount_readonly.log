@@ -1,0 +1,3 @@
+$ diskutil mount readOnly /dev/disk9s1
+[rc=0]
+Volume EFI on /dev/disk9s1 mounted

@@ -1,0 +1,12 @@
+=== tmux-select-bg-v — SELECT (forced) client debug log ===
+sleep 1; jobs -l; ls /tmp; head -100 /tmp/tmux-client-*.log 2>/dev/null; eecho Z$?
+[1]  + 27 running    /opt/homebrew/bin/tmux-select -v -L select new-session -d -s x /bin/sh <  >  
+2.296023 using libevent 2.1.13-stable select
+2.301659 client loop enter
+=== tmux-kq-bg-v — KQUEUE (patched) client debug log ===
+sleep 1; jobs -l; ls /tmp; head -100 /tmp/tmux-client-*.log 2>/dev/null; eecho Z$?
+[1]  + done       /opt/homebrew/bin/tmux-src -v -L kqueue new-session -d -s x /bin/sh <  >  2>&
+2.297650 using libevent 2.1.13-stable kqueue
+2.303177 client loop enter
+2.367185 peer 0x145621470 message 203
+2.367201 client loop exit

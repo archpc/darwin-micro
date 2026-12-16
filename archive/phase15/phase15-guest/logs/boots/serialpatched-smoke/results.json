@@ -1,0 +1,199 @@
+{
+  "image": "work/boots/serialpatched-smoke/image.img",
+  "boot_ok": true,
+  "boot_time": 2.376612208,
+  "chunks": 21,
+  "bytes": 379,
+  "results": [
+    {
+      "cmd": "echo S0",
+      "rc": 0,
+      "dur": 0.016270833000000096,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMwO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUzANDQpaMA0=",
+      "out": "echo S0;echo Z$?\nS0\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S1",
+      "rc": 0,
+      "dur": 0.015440208000000233,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUzENDQpaMA0=",
+      "out": "echo S1;echo Z$?\nS1\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S2",
+      "rc": 0,
+      "dur": 0.016885250000000074,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMyO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUzINDQpaMA0=",
+      "out": "echo S2;echo Z$?\nS2\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S3",
+      "rc": 0,
+      "dur": 0.01701037499999991,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMzO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUzMNDQpaMA0=",
+      "out": "echo S3;echo Z$?\nS3\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S4",
+      "rc": 0,
+      "dur": 0.01701029200000015,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFM0O2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUzQNDQpaMA0=",
+      "out": "echo S4;echo Z$?\nS4\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S5",
+      "rc": 0,
+      "dur": 0.016991375000000364,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFM1O2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUzUNDQpaMA0=",
+      "out": "echo S5;echo Z$?\nS5\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S6",
+      "rc": 0,
+      "dur": 0.01697483299999991,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFM2O2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUzYNDQpaMA0=",
+      "out": "echo S6;echo Z$?\nS6\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S7",
+      "rc": 0,
+      "dur": 0.01701095900000027,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFM3O2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUzcNDQpaMA0=",
+      "out": "echo S7;echo Z$?\nS7\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S8",
+      "rc": 0,
+      "dur": 0.016972583999999902,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFM4O2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUzgNDQpaMA0=",
+      "out": "echo S8;echo Z$?\nS8\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S9",
+      "rc": 0,
+      "dur": 0.01709133300000021,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFM5O2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUzkNDQpaMA0=",
+      "out": "echo S9;echo Z$?\nS9\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S10",
+      "rc": 0,
+      "dur": 0.016959792000000196,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxMDtlY2hvIFokPxtbPzIwMDRsDQ0NClMxMA0NClowDQ==",
+      "out": "echo S10;echo Z$?\nS10\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S11",
+      "rc": 0,
+      "dur": 0.016979832999999722,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxMTtlY2hvIFokPxtbPzIwMDRsDQ0NClMxMQ0NClowDQ==",
+      "out": "echo S11;echo Z$?\nS11\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S12",
+      "rc": 0,
+      "dur": 0.01696079199999989,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxMjtlY2hvIFokPxtbPzIwMDRsDQ0NClMxMg0NClowDQ==",
+      "out": "echo S12;echo Z$?\nS12\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S13",
+      "rc": 0,
+      "dur": 0.017019292000000075,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxMztlY2hvIFokPxtbPzIwMDRsDQ0NClMxMw0NClowDQ==",
+      "out": "echo S13;echo Z$?\nS13\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S14",
+      "rc": 0,
+      "dur": 0.017013667000000066,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxNDtlY2hvIFokPxtbPzIwMDRsDQ0NClMxNA0NClowDQ==",
+      "out": "echo S14;echo Z$?\nS14\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S15",
+      "rc": 0,
+      "dur": 0.017057708000000282,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxNTtlY2hvIFokPxtbPzIwMDRsDQ0NClMxNQ0NClowDQ==",
+      "out": "echo S15;echo Z$?\nS15\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S16",
+      "rc": 0,
+      "dur": 0.016978500000000007,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxNjtlY2hvIFokPxtbPzIwMDRsDQ0NClMxNg0NClowDQ==",
+      "out": "echo S16;echo Z$?\nS16\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S17",
+      "rc": 0,
+      "dur": 0.01699275,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxNztlY2hvIFokPxtbPzIwMDRsDQ0NClMxNw0NClowDQ==",
+      "out": "echo S17;echo Z$?\nS17\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S18",
+      "rc": 0,
+      "dur": 0.01698283300000014,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxODtlY2hvIFokPxtbPzIwMDRsDQ0NClMxOA0NClowDQ==",
+      "out": "echo S18;echo Z$?\nS18\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "echo S19",
+      "rc": 0,
+      "dur": 0.01701050000000004,
+      "timeout": false,
+      "raw_b64": "ZQhlY2hvIFMxOTtlY2hvIFokPxtbPzIwMDRsDQ0NClMxOQ0NClowDQ==",
+      "out": "echo S19;echo Z$?\nS19\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "/usr/libexec/fsinfo",
+      "rc": 0,
+      "dur": 0.024225749999999824,
+      "timeout": false,
+      "raw_b64": "LwgvdXNyL2xpYmV4ZWMvZnNpbmZvO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KYmxvY2tzPTQwOTYgYnNpemU9NDA5NiBiZnJlZT05OTggYmF2YWlsPTk1OCBmcmVlX2J5dGVzPTQwODc4MDgNDQpaMA0=",
+      "out": "/usr/libexec/fsinfo;echo Z$?\nblocks=4096 bsize=4096 bfree=998 bavail=958 free_bytes=4087808\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "007089f5b986a88f9fc54d4eef9442b632a40dc22c768fdcd0368529f1c18803"
+}

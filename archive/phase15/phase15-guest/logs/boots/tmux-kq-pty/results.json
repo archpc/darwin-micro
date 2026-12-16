@@ -1,0 +1,19 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/tmux-kq-pty/image.img",
+  "boot_ok": true,
+  "boot_time": 2.3510496659999998,
+  "chunks": 1,
+  "bytes": 36,
+  "results": [
+    {
+      "cmd": "/usr/libexec/tmux-pty-test",
+      "rc": 0,
+      "dur": 2.108855,
+      "timeout": false,
+      "raw_b64": "LwgvdXNyL2xpYmV4ZWMvdG11eC1wdHktdGVzdDtlY2hvIFokPxtbPzIwMDRsDQ0NClRQVFkgcHR5PS9kZXYvdHR5czAwMCBwaWQ9MjgNDQpUUFRZIG91dFsyNjFdPRtbPzEwNDloG1tIG1syShtbPzFoGz0bWz8xMmwbWz8yNWgbWz8xMDAwbBtbPzEwMDJsG1s/MTAwM2wbWz8xMDA2bBtbPzEwMDVsG1s/MjAwNGgbWz8yMDMxaBtbPzk5Nm4bKEIbW20bWz8xMmwbWz8yNWgbWz8xMDA2bBtbPzEwMDBsG1s/MTAwMmwbWz8xMDAzbBtbMTsxSBtbPmMbWz5xG1s/MjAyNiRwG103NTAxOz8bXBtdMTA7PxtcG10xMTs/G1wbW2MbWzE7MUgbWz8xMDA2bBtbPzEwMDBsG1s/MTAwMmwbWz8xMDAzbBtbPzEwMDZoG1s/MTAwMGgbWz8xMDAyaA0NClRQVFkgb3V0WzE5MV09G1s/MjVsG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQpbdF0gG1s0bTA6c2gqGyhCG1ttImxvY2FsaG9zdCIgMDA6MDAgMDEtSmFuLTcwGyhCG1ttG1s/MTJsG1s/MjVoG1sxOzFIDQ0KVFBUWSBvdXRbMTE4XT0bKEIbW20bWz8xMmwbWz8yNWgbWz8xMDA2bBtbPzEwMDBsG1s/MTAwMmwbWz8xMDAzbBtbMTsxSBtbMTsxSBtbPzEwMDZsG1s/MTAwMGwbWz8xMDAybBtbPzEwMDNsG1s/MTAwNmgbWz8xMDAwaBtbPzEwMDJoDQ0KVFBUWSBvdXRbMTkxXT0bWz8yNWwbW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NClt0XSAbWzRtMDpzaCobKEIbW20ibG9jYWxob3N0IiAwMDowMCAwMS1KYW4tNzAbKEIbW20bWz8xMmwbWz8yNWgbWzE7MUgNDQpUUFRZIG91dFsyNl09G1s/MjVsUFRZX09LDQ0NChtbPzEybBtbPzI1aA0NClRQVFkgb2s9MSBzdGF0dXM9MA0NClowDQ==",
+      "out": "/usr/libexec/tmux-pty-test;echo Z$?\nTPTY pty=/dev/ttys000 pid=28\nTPTY out[261]=\u001b[>c\u001b[>q\u001b[?2026$p\u001b]7501;?\u001b\\\u001b]10;?\u001b\\\u001b]11;?\u001b\\\nTPTY out[191]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*\"localhost\" 00:00 01-Jan-70\nTPTY out[118]=\nTPTY out[191]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*\"localhost\" 00:00 01-Jan-70\nTPTY out[26]=PTY_OK\n\nTPTY ok=1 status=0\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

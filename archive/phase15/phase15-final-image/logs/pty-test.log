@@ -1,0 +1,6 @@
+pty_helper: rc=0 timeout=False dur=2.083472791 pass=True
+session_persists_ls: rc=0 timeout=False dur=0.02988404099999986 pass=True
+capture_pane_after_detach: rc=0 timeout=False dur=0.016658207999999952 pass=True
+kill_server: rc=0 timeout=False dur=0.016958999999999946 pass=True
+post_kill_ls: rc=0 timeout=False dur=0.01636804199999986 pass=True
+ALL_PASS

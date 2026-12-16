@@ -1,0 +1,37 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/hf1-reopen/image.img",
+  "boot_ok": true,
+  "boot_time": 2.3494214170000003,
+  "chunks": 6,
+  "bytes": 220,
+  "results": [
+    {
+      "cmd": "mkdir -p /w; printf 'SAVED\\nline2\\n' > /w/saved",
+      "rc": 0,
+      "dur": 0.009631667000000732,
+      "timeout": false,
+      "raw_b64": "bQhta2RpciAtcCAvdzsgcHJpbnRmICdTQVZFRFxubGluZTJcbicgPiAvdy9zYXZlZDtlY2hvIFokPxtbPzIwMDRsDQ0NClowDQ==",
+      "out": "mkdir -p /w; printf 'SAVED\\nline2\\n' > /w/saved;echo Z$?\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "sha256sum /w/saved > /w/saved.sha; base64 /w/saved > /w/saved.b64; cat /w/saved.sha",
+      "rc": 0,
+      "dur": 0.029104042000000163,
+      "timeout": false,
+      "raw_b64": "cwhzaGEyNTZzdW0gL3cvc2F2ZWQgPiAvdy9zYXZlZC5zaGE7IGJhc2U2NCAvdy9zYXZlZCA+IC93L3NhdmVkLmI2NDsgY2F0IC8gDRtbS3cNdy9zYXZlZC5zaGE7ZWNobyBaJD8bWz8yMDA0bA0NDQo0NGY5NGMyNWE2ZWIwOTNjNTZiNGIxMWE2M2Q2MmY4OTc4OTEwMTgwNWVkN2E0NWY2NzZkNjNhNTM0NjkyMjdhICAvdy9zYXZlZA0NClowDQ==",
+      "out": "sha256sum /w/saved > /w/saved.sha; base64 /w/saved > /w/saved.b64; cat / ww/saved.sha;echo Z$?\n44f94c25a6eb093c56b4b11a63d62f89789101805ed7a45f676d63a53469227a  /w/saved\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "cat /w/saved; sha256sum /w/saved; cat /w/saved.b64",
+      "rc": 0,
+      "dur": 0.025618375000000526,
+      "timeout": false,
+      "raw_b64": "YwhjYXQgL3cvc2F2ZWQ7IHNoYTI1NnN1bSAvdy9zYXZlZDsgY2F0IC93L3NhdmVkLmI2NDtlY2hvIFokPxtbPzIwMDRsDQ0NClNBVkVEDQ0KbGluZTINDQo0NGY5NGMyNWE2ZWIwOTNjNTZiNGIxMWE2M2Q2MmY4OTc4OTEwMTgwNWVkN2E0NWY2NzZkNjNhNTM0NjkyMjdhICAvdy9zYXZlZA0NClUwRldSVVFLYkdsdVpUSUsNDQpaMA0=",
+      "out": "cat /w/saved; sha256sum /w/saved; cat /w/saved.b64;echo Z$?\nSAVED\nline2\n44f94c25a6eb093c56b4b11a63d62f89789101805ed7a45f676d63a53469227a  /w/saved\nU0FWRUQKbGluZTIK\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

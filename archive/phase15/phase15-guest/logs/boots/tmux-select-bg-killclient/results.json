@@ -1,0 +1,28 @@
+{
+  "image": "work/boots/tmux-select-bg-killclient/image.img",
+  "boot_ok": true,
+  "boot_time": 2.350120834,
+  "chunks": 4,
+  "bytes": 229,
+  "results": [
+    {
+      "cmd": "/opt/homebrew/bin/tmux-select -L k new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & p=$!; echo P$p",
+      "rc": 0,
+      "dur": 0.006606374999999609,
+      "timeout": false,
+      "raw_b64": "Lwgvb3B0L2hvbWVicmV3L2Jpbi90bXV4LXNlbGVjdCAtTCBrIG5ldy1zZXNzaW9uIC1kIC1zIHggL2Jpbi9zaCA8L2Rldi9udWwgDRtbS2wNbCA+L3RtcC9vIDI+JjEgJiBwPSQhOyBlY2hvIFAkcDtlY2hvIFokPxtbPzIwMDRsDQ0NClsxXSAyNw0NClAyNw0NClowDQ==",
+      "out": "/opt/homebrew/bin/tmux-select -L k new-session -d -s x /bin/sh </dev/nul ll >/tmp/o 2>&1 & p=$!; echo P$p;echo Z$?\n[1] 27\nP27\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "sleep 1; kill $p; sleep 1; jobs; /opt/homebrew/bin/tmux-select -L k ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": 0,
+      "dur": 2.0631176250000003,
+      "timeout": false,
+      "raw_b64": "cwhzbGVlcCAxOyBraWxsICRwOyBzbGVlcCAxOyBqb2JzOyAvb3B0L2hvbWVicmV3L2Jpbi90bXV4LXNlbGVjdCAtTCBrIGxzIDwgDRtbSy8NL2Rldi9udWxsID4vdG1wL2wgMj4mMTsgY2F0IC90bXAvbDtlY2hvIFokPxtbPzIwMDRsDQ0NClsxXSAgKyBydW5uaW5nICAgIC9vcHQvaG9tZWJyZXcvYmluL3RtdXgtc2VsZWN0IC1MIGsgbmV3LXNlc3Npb24gLWQgLXMgeCAvYmluL3NoIDwgL2Rldi9udWxsID4gDQ0KeDogMSB3aW5kb3dzIChjcmVhdGVkID8pDQ0KWjAN",
+      "out": "sleep 1; kill $p; sleep 1; jobs; /opt/homebrew/bin/tmux-select -L k ls < //dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\n[1]  + running    /opt/homebrew/bin/tmux-select -L k new-session -d -s x /bin/sh < /dev/null > \nx: 1 windows (created ?)\nZ0",
+      "chunks": 2
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

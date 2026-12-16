@@ -1,0 +1,6 @@
+$ diskutil list /dev/disk9
+[rc=0]
+/dev/disk9 (disk image):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        +64.0 MB    disk9
+   1:                        EFI EFI                     64.0 MB    disk9s1

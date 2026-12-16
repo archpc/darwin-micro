@@ -1,0 +1,149 @@
+fg38-16: rc=0 timeout=False dur=0.017 chunks=1 cmd=tmux -V
+   out=tmux -V;echo Z$? | tmux 3.8a | Z0
+fg38-16: rc=0 timeout=False dur=0.034 chunks=1 cmd=tmux -L fg new-session -d -s x /bin/sh
+   out=tmux -L fg new-session -d -s x /bin/sh;echo Z$? | Z0
+fg38-16: rc=0 timeout=False dur=0.008 chunks=1 cmd=jobs
+   out=jobs;echo Z$? | Z0
+fg38-16: rc=0 timeout=False dur=0.030 chunks=1 cmd=tmux -L fg ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=tmux -L fg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$? | x: 1 windows (created ?) | Z0
+fg38-16: rc=0 timeout=False dur=0.017 chunks=2 cmd=tmux -L fg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L fg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+fg38-16: rc=0 timeout=False dur=0.010 chunks=1 cmd=/usr/libexec/fsinfo
+   out=/usr/libexec/fsinfo;echo Z$? | blocks=4096 bsize=4096 bfree=358 bavail=318 free_bytes=1466368 | Z0
+bgjobs38-16: rc=0 timeout=False dur=0.014 chunks=2 cmd=tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG $$!;echo Z$? | [1] 27 | BG27 | Z0
+bgjobs38-16: rc=0 timeout=False dur=1.032 chunks=1 cmd=sleep 1; jobs -l
+   out=sleep 1; jobs -l;echo Z$? | [1]  + done       tmux -L bg new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1 | Z0
+bgjobs38-16: rc=0 timeout=False dur=0.030 chunks=1 cmd=tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$? | x: 1 windows (created ?) | Z0
+bgjobs38-16: rc=0 timeout=False dur=0.011 chunks=2 cmd=tmux -L bg new-window -d -t x '/bin/sh -c "sleep 1; echo BGOK >/tmp/bg"' </dev/null >/tmp/n 2>&1
+   out=tmux -L bg new-window -d -t x '/bin/sh -c "sleep 1; echo BGOK >/tmp/bg"'   </dev/null >/tmp/n 2>&1;echo Z$? | Z0
+bgjobs38-16: rc=0 timeout=False dur=2.022 chunks=1 cmd=sleep 2; cat /tmp/bg
+   out=sleep 2; cat /tmp/bg;echo Z$? | BGOK | Z0
+bgjobs38-16: rc=0 timeout=False dur=0.024 chunks=2 cmd=tmux -L bg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L bg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+workflow38-16: rc=0 timeout=False dur=0.036 chunks=2 cmd=tmux -L w new-session -d -s x '/bin/sh -c "echo HELLO; sleep 60"'
+   out=tmux -L w new-session -d -s x '/bin/sh -c "echo HELLO; sleep 60"';echo Z $$? | Z0
+workflow38-16: rc=0 timeout=False dur=0.021 chunks=1 cmd=tmux -L w ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=tmux -L w ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$? | x: 1 windows (created ?) | Z0
+workflow38-16: rc=0 timeout=False dur=0.020 chunks=2 cmd=tmux -L w split-window -d -t x /bin/sh </dev/null >/tmp/s 2>&1; cat /tmp/s
+   out=tmux -L w split-window -d -t x /bin/sh </dev/null >/tmp/s 2>&1; cat /tmp //s;echo Z$? | Z0
+workflow38-16: rc=0 timeout=False dur=0.014 chunks=2 cmd=tmux -L w list-panes -t x -F '#{pane_id}' </dev/null >/tmp/p 2>&1; cat /tmp/p
+   out=tmux -L w list-panes -t x -F '#{pane_id}' </dev/null >/tmp/p 2>&1; cat / ttmp/p;echo Z$? | %0 | %1 | Z0
+workflow38-16: rc=0 timeout=False dur=1.029 chunks=2 cmd=sleep 1; tmux -L w capture-pane -p -t x.0 </dev/null >/tmp/c 2>&1; cat /tmp/c
+   out=sleep 1; tmux -L w capture-pane -p -t x.0 </dev/null >/tmp/c 2>&1; cat / ttmp/c;echo Z$? | HELLO |  |  |  |  |  |  |  |  |  |  |  | Z0
+workflow38-16: rc=0 timeout=False dur=0.025 chunks=2 cmd=tmux -L w kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L w kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+workflow38-16: rc=0 timeout=False dur=0.016 chunks=1 cmd=tmux -L w ls </dev/null >/tmp/e 2>&1; cat /tmp/e
+   out=tmux -L w ls </dev/null >/tmp/e 2>&1; cat /tmp/e;echo Z$? | no server running on /tmp/tmux-0/w | Z0
+pty38-16: rc=0 timeout=False dur=2.079 chunks=1 cmd=/usr/libexec/tmux-pty-test
+   out=/usr/libexec/tmux-pty-test;echo Z$? | TPTY pty=/dev/ttys000 pid=28 | TPTY out[239]=[>c[>q[?2026$p]10;?\]11;?\ | TPTY out[185]= |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [t] 0:sh*"localhost" 00:00 01-Jan-70 | TPTY out[116]= | TPTY out[185]= |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [t] 0:sh*"localhost" 00:00 01-Jan-70 | TPTY out[8]=PTY_OK |  | TPTY ok=1 status=0 | Z0
+pty38-16: rc=0 timeout=False dur=0.030 chunks=1 cmd=tmux ls </dev/null >/tmp/l0 2>&1; cat /tmp/l0
+   out=tmux ls </dev/null >/tmp/l0 2>&1; cat /tmp/l0;echo Z$? | t: 1 windows (created ?) | Z0
+pty38-16: rc=0 timeout=False dur=0.016 chunks=1 cmd=tmux -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=tmux -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$? | error connecting to /tmp/tmux-0/t (No such file or directory) | Z0
+pty38-16: rc=0 timeout=False dur=0.017 chunks=1 cmd=tmux kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+pty38-16: rc=0 timeout=False dur=0.017 chunks=2 cmd=tmux -L t kill-server </dev/null >/tmp/k2 2>&1; cat /tmp/k2
+   out=tmux -L t kill-server </dev/null >/tmp/k2 2>&1; cat /tmp/k2;echo Z$? | error connecting to /tmp/tmux-0/t (No such file or directory) | Z0
+timing38-16: rc=0 timeout=False dur=0.016 chunks=1 cmd=tmux -V
+   out=tmux -V;echo Z$? | tmux 3.8a | Z0
+timing38-16: rc=0 timeout=False dur=0.034 chunks=1 cmd=tmux -L a new-session -d -s x /bin/sh
+   out=tmux -L a new-session -d -s x /bin/sh;echo Z$? | Z0
+timing38-16: rc=0 timeout=False dur=0.022 chunks=2 cmd=tmux -L a kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L a kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+timing38-16: rc=0 timeout=False dur=0.026 chunks=1 cmd=tmux -L b new-session -d -s x /bin/sh
+   out=tmux -L b new-session -d -s x /bin/sh;echo Z$? | Z0
+timing38-16: rc=0 timeout=False dur=0.024 chunks=2 cmd=tmux -L b kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L b kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+timing38-16: rc=0 timeout=False dur=0.027 chunks=1 cmd=tmux -L c new-session -d -s x /bin/sh
+   out=tmux -L c new-session -d -s x /bin/sh;echo Z$? | Z0
+timing38-16: rc=0 timeout=False dur=0.024 chunks=2 cmd=tmux -L c kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L c kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+baseline-stall-16: rc=0 timeout=False dur=0.017 chunks=1 cmd=/opt/homebrew/bin/tmux-baseline-3.8a -V
+   out=/opt/homebrew/bin/tmux-baseline-3.8a -V;echo Z$? | tmux 3.8a | Z0
+baseline-stall-16: rc=None timeout=True dur=4.049 chunks=2 cmd=/opt/homebrew/bin/tmux-baseline-3.8a -L base new-session -d -s x /bin/sh
+   out=
+prior-next39-16: rc=0 timeout=False dur=0.016 chunks=1 cmd=/opt/homebrew/bin/tmux-next39-kqueue -V
+   out=/opt/homebrew/bin/tmux-next39-kqueue -V;echo Z$? | tmux next-3.9 | Z0
+prior-next39-16: rc=0 timeout=False dur=0.037 chunks=2 cmd=/opt/homebrew/bin/tmux-next39-kqueue -L n39 new-session -d -s x /bin/sh
+   out=/opt/homebrew/bin/tmux-next39-kqueue -L n39 new-session -d -s x /bin/sh; eecho Z$? | Z0
+prior-next39-16: rc=0 timeout=False dur=1.031 chunks=2 cmd=sleep 1; /opt/homebrew/bin/tmux-next39-kqueue -L n39 ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; /opt/homebrew/bin/tmux-next39-kqueue -L n39 ls </dev/null >/tmp //l 2>&1; cat /tmp/l;echo Z$? | x: 1 windows (created ?) | Z0
+prior-next39-16: rc=0 timeout=False dur=0.026 chunks=2 cmd=/opt/homebrew/bin/tmux-next39-kqueue -L n39 kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=/opt/homebrew/bin/tmux-next39-kqueue -L n39 kill-server </dev/null >/tmp //k 2>&1; cat /tmp/k;echo Z$? | Z0
+fg38-32: rc=0 timeout=False dur=0.017 chunks=1 cmd=tmux -V
+   out=tmux -V;echo Z$? | tmux 3.8a | Z0
+fg38-32: rc=0 timeout=False dur=0.034 chunks=1 cmd=tmux -L fg new-session -d -s x /bin/sh
+   out=tmux -L fg new-session -d -s x /bin/sh;echo Z$? | Z0
+fg38-32: rc=0 timeout=False dur=0.010 chunks=1 cmd=jobs
+   out=jobs;echo Z$? | Z0
+fg38-32: rc=0 timeout=False dur=0.030 chunks=1 cmd=tmux -L fg ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=tmux -L fg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$? | x: 1 windows (created ?) | Z0
+fg38-32: rc=0 timeout=False dur=0.017 chunks=2 cmd=tmux -L fg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L fg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+fg38-32: rc=0 timeout=False dur=0.010 chunks=1 cmd=/usr/libexec/fsinfo
+   out=/usr/libexec/fsinfo;echo Z$? | blocks=8192 bsize=4096 bfree=4390 bavail=4309 free_bytes=17981440 | Z0
+bgjobs38-32: rc=0 timeout=False dur=0.015 chunks=2 cmd=tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG $$!;echo Z$? | [1] 27 | BG27 | Z0
+bgjobs38-32: rc=0 timeout=False dur=1.032 chunks=1 cmd=sleep 1; jobs -l
+   out=sleep 1; jobs -l;echo Z$? | [1]  + done       tmux -L bg new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1 | Z0
+bgjobs38-32: rc=0 timeout=False dur=0.030 chunks=1 cmd=tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$? | x: 1 windows (created ?) | Z0
+bgjobs38-32: rc=0 timeout=False dur=0.011 chunks=2 cmd=tmux -L bg new-window -d -t x '/bin/sh -c "sleep 1; echo BGOK >/tmp/bg"' </dev/null >/tmp/n 2>&1
+   out=tmux -L bg new-window -d -t x '/bin/sh -c "sleep 1; echo BGOK >/tmp/bg"'   </dev/null >/tmp/n 2>&1;echo Z$? | Z0
+bgjobs38-32: rc=0 timeout=False dur=2.022 chunks=1 cmd=sleep 2; cat /tmp/bg
+   out=sleep 2; cat /tmp/bg;echo Z$? | BGOK | Z0
+bgjobs38-32: rc=0 timeout=False dur=0.025 chunks=2 cmd=tmux -L bg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L bg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+workflow38-32: rc=0 timeout=False dur=0.031 chunks=2 cmd=tmux -L w new-session -d -s x '/bin/sh -c "echo HELLO; sleep 60"'
+   out=tmux -L w new-session -d -s x '/bin/sh -c "echo HELLO; sleep 60"';echo Z $$? | Z0
+workflow38-32: rc=0 timeout=False dur=0.018 chunks=1 cmd=tmux -L w ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=tmux -L w ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$? | x: 1 windows (created ?) | Z0
+workflow38-32: rc=0 timeout=False dur=0.020 chunks=2 cmd=tmux -L w split-window -d -t x /bin/sh </dev/null >/tmp/s 2>&1; cat /tmp/s
+   out=tmux -L w split-window -d -t x /bin/sh </dev/null >/tmp/s 2>&1; cat /tmp //s;echo Z$? | Z0
+workflow38-32: rc=0 timeout=False dur=0.014 chunks=2 cmd=tmux -L w list-panes -t x -F '#{pane_id}' </dev/null >/tmp/p 2>&1; cat /tmp/p
+   out=tmux -L w list-panes -t x -F '#{pane_id}' </dev/null >/tmp/p 2>&1; cat / ttmp/p;echo Z$? | %0 | %1 | Z0
+workflow38-32: rc=0 timeout=False dur=1.029 chunks=2 cmd=sleep 1; tmux -L w capture-pane -p -t x.0 </dev/null >/tmp/c 2>&1; cat /tmp/c
+   out=sleep 1; tmux -L w capture-pane -p -t x.0 </dev/null >/tmp/c 2>&1; cat / ttmp/c;echo Z$? | HELLO |  |  |  |  |  |  |  |  |  |  |  | Z0
+workflow38-32: rc=0 timeout=False dur=0.026 chunks=2 cmd=tmux -L w kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L w kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+workflow38-32: rc=0 timeout=False dur=0.016 chunks=1 cmd=tmux -L w ls </dev/null >/tmp/e 2>&1; cat /tmp/e
+   out=tmux -L w ls </dev/null >/tmp/e 2>&1; cat /tmp/e;echo Z$? | no server running on /tmp/tmux-0/w | Z0
+pty38-32: rc=0 timeout=False dur=2.083 chunks=1 cmd=/usr/libexec/tmux-pty-test
+   out=/usr/libexec/tmux-pty-test;echo Z$? | TPTY pty=/dev/ttys000 pid=28 | TPTY out[239]=[>c[>q[?2026$p]10;?\]11;?\ | TPTY out[185]= |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [t] 0:sh*"localhost" 00:00 01-Jan-70 | TPTY out[116]= | TPTY out[185]= |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [t] 0:sh*"localhost" 00:00 01-Jan-70 | TPTY out[8]=PTY_OK |  | TPTY ok=1 status=0 | Z0
+pty38-32: rc=0 timeout=False dur=0.029 chunks=1 cmd=tmux ls </dev/null >/tmp/l0 2>&1; cat /tmp/l0
+   out=tmux ls </dev/null >/tmp/l0 2>&1; cat /tmp/l0;echo Z$? | t: 1 windows (created ?) | Z0
+pty38-32: rc=0 timeout=False dur=0.016 chunks=1 cmd=tmux -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=tmux -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$? | error connecting to /tmp/tmux-0/t (No such file or directory) | Z0
+pty38-32: rc=0 timeout=False dur=0.018 chunks=1 cmd=tmux kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+pty38-32: rc=0 timeout=False dur=0.017 chunks=2 cmd=tmux -L t kill-server </dev/null >/tmp/k2 2>&1; cat /tmp/k2
+   out=tmux -L t kill-server </dev/null >/tmp/k2 2>&1; cat /tmp/k2;echo Z$? | error connecting to /tmp/tmux-0/t (No such file or directory) | Z0
+timing38-32: rc=0 timeout=False dur=0.015 chunks=1 cmd=tmux -V
+   out=tmux -V;echo Z$? | tmux 3.8a | Z0
+timing38-32: rc=0 timeout=False dur=0.034 chunks=1 cmd=tmux -L a new-session -d -s x /bin/sh
+   out=tmux -L a new-session -d -s x /bin/sh;echo Z$? | Z0
+timing38-32: rc=0 timeout=False dur=0.022 chunks=2 cmd=tmux -L a kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L a kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+timing38-32: rc=0 timeout=False dur=0.026 chunks=1 cmd=tmux -L b new-session -d -s x /bin/sh
+   out=tmux -L b new-session -d -s x /bin/sh;echo Z$? | Z0
+timing38-32: rc=0 timeout=False dur=0.025 chunks=2 cmd=tmux -L b kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L b kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+timing38-32: rc=0 timeout=False dur=0.026 chunks=1 cmd=tmux -L c new-session -d -s x /bin/sh
+   out=tmux -L c new-session -d -s x /bin/sh;echo Z$? | Z0
+timing38-32: rc=0 timeout=False dur=0.025 chunks=2 cmd=tmux -L c kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=tmux -L c kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$? | Z0
+baseline-stall-32: rc=0 timeout=False dur=0.015 chunks=1 cmd=/opt/homebrew/bin/tmux-baseline-3.8a -V
+   out=/opt/homebrew/bin/tmux-baseline-3.8a -V;echo Z$? | tmux 3.8a | Z0
+baseline-stall-32: rc=None timeout=True dur=4.019 chunks=2 cmd=/opt/homebrew/bin/tmux-baseline-3.8a -L base new-session -d -s x /bin/sh
+   out=
+prior-next39-32: rc=0 timeout=False dur=0.025 chunks=1 cmd=/opt/homebrew/bin/tmux-next39-kqueue -V
+   out=/opt/homebrew/bin/tmux-next39-kqueue -V;echo Z$? | tmux next-3.9 | Z0
+prior-next39-32: rc=0 timeout=False dur=0.038 chunks=2 cmd=/opt/homebrew/bin/tmux-next39-kqueue -L n39 new-session -d -s x /bin/sh
+   out=/opt/homebrew/bin/tmux-next39-kqueue -L n39 new-session -d -s x /bin/sh; eecho Z$? | Z0
+prior-next39-32: rc=0 timeout=False dur=1.031 chunks=2 cmd=sleep 1; /opt/homebrew/bin/tmux-next39-kqueue -L n39 ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; /opt/homebrew/bin/tmux-next39-kqueue -L n39 ls </dev/null >/tmp //l 2>&1; cat /tmp/l;echo Z$? | x: 1 windows (created ?) | Z0
+prior-next39-32: rc=0 timeout=False dur=0.025 chunks=2 cmd=/opt/homebrew/bin/tmux-next39-kqueue -L n39 kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k
+   out=/opt/homebrew/bin/tmux-next39-kqueue -L n39 kill-server </dev/null >/tmp //k 2>&1; cat /tmp/k;echo Z$? | Z0
+DONE ['baseline-stall-16', 'baseline-stall-32', 'bgjobs38-16', 'bgjobs38-32', 'fg38-16', 'fg38-32', 'prior-next39-16', 'prior-next39-32', 'pty38-16', 'pty38-32', 'timing38-16', 'timing38-32', 'workflow38-16', 'workflow38-32']

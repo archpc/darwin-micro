@@ -1,0 +1,91 @@
+tools-a: boot=2.344s chunks=14
+  rc=0 timeout=False dur=0.024 cmd=mkdir -p /w; printf 'ALPHA\nbeta\n' > /w/n
+    out=mkdir -p /w; printf 'ALPHA\nbeta\n' > /w/n;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.016 cmd=sha256sum /w/n
+    out=sha256sum /w/n;echo Z$?\n95bf16eedd9777373f37c55341fb87d46ed6d3c184953579dc313bc84e7e0834  /w/n\nZ0
+  rc=0 timeout=False dur=0.017 cmd=cksum /w/n
+    out=cksum /w/n;echo Z$?\n3514532312 11 /w/n\nZ0
+  rc=0 timeout=False dur=0.017 cmd=base64 /w/n
+    out=base64 /w/n;echo Z$?\nQUxQSEEKYmV0YQo=\nZ0
+  rc=0 timeout=False dur=0.017 cmd=od -An -tx1 /w/n
+    out=od -An -tx1 /w/n;echo Z$?\n           41  4c  50  48  41  0a  62  65  74  61  0a                    \n\nZ0
+  rc=0 timeout=False dur=0.017 cmd=hexdump -C /w/n
+    out=hexdump -C /w/n;echo Z$?\n00000000  41 4c 50 48 41 0a 62 65  74 61 0a                 |ALPHA.beta.|\n0000000b\nZ0
+  rc=0 timeout=False dur=0.023 cmd=base64 /w/n > /w/b; base64 -d /w/b > /w/r
+    out=base64 /w/n > /w/b; base64 -d /w/b > /w/r;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.011 cmd=cmp /w/n /w/r && echo CMPOK
+    out=cmp /w/n /w/r && echo CMPOK;echo Z$?\nCMPOK\nZ0
+  rc=0 timeout=False dur=0.022 cmd=printf 'AAEC/w==' | base64 -d > /w/x
+    out=printf 'AAEC/w==' | base64 -d > /w/x;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.018 cmd=od -An -tx1 /w/x; base64 /w/x
+    out=od -An -tx1 /w/x; base64 /w/x;echo Z$?\n           00  01  02  ff                                                \n\nAAEC/w==\nZ0
+  rc=0 timeout=False dur=0.017 cmd=sha256sum /w/x; cksum /w/x
+    out=sha256sum /w/x; cksum /w/x;echo Z$?\n3d1f57c984978ef98a18378c8166c1cb8ede02c03eeb6aee7e2f121dfeee3e56  /w/x\n2107141715 4 /w/x\nZ0
+  rc=1 timeout=False dur=0.011 cmd=printf 'ABCE\n' > /w/y; cmp /w/n /w/y
+    out=printf 'ABCE\n' > /w/y; cmp /w/n /w/y;echo Z$?\n/w/n /w/y differ: byte 2, line 1\nZ1
+  rc=0 timeout=False dur=0.017 cmd=cmp -s /w/n /w/y; echo CMPDIFF$?
+    out=cmp -s /w/n /w/y; echo CMPDIFF$?;echo Z$?\nCMPDIFF1\nZ0
+  rc=0 timeout=False dur=0.011 cmd=command -v diff; echo DIFFRC$?
+    out=command -v diff; echo DIFFRC$?;echo Z$?\nDIFFRC1\nZ0
+tools-b: boot=2.349s chunks=9
+  rc=0 timeout=False dur=0.002 cmd=printf 'a\nDERIVED\n' > /tmp/s
+    out=printf 'a\nDERIVED\n' > /tmp/s;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.023 cmd=sha256sum < /tmp/s
+    out=sha256sum < /tmp/s;echo Z$?\n2d7e3a2c2ef4230ac36c166c324a57206d8ea79f1ec165d43a8960fae24b04be  -\nZ0
+  rc=0 timeout=False dur=0.017 cmd=base64 < /tmp/s
+    out=base64 < /tmp/s;echo Z$?\nYQpERVJJVkVECg==\nZ0
+  rc=0 timeout=False dur=0.022 cmd=printf 'x\n' | sha256sum
+    out=printf 'x\n' | sha256sum;echo Z$?\n73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac  -\nZ0
+  rc=0 timeout=False dur=0.017 cmd=printf 'QUJD\n' | base64 -d; echo B64DEC$?
+    out=printf 'QUJD\n' | base64 -d; echo B64DEC$?;echo Z$?\nABCB64DEC0\nZ0
+  rc=0 timeout=False dur=0.017 cmd=printf 'not!base64' | base64 -d; echo B64BAD$?
+    out=printf 'not!base64' | base64 -d; echo B64BAD$?;echo Z$?\nbase64: invalid character 0x21\nB64BAD1\nZ0
+  rc=0 timeout=False dur=0.012 cmd=cksum < /tmp/s
+    out=cksum < /tmp/s;echo Z$?\n831406031 10\nZ0
+  rc=0 timeout=False dur=0.023 cmd=printf '' > /tmp/e; base64 /tmp/e | od -An -tx1
+    out=printf '' > /tmp/e; base64 /tmp/e | od -An -tx1;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.011 cmd=sha256sum /nope; echo MISSING$?
+    out=sha256sum /nope; echo MISSING$?;echo Z$?\nsha256sum: /nope: No such file or directory\nMISSING1\nZ0
+terminfo-a: boot=2.345s chunks=10
+  rc=0 timeout=False dur=0.011 cmd=ls -l /usr/share/terminfo/74/tmux-256color /usr/share/terminfo/73/screen /usr/share/terminfo/73/screen-256color
+    out=ls -l /usr/share/terminfo/74/tmux-256color /usr/share/terminfo/73/screen   /usr/share/terminfo/73/screen-256color;echo Z$?\n-rw-r--r--@ 1 root  wheel  1587 Dec 16  2026 /usr/share/terminfo/73/screen\n-rw-r--r--@ 1 root  wheel  1912 Dec 16  2026 /usr/share/terminfo/73/screen-256color\n-rw-r--r--@ 1 root  wheel  2010 Dec 16  2026 /usr/share/terminfo/74/tmux-25
+  rc=0 timeout=False dur=0.016 cmd=ls -l /opt/homebrew/Cellar/ncurses/6.6/share/terminfo
+    out=ls -l /opt/homebrew/Cellar/ncurses/6.6/share/terminfo;echo Z$?\nlrwxr-xr-x@ 1 501  20  19 Dec 16  2026 /opt/homebrew/Cellar/ncurses/6.6/share/terminfo -> /usr/share/terminfo\nZ0
+  rc=0 timeout=False dur=0.011 cmd=printf 'ALPHA\nbeta\n' > /tmp/n
+    out=printf 'ALPHA\nbeta\n' > /tmp/n;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.024 cmd=TERM=tmux-256color less -F /tmp/n </dev/null
+    out=TERM=tmux-256color less -F /tmp/n </dev/null;echo Z$?\nALPHA\nbeta\nZ0
+  rc=0 timeout=False dur=0.024 cmd=printf 'q!\n' | TERM=tmux-256color vim -es /tmp/n
+    out=printf 'q!\n' | TERM=tmux-256color vim -es /tmp/n;echo Z$?\nvm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in vim [31] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNTZ0
+  rc=0 timeout=False dur=0.009 cmd=TERM=screen less -F /tmp/n </dev/null
+    out=TERM=screen less -F /tmp/n </dev/null;echo Z$?\nALPHA\nbeta\nZ0
+  rc=0 timeout=False dur=0.022 cmd=printf 'q!\n' | TERM=screen vim -es /tmp/n
+    out=printf 'q!\n' | TERM=screen vim -es /tmp/n;echo Z$?\nvm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in vim [34] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNTZ0
+  rc=0 timeout=False dur=0.016 cmd=printf 'q!\n' | TERM=vt100 vim -es /tmp/n
+    out=printf 'q!\n' | TERM=vt100 vim -es /tmp/n;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.012 cmd=TERM=xterm-256color less -F /tmp/n </dev/null
+    out=TERM=xterm-256color less -F /tmp/n </dev/null;echo Z$?\nALPHA\nbeta\nZ0
+hf1-a: boot=2.348s chunks=10
+  rc=0 timeout=False dur=0.007 cmd=mkdir -p /w; printf 'ALPHA\nbeta\n' > /w/n
+    out=mkdir -p /w; printf 'ALPHA\nbeta\n' > /w/n;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.023 cmd=sed -i '' 's/ALPHA/DERIVED/' /w/n; cat /w/n
+    out=sed -i '' 's/ALPHA/DERIVED/' /w/n; cat /w/n;echo Z$?\nDERIVED\nbeta\nZ0
+  rc=0 timeout=False dur=0.011 cmd=printf 'sha256sum "$1"; cksum "$1"\n' > /w/h; chmod +x /w/h
+    out=printf 'sha256sum "$1"; cksum "$1"\n' > /w/h; chmod +x /w/h;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.019 cmd=sh /w/h /w/n
+    out=sh /w/h /w/n;echo Z$?\n4896e370bbaaaf46236733fc028f91b51ba41f4f23486f728b193393ec73731f  /w/n\n334976697 13 /w/n\nZ0
+  rc=0 timeout=False dur=0.021 cmd=sha256sum /w/n > /w/n.sha; base64 /w/n > /w/n.b64
+    out=sha256sum /w/n > /w/n.sha; base64 /w/n > /w/n.b64;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.017 cmd=cat /w/n.sha; cat /w/n.b64
+    out=cat /w/n.sha; cat /w/n.b64;echo Z$?\n4896e370bbaaaf46236733fc028f91b51ba41f4f23486f728b193393ec73731f  /w/n\nREVSSVZFRApiZXRhCg==\nZ0
+  rc=0 timeout=False dur=0.020 cmd=printf '%%s/beta/BETA/\nwq\n' | TERM=vt100 vim -es /w/n
+    out=printf '%%s/beta/BETA/\nwq\n' | TERM=vt100 vim -es /w/n;echo Z$?\nvm: host_statistics64() count is larger than expected (actual:104 > HOST_VM_INFO64_COUNT:62). This is most likely a bug in vim [39] and is likely to result in memory corruption. The buffer count must be passed in units of integer_t's. HOST_VM_INFO64_COUNTZ0
+  rc=0 timeout=False dur=0.015 cmd=cat /w/n; sha256sum /w/n
+    out=cat /w/n; sha256sum /w/n;echo Z$?\nDERIVED\nBETA\nf3a6fca088b981087346e24db62654f4266602af7612332aca6e3eae53b53a69  /w/n\nZ0
+hf1-reopen: boot=2.349s chunks=6
+  rc=0 timeout=False dur=0.010 cmd=mkdir -p /w; printf 'SAVED\nline2\n' > /w/saved
+    out=mkdir -p /w; printf 'SAVED\nline2\n' > /w/saved;echo Z$?\nZ0
+  rc=0 timeout=False dur=0.029 cmd=sha256sum /w/saved > /w/saved.sha; base64 /w/saved > /w/saved.b64; cat /w/saved.sha
+    out=sha256sum /w/saved > /w/saved.sha; base64 /w/saved > /w/saved.b64; cat / ww/saved.sha;echo Z$?\n44f94c25a6eb093c56b4b11a63d62f89789101805ed7a45f676d63a53469227a  /w/saved\nZ0
+  rc=0 timeout=False dur=0.026 cmd=cat /w/saved; sha256sum /w/saved; cat /w/saved.b64
+    out=cat /w/saved; sha256sum /w/saved; cat /w/saved.b64;echo Z$?\nSAVED\nline2\n44f94c25a6eb093c56b4b11a63d62f89789101805ed7a45f676d63a53469227a  /w/saved\nU0FWRUQKbGluZTIK\nZ0

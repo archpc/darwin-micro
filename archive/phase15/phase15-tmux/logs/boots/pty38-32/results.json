@@ -1,0 +1,46 @@
+{
+  "image": "/Users/sein/Code/phase15-tmux/work/boots/pty38-32/image.img",
+  "boot_ok": true,
+  "boot_time": 2.340982875,
+  "chunks": 5,
+  "bytes": 224,
+  "results": [
+    {
+      "cmd": "/usr/libexec/tmux-pty-test",
+      "rc": 0,
+      "dur": 2.081558417000001,
+      "timeout": false,
+      "raw_b64": "LwgvdXNyL2xpYmV4ZWMvdG11eC1wdHktdGVzdDtlY2hvIFokPxtbPzIwMDRsDQ0NClRQVFkgcHR5PS9kZXYvdHR5czAwMCBwaWQ9MjgNDQpUUFRZIG91dFsyMzldPRtbPzEwNDloG1tIG1syShtbPzFoGz0bWz8xMmwbWz8yNWgbWz8xMDAwbBtbPzEwMDJsG1s/MTAwM2wbWz8xMDA2bBtbPzEwMDVsG1s/MjAwNGgbWz8yMDMxaBtbPzk5Nm4bKEIbW20bWz8xMmwbWz8yNWgbWz8xMDA2bBtbPzEwMDBsG1s/MTAwMmwbWz8xMDAzbBtbYxtbPmMbWz5xG1s/MjAyNiRwG10xMDs/G1wbXTExOz8bXBtbPzEwMDZsG1s/MTAwMGwbWz8xMDAybBtbPzEwMDNsG1s/MTAwNmgbWz8xMDAwaBtbPzEwMDJoDQ0KVFBUWSBvdXRbMTg1XT0bWz8yNWwbW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NClt0XSAbWzRtMDpzaCobKEIbW20ibG9jYWxob3N0IiAwMDowMCAwMS1KYW4tNzAbKEIbW20bWz8xMmwbWz8yNWgNDQpUUFRZIG91dFsxMTZdPRtbMTh0G1sxNHQbKEIbW20bWz8xMmwbWz8yNWgbWz8xMDA2bBtbPzEwMDBsG1s/MTAwMmwbWz8xMDAzbBtbPzEwMDZsG1s/MTAwMGwbWz8xMDAybBtbPzEwMDNsG1s/MTAwNmgbWz8xMDAwaBtbPzEwMDJoDQ0KVFBUWSBvdXRbMTg1XT0bWz8yNWwbW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NChtbSw0NDQobW0sNDQ0KG1tLDQ0NClt0XSAbWzRtMDpzaCobKEIbW20ibG9jYWxob3N0IiAwMDowMCAwMS1KYW4tNzAbKEIbW20bWz8xMmwbWz8yNWgNDQpUUFRZIG91dFs4XT1QVFlfT0sNDQ0KDQ0KVFBUWSBvaz0xIHN0YXR1cz0wDQ0KWjAN",
+      "out": "/usr/libexec/tmux-pty-test;echo Z$?\nTPTY pty=/dev/ttys000 pid=28\nTPTY out[239]=\u001b[>c\u001b[>q\u001b[?2026$p\u001b]10;?\u001b\\\u001b]11;?\u001b\\\nTPTY out[185]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*\"localhost\" 00:00 01-Jan-70\nTPTY out[116]=\nTPTY out[185]=\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n[t] 0:sh*\"localhost\" 00:00 01-Jan-70\nTPTY out[8]=PTY_OK\n\nTPTY ok=1 status=0\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "tmux ls </dev/null >/tmp/l0 2>&1; cat /tmp/l0",
+      "rc": 0,
+      "dur": 0.029369332999999997,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IGxzIDwvZGV2L251bGwgPi90bXAvbDAgMj4mMTsgY2F0IC90bXAvbDA7ZWNobyBaJD8bWz8yMDA0bA0NDQp0OiAxIHdpbmRvd3MgKGNyZWF0ZWQgPykNDQpaMA0=",
+      "out": "tmux ls </dev/null >/tmp/l0 2>&1; cat /tmp/l0;echo Z$?\nt: 1 windows (created ?)\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "tmux capture-pane -p -t t </dev/null >/tmp/c 2>&1; cat /tmp/c",
+      "rc": 0,
+      "dur": 0.016930042000000256,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IGNhcHR1cmUtcGFuZSAtcCAtdCB0IDwvZGV2L251bGwgPi90bXAvYyAyPiYxOyBjYXQgL3RtcC9jO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KUFRZX09LDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KDQ0KWjAN",
+      "out": "tmux capture-pane -p -t t </dev/null >/tmp/c 2>&1; cat /tmp/c;echo Z$?\nPTY_OK\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "tmux kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k",
+      "rc": 0,
+      "dur": 0.016935709000000188,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IGtpbGwtc2VydmVyIDwvZGV2L251bGwgPi90bXAvayAyPiYxOyBjYXQgL3RtcC9rO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWjAN",
+      "out": "tmux kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$?\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "0d2a726cb4539d819556466bb65bc29379b4ceac9b73097421d75b650e10feff"
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "phase15-serial-final-component-gate-match-v1",
+  "reason_prior_gate_still_valid": "Kernel, fixture, source, loader source, root image and candidate image hashes are identical to the components used by the passing 12,000-write / 1,204,800-byte / 1,919.9 s sustained gate. This follow-up changed only controller/evidence scripts and added bounded single-write enforcement.",
+  "components": {
+    "candidate_image": {
+      "path": "work/candidate-image/darwin-mu-vz.img",
+      "sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+      "expected": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+      "matches_prior_gate_component": true
+    },
+    "kernel": {
+      "path": "darwin-mu/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric",
+      "sha256": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a",
+      "expected": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a",
+      "matches_prior_gate_component": true
+    },
+    "extracted_KERNEL.MACHO": {
+      "path": "work/candidate-extract/EFI/BOOT/KERNEL.MACHO",
+      "sha256": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a",
+      "expected": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a",
+      "matches_prior_gate_component": true
+    },
+    "root32.hfs": {
+      "path": "work/candidate-image/root32.hfs",
+      "sha256": "3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387",
+      "expected": "3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387",
+      "matches_prior_gate_component": true
+    },
+    "extracted_ROOT.HFS": {
+      "path": "work/candidate-extract/EFI/BOOT/ROOT.HFS",
+      "sha256": "3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387",
+      "expected": "3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387",
+      "matches_prior_gate_component": true
+    },
+    "gate_fixture": {
+      "path": "work/gate-build/serial-gate-fixture",
+      "sha256": "5276d97ef303a2b6745fa1645cbb55cc74d0069d811e161f3740737961e6d7a8",
+      "expected": "5276d97ef303a2b6745fa1645cbb55cc74d0069d811e161f3740737961e6d7a8",
+      "matches_prior_gate_component": true
+    },
+    "pe_serial.c": {
+      "path": "darwin-mu/xnu/pexpert/arm/pe_serial.c",
+      "sha256": "352276ccf77411780b63f26286fe134e6cf571017320265434dace86afcad730",
+      "expected": "352276ccf77411780b63f26286fe134e6cf571017320265434dace86afcad730",
+      "matches_prior_gate_component": true
+    },
+    "extracted_BOOTAA64.EFI": {
+      "path": "work/candidate-extract/EFI/BOOT/BOOTAA64.EFI",
+      "sha256": "23b3874185ba00e9b9cbb34e0b6d3e0081d1844684d90ed2aa88988beefc0abd",
+      "expected": "23b3874185ba00e9b9cbb34e0b6d3e0081d1844684d90ed2aa88988beefc0abd",
+      "matches_prior_gate_component": true
+    },
+    "loader.c": {
+      "path": "work/image-build/xnu-early/loader.c",
+      "sha256": "5dd5239a7eea8b1eed7b06e4d36ce3c5a416764c2409de0a621f4ed267ac8f0f",
+      "expected": "5dd5239a7eea8b1eed7b06e4d36ce3c5a416764c2409de0a621f4ed267ac8f0f",
+      "matches_prior_gate_component": true
+    },
+    "pe_serial.o": {
+      "path": "darwin-mu/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/pexpert/DEVELOPMENT/pe_serial.o",
+      "sha256": "1ea2ba5fd339a0b5f7151073aec17fb976a91d81cdecc60b232c950d17e51cb2",
+      "expected": "1ea2ba5fd339a0b5f7151073aec17fb976a91d81cdecc60b232c950d17e51cb2",
+      "matches_prior_gate_component": true
+    }
+  },
+  "all_components_match": true,
+  "gate_result": {
+    "status": "pass",
+    "all_checks_pass": true,
+    "writes_sent": 12000,
+    "bytes_sent": 1204800,
+    "first_write_to_receipt_s": 1919.91509,
+    "receipt_stream_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+    "receipt_file_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+    "image_src_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "image_matches_final_candidate": true,
+    "image_after_matches_final_candidate": true
+  },
+  "independent_verification": {
+    "all_checks_pass": true,
+    "candidate_image_sha256_now": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "matches_final_candidate": true
+  },
+  "gate_disk_img_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+  "gate_disk_img_matches_final_candidate": true,
+  "pass": true
+}

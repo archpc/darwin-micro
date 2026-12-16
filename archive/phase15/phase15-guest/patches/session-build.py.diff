@@ -1,0 +1,11 @@
+--- /Users/sein/Code/darwin-micro/.worktrees/darwin-micro-work-vz/support/session-build.py	2026-12-15 11:57:18
++++ darwin-mu/support/session-build.py	2026-12-16 06:33:18
+@@ -50,7 +50,7 @@
+     assert '@@ABIDECLS@@' in text
+     header.write_text(text.replace('@@ABIDECLS@@', '/* Standalone: no historical ABI aliases. */'))
+     run(['make', '-j8'], work, log)
+-    run(['/usr/bin/tic', '-x', '-e', 'vt100,vt102,vt220,xterm,xterm-256color,ansi,dumb',
++    run(['/usr/bin/tic', '-x', '-e', 'vt100,vt102,vt220,xterm,xterm-256color,ansi,dumb,tmux-256color,screen,screen-256color',
+          '-o', work / 'terminfo', ROOT / 'ncurses/ncurses/misc/terminfo.src'], work, log)
+ 
+ 

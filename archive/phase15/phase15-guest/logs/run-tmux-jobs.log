@@ -1,0 +1,12 @@
+tmux-fix-bg-jobs: rc=0 timeout=False dur=0.007 cmd=tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=tmux -L bg new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG $$!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-fix-bg-jobs: rc=0 timeout=False dur=1.043 cmd=sleep 1; jobs -l; tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; jobs -l; tmux -L bg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo   Z$?\n[1]  + 27 running    tmux -L bg new-session -d -s x /bin/sh < /dev/null > /tmp/o 2>&1\nx: 1 windows (created ?)\nZ0
+tmux-select-bg-jobs: rc=0 timeout=False dur=0.023 cmd=/opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=/opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh </dev/nul ll >/tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-select-bg-jobs: rc=0 timeout=False dur=1.052 cmd=sleep 1; jobs -l; /opt/homebrew/bin/tmux-select -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; jobs -l; /opt/homebrew/bin/tmux-select -L t ls </dev/null >/tmp //l 2>&1; cat /tmp/l;echo Z$?\n[1]  + 27 running    /opt/homebrew/bin/tmux-select -L t new-session -d -s x /bin/sh < /dev/null > \nx: 1 windows (created ?)\nZ0
+tmux-kq-bg-jobs: rc=0 timeout=False dur=0.023 cmd=/opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh </dev/null >/tmp/o 2>&1 & echo BG$!
+   out=/opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh </dev/null > //tmp/o 2>&1 & echo BG$!;echo Z$?\n[1] 27\nBG27\nZ0
+tmux-kq-bg-jobs: rc=0 timeout=False dur=1.051 cmd=sleep 1; jobs -l; /opt/homebrew/bin/tmux-src -L t ls </dev/null >/tmp/l 2>&1; cat /tmp/l
+   out=sleep 1; jobs -l; /opt/homebrew/bin/tmux-src -L t ls </dev/null >/tmp/l  22>&1; cat /tmp/l;echo Z$?\n[1]  + done       /opt/homebrew/bin/tmux-src -L t new-session -d -s x /bin/sh < /dev/null >  2>\nx: 1 windows (created ?)\nZ0

@@ -1,0 +1,18 @@
+path,role,type,size,blocks_bytes,sha256,target
+bin/base64,tool,file,34408,36864,773b09773dd58db67e14f111732b5e13477632f770c426ef5f06e98d388138fa,
+bin/cksum,tool,file,53160,53248,ed55b3fa6cbfe98f937d7e1faba51c63be9aae6da0c2ac76dbe385cbf0c9e43a,
+bin/cmp,tool,file,34256,36864,72256ab4b4c61dfbee7e3c51367a1a7c01b5b59ea150a78c27821b0757844560,
+bin/hexdump,symlink->od,symlink,2,0,,od
+bin/od,tool,file,60096,61440,1c272167bd4e01c7b12695128be26c583afd868032302fba11295744146b1b93,
+bin/sha256sum,tool,file,36504,36864,7df0c690514c040f08d59e64bbd656f22f0d81501b52621bd7bc35e7748645db,
+opt/homebrew/Cellar/ncurses/6.6/share/terminfo,terminfo-search-symlink,symlink,19,0,,/usr/share/terminfo
+usr/libexec/fsinfo,optional measurement probe,file,33928,36864,132f91ee59e9b0b3e009b5ead6650e36fb2c556c7754f83b69014f5b6a966a86,
+usr/share/terminfo/73/screen,terminfo,file,1587,4096,57c2888ffb9d7632381dc6191657abda998ca5f0958ad5787f848ff2206198f9,
+usr/share/terminfo/73/screen-256color,terminfo,file,1912,4096,13fd658c693283ffb495d7f473bf525422e312e199bff6e64abdb70db5b22f46,
+usr/share/terminfo/74/tmux-256color,terminfo,file,2010,4096,034948b69f5d18a18379e0a1443c615c6535c8d5ea5adfd92690be12b0de7414,
+usr/share/zsh/functions/_base64,zsh completion for new tools,file,2085,4096,78431d0c29cc2ab0e65e6fd2def8f6efd19cd86c231ca63780f4be730fc4a02f,
+usr/share/zsh/functions/_cksum,zsh completion for new tools,file,3970,4096,2f106934e0f38b8a2c0452f48adf2bc0753b6957b054030051f9873dae1d5a5a,
+usr/share/zsh/functions/_cmp,zsh completion for new tools,file,1123,4096,7a07d9eb9f76cede5b60f74a1539d0d54734d9ea8f905f2ad6db027ff2a467ab,
+usr/share/zsh/functions/_hexdump,zsh completion for new tools,file,1329,4096,d38631299ff4a2844ed7e1fac63809904d6453604110a86f9285483e634c983a,
+usr/share/zsh/functions/_md5sum,zsh completion for new tools,file,1809,4096,7551f382ddda7aee925f044ec69b56c1d26d9effb2ec756b2ec3a03598edce8d,
+usr/share/zsh/functions/_od,zsh completion for new tools,file,2971,4096,051daa0a396130ea0924c7a7756842cadab6d4214de18f858e7aaa0722ec12fe,

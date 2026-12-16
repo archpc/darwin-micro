@@ -1,0 +1,19 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/tmux-base-fg-env/image.img",
+  "boot_ok": true,
+  "boot_time": 2.348497625,
+  "chunks": 2,
+  "bytes": 70,
+  "results": [
+    {
+      "cmd": "TERMINFO=/usr/share/terminfo tmux -L b new -d -s x 'echo hi'",
+      "rc": null,
+      "dur": 5.037442500000001,
+      "timeout": true,
+      "raw_b64": "",
+      "out": "",
+      "chunks": 2
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

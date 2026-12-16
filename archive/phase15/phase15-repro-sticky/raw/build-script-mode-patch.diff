@@ -1,0 +1,12 @@
+--- /Users/sein/Code/phase15-repro/ref/build-deterministic-full.sh	2026-12-16 03:19:08
++++ ref/build-deterministic-full.sh	2026-12-16 07:32:23
+@@ -21,7 +21,8 @@
+ # 1. HFS+ root image with deterministic metadata patch.
+ python3 "$HERE/root-image.py" --tree "$BASE/root-tree" --output "$BASE/root.raw.hfs" --size 16m \
+   > "$BASE/logs/root-image.stdout.log" 2> "$BASE/logs/root-image.stderr.log"
+-python3 "$DET" hfs "$BASE/root.raw.hfs" --output "$BASE/root.hfs" > "$BASE/logs/hfs-patch.json"
++python3 "$DET" hfs "$BASE/root.raw.hfs" --modes-from-tree "$BASE/root-tree" \
++  --output "$BASE/root.hfs" > "$BASE/logs/hfs-patch.json"
+ 
+ # 2. Loader object + PE/EFI with fixed COFF TimeDateStamp.
+ clang -target aarch64-unknown-windows -ffreestanding -fno-stack-protector -fshort-wchar -O2 \

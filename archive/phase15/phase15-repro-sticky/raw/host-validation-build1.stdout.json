@@ -1,0 +1,41 @@
+{
+  "all_pass": true,
+  "problems": [],
+  "fsck_msdos_rc": 0,
+  "fsck_msdos_output": "** /dev/rdisk9s1\n** Phase 1 - Preparing FAT\n** Phase 2 - Checking Directories\n** Phase 3 - Checking for Orphan Clusters\nWarning: 5 files, 34674 KiB free (17337 clusters)\n",
+  "mountpoint": "/Volumes/EFI",
+  "files": [
+    "EFI",
+    "EFI/BOOT",
+    "EFI/BOOT/BOOTAA64.EFI",
+    "EFI/BOOT/KERNEL.MACHO",
+    "EFI/BOOT/ROOT.HFS"
+  ],
+  "payloads": {
+    "EFI/BOOT/BOOTAA64.EFI": {
+      "size": 15872,
+      "sha256": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f",
+      "src_sha256": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f",
+      "equal": true
+    },
+    "EFI/BOOT/KERNEL.MACHO": {
+      "size": 11510928,
+      "sha256": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8",
+      "src_sha256": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8",
+      "equal": true
+    },
+    "EFI/BOOT/ROOT.HFS": {
+      "size": 16777216,
+      "sha256": "49ea3426cea8271d3f456aa0fe07e24961af45b25ece89546c0617f1d67f14c6",
+      "src_sha256": "49ea3426cea8271d3f456aa0fe07e24961af45b25ece89546c0617f1d67f14c6",
+      "equal": true
+    }
+  },
+  "hfs_mountpoint": "/Volumes/XNURoot",
+  "hfs_tree_diff": {
+    "rc": 0,
+    "output": ""
+  },
+  "image_unchanged": true,
+  "hfs_unchanged": true
+}

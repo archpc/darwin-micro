@@ -1,0 +1,842 @@
+{
+  "artifacts": {
+    "boot_serial_logs": "raw/vz/{quickboot,suite/*,timed/*}/serial.log",
+    "candidate_image": "/Users/sein/Code/phase15-repro/work/build1/esp.img",
+    "manifest_files": "raw/manifests/build{1,2,3-mtime}/",
+    "raw_logs": "raw/",
+    "reference_scripts": "ref/",
+    "report": "REPORT.md",
+    "sha256sums": "SHA256SUMS"
+  },
+  "boot_validation": {
+    "quickboot": {
+      "boot_reached_prompt": true,
+      "command": "/bin/ls /usr/libexec",
+      "exit_code": 0,
+      "image": "/Users/sein/Code/phase15-repro/work/build1/esp.img",
+      "image_sha256": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783",
+      "image_sha256_after": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783",
+      "image_sha256_before": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783",
+      "image_unchanged": true,
+      "name": "quickboot",
+      "seconds_command": 0.024037459000000094,
+      "seconds_to_prompt": 2.383529084,
+      "serial_bytes": 5516,
+      "vars_mutated": true,
+      "vars_sha256_after": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4"
+    },
+    "suite": {
+      "all_pass": true,
+      "commands": [
+        {
+          "command": "/bin/ls /usr/libexec",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "ls",
+          "output_tail": [
+            "ipc-probe\t\tselect-probe\t\tsocket-probe",
+            "kevent-probe\t\tselw-probe\t\tuio-probe",
+            "kqcheck\t\t\tselx-probe"
+          ],
+          "pass": true,
+          "seconds_command": 0.0225,
+          "seconds_to_prompt": 2.3533,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/ls/serial.log",
+          "vars_mutated": true
+        },
+        {
+          "command": "/usr/libexec/console-probe",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "console-probe",
+          "output_tail": [
+            "init: startup PASS",
+            "CONSOLE stderr PASS",
+            "CONSOLE probe PASS: fd0/1/2=console tty=foreground accounts fenv fork-exec-shell"
+          ],
+          "pass": true,
+          "seconds_command": 0.0193,
+          "seconds_to_prompt": 2.356,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/console-probe/serial.log",
+          "vars_mutated": true
+        },
+        {
+          "command": "/usr/libexec/pty-probe",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "pty-probe",
+          "output_tail": [
+            "PTY_DEVICE /dev/ttys000",
+            "PTY_OUTPUT PTY_CHILD_OK",
+            "PTY PASS"
+          ],
+          "pass": true,
+          "seconds_command": 0.0173,
+          "seconds_to_prompt": 2.3554,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/pty-probe/serial.log",
+          "vars_mutated": true
+        },
+        {
+          "command": "/usr/libexec/socket-probe",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "socket-probe",
+          "output_tail": [
+            "PATH connect=0 cfd=6 afd=7",
+            "PATH io w=8 r=8 data=PATH_OK",
+            "PATHNAME PASS"
+          ],
+          "pass": true,
+          "seconds_command": 0.0159,
+          "seconds_to_prompt": 2.3356,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/socket-probe/serial.log",
+          "vars_mutated": true
+        },
+        {
+          "command": "/usr/libexec/rights-probe",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "rights-probe",
+          "output_tail": [
+            "RIGHTS recvmsg r=1 data=X rfd=6 errno=9",
+            "KQUEUE fd=7 errno=9",
+            "RIGHTS PASS"
+          ],
+          "pass": true,
+          "seconds_command": 0.0185,
+          "seconds_to_prompt": 2.3517,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/rights-probe/serial.log",
+          "vars_mutated": true
+        },
+        {
+          "command": "/usr/libexec/select-probe",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "select-probe",
+          "output_tail": [
+            "SEL2 wait n=1 set=8 errno=2",
+            "SEL2 accept afd=5",
+            "SEL2 PASS"
+          ],
+          "pass": true,
+          "seconds_command": 0.0095,
+          "seconds_to_prompt": 2.3514,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/select-probe/serial.log",
+          "vars_mutated": true
+        },
+        {
+          "command": "/usr/libexec/kevent-probe",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "kevent-probe",
+          "output_tail": [
+            "KEV wait r=1 ident=3 filter=-1 flags=0x1",
+            "KEV accept afd=6",
+            "KEV PASS"
+          ],
+          "pass": true,
+          "seconds_command": 0.0162,
+          "seconds_to_prompt": 2.3454,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/kevent-probe/serial.log",
+          "vars_mutated": true
+        },
+        {
+          "command": "/usr/libexec/ipc-probe",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "ipc-probe",
+          "output_tail": [
+            "FORKPTY_CHILD",
+            " status=0",
+            "IPC PASS"
+          ],
+          "pass": true,
+          "seconds_command": 0.0083,
+          "seconds_to_prompt": 2.3447,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/ipc-probe/serial.log",
+          "vars_mutated": true
+        },
+        {
+          "command": "/usr/libexec/random-probe",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "random-probe",
+          "output_tail": [
+            "init: start pid=2 status=0",
+            "init: startup PASS",
+            "RANDOM APIs PASS: getentropy, random/urandom, arc4random, bounds, fork and threads"
+          ],
+          "pass": true,
+          "seconds_command": 0.0296,
+          "seconds_to_prompt": 2.3575,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/random-probe/serial.log",
+          "vars_mutated": true
+        },
+        {
+          "command": "/bin/sh /usr/libexec/shell-commands-test.sh",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "shell-commands-test",
+          "output_tail": [
+            "init: start pid=2 status=0",
+            "init: startup PASS",
+            "COMMANDS PASS: 15 standalone utilities, arguments, status, files and pipelines"
+          ],
+          "pass": true,
+          "seconds_command": 0.0502,
+          "seconds_to_prompt": 2.3545,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/shell-commands-test/serial.log",
+          "vars_mutated": true
+        },
+        {
+          "command": "/bin/sh /usr/libexec/session-test.sh",
+          "exit_code": 0,
+          "image_unchanged": true,
+          "missing_substrings": [],
+          "name": "session-test",
+          "output_tail": [
+            "init: start pid=2 status=0",
+            "init: startup PASS",
+            "SESSION workflow PASS: files, text, scripts, math, accounts and pager"
+          ],
+          "pass": true,
+          "seconds_command": 0.0764,
+          "seconds_to_prompt": 2.3692,
+          "serial_log": "/Users/sein/Code/phase15-repro/raw/vz/suite/session-test/serial.log",
+          "vars_mutated": true
+        }
+      ],
+      "passed": 11,
+      "total": 11
+    },
+    "timed_boots": {
+      "all_images_unchanged": true,
+      "all_reached_prompt": true,
+      "all_vars_mutated": true,
+      "load_after_samples": [
+        [
+          3.89990234375,
+          2.49853515625,
+          1.7763671875
+        ],
+        [
+          4.94873046875,
+          2.7392578125,
+          1.865234375
+        ],
+        [
+          4.94873046875,
+          2.7392578125,
+          1.865234375
+        ],
+        [
+          5.35302734375,
+          2.859375,
+          1.91259765625
+        ],
+        [
+          5.35302734375,
+          2.859375,
+          1.91259765625
+        ]
+      ],
+      "load_before_samples": [
+        [
+          3.89990234375,
+          2.49853515625,
+          1.7763671875
+        ],
+        [
+          3.89990234375,
+          2.49853515625,
+          1.7763671875
+        ],
+        [
+          4.94873046875,
+          2.7392578125,
+          1.865234375
+        ],
+        [
+          4.94873046875,
+          2.7392578125,
+          1.865234375
+        ],
+        [
+          5.35302734375,
+          2.859375,
+          1.91259765625
+        ]
+      ],
+      "samples": {
+        "max": 2.386118,
+        "mean": 2.369971,
+        "min": 2.352346,
+        "p50": 2.371853,
+        "phase0_probe_baseline_mean_seconds": 2.3661,
+        "phase0_probe_baseline_p50_seconds": 2.3679,
+        "samples_seconds": [
+          2.386118,
+          2.371853,
+          2.373793,
+          2.365746,
+          2.352346
+        ],
+        "stdev": 0.012322
+      },
+      "vars_sha256_after_set": [
+        "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+      ],
+      "vars_sha256_before": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4"
+    },
+    "total_boots": 17
+  },
+  "builds": {
+    "artifacts": {
+      "BOOTAA64.EFI": {
+        "bytes": 15872,
+        "cmp_build1_build2": true,
+        "cmp_build1_build3_mtime": true,
+        "identical_across_builds": true,
+        "sha256": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f"
+      },
+      "esp.img": {
+        "bytes": 64000000,
+        "cmp_build1_build2": true,
+        "cmp_build1_build3_mtime": true,
+        "identical_across_builds": true,
+        "sha256": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783"
+      },
+      "kernel.development.vzgeneric": {
+        "bytes": 11510928,
+        "cmp_build1_build2": true,
+        "cmp_build1_build3_mtime": true,
+        "identical_across_builds": true,
+        "sha256": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8"
+      },
+      "loader.o": {
+        "bytes": 31511,
+        "cmp_build1_build2": true,
+        "cmp_build1_build3_mtime": true,
+        "identical_across_builds": true,
+        "sha256": "3b6b675c0c1923b522cfa88e9446efbaf864f6352070fe7a72ae85eaea04cfbe"
+      },
+      "root.hfs": {
+        "bytes": 16777216,
+        "cmp_build1_build2": true,
+        "cmp_build1_build3_mtime": true,
+        "identical_across_builds": true,
+        "sha256": "51e215d6091369f7eac5633b2c56d1db3e32a0b22418d1d53b0cc11d86735a03"
+      }
+    },
+    "build_dirs": {
+      "build1": "/Users/sein/Code/phase15-repro/work/build1",
+      "build2": "/Users/sein/Code/phase15-repro/work/build2",
+      "build3-mtime": "/Users/sein/Code/phase15-repro/work/build3-mtime"
+    },
+    "command_template": "sh ref/build-deterministic-full.sh <build-dir> <root-tree> <kernel> <loader.c>",
+    "mtime_varied_source_manifest_sha256": "39c57369c87bf0e53412ce4291c804adc40eeba4facb4d657d2f0cec141246e1",
+    "mtime_varied_source_tree": "/Users/sein/Code/phase15-repro/work/mtime-source-tree",
+    "wall_times": {
+      "build1": {
+        "end_utc": "2026-12-16T11:29:58Z",
+        "start_utc": "2026-12-16T11:29:44Z",
+        "wall_seconds_from_log_timestamps": 14.0
+      },
+      "build2": {
+        "end_utc": "2026-12-16T11:30:06Z",
+        "start_utc": "2026-12-16T11:30:02Z",
+        "wall_seconds_from_log_timestamps": 4.0
+      },
+      "build3-mtime": {
+        "end_utc": "2026-12-16T11:30:16Z",
+        "measured_wall_seconds": 4.344141,
+        "start_utc": "2026-12-16T11:30:12Z",
+        "wall_seconds_from_log_timestamps": 4.0
+      }
+    }
+  },
+  "canonical_repos": {
+    "darwin-micro_head": "a0ad856b6879161636b4b272e1da5a672cd6b872",
+    "darwin-micro_status_after_lines": 0,
+    "darwin-micro_status_before_lines": 0,
+    "darwin9-research_status_after": [
+      "?? .DS_Store",
+      "?? .gitignore",
+      "?? wave2/.DS_Store",
+      "?? wave3/.DS_Store"
+    ],
+    "darwin9-research_status_before": [
+      "?? .DS_Store",
+      "?? .gitignore",
+      "?? wave2/.DS_Store",
+      "?? wave3/.DS_Store"
+    ],
+    "note": "darwin-micro clean before/after; darwin9-research had only pre-existing untracked .DS_Store/.gitignore entries before/after; no canonical repo modified."
+  },
+  "content_manifests_v1": {
+    "all_equal_across_builds": true,
+    "manifests": {
+      "esp": {
+        "digest": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+        "entries": 5,
+        "equal_across_builds": true,
+        "manifest_sha256": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+        "per_build_manifest_sha256": {
+          "build1": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+          "build2": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1",
+          "build3-mtime": "b64e9b62a24e416b111b33477843755b314a8ec6b5be34518fd7fe82f5a1e3b1"
+        }
+      },
+      "hfs": {
+        "digest": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+        "entries": 407,
+        "equal_across_builds": true,
+        "manifest_sha256": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+        "per_build_manifest_sha256": {
+          "build1": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+          "build2": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7",
+          "build3-mtime": "120bbfb432aca3eda9b155f60ad776614a5662bc07e5abaae1f970204e926ff7"
+        }
+      },
+      "kernel": {
+        "digest": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+        "entries": 1,
+        "equal_across_builds": true,
+        "manifest_sha256": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+        "per_build_manifest_sha256": {
+          "build1": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+          "build2": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5",
+          "build3-mtime": "0b4f112bd2b8638492ab2a11d90506c2ac0cdfd2900bc58fe4e5c8a37e02b2e5"
+        }
+      },
+      "loader": {
+        "digest": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+        "entries": 1,
+        "equal_across_builds": true,
+        "manifest_sha256": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+        "per_build_manifest_sha256": {
+          "build1": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+          "build2": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716",
+          "build3-mtime": "6af83e9bfc816fd53a9688c2a6a358771e92d8af4adc9038d647faeeb7ba9716"
+        }
+      },
+      "tree": {
+        "digest": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+        "entries": 407,
+        "equal_across_builds": true,
+        "manifest_sha256": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+        "per_build_manifest_sha256": {
+          "build1": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+          "build2": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+          "build3-mtime": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5"
+        }
+      }
+    },
+    "root_tree_vs_hfs_entry_comparison": {
+      "entry_diffs": [
+        {
+          "fields": {
+            "mode": [
+              "1755",
+              "0755"
+            ]
+          },
+          "path": "tmp"
+        },
+        {
+          "fields": {
+            "mode": [
+              "1755",
+              "0755"
+            ]
+          },
+          "path": "var/tmp"
+        }
+      ],
+      "hfs_entries": 407,
+      "only_in_hfs": [],
+      "only_in_tree": [],
+      "paths_types_sizes_content_equal": true,
+      "tree_entries": 407
+    }
+  },
+  "failures_blockers": [
+    "No blocking failure: all builds reproducible, manifests equal, geometry/GPT checks pass, VZ boots to darwin# and all 11 baseline commands pass.",
+    "Residual (from inv-repro, unchanged): root tree vs HFS manifest has two mode differences only: tmp and var/tmp are 1755 in root tree vs 0755 inside root.hfs (sticky bit dropped by hdiutil/root-image path). Paths/types/sizes/content are equal.",
+    "Residual: kernel is prebuilt -dirty fixture, not rebuilt; raw Mach-O byte determinism not claimed, only normalized content manifest equality.",
+    "Residual: HFS determinism depends on deprecated hdiutil create allocation/B-tree layout on this host/toolchain; tested across 3 builds incl mtime-varied on macOS 27.3 / Apple clang 21.0.0 / LLD 23.1.7; no cross-host claim.",
+    "Residual: fsck_hfs -n on a regular file fails with rc=8 \"Can't get device block size (Inappropriate ioctl for device)\"; HFS validity verified by read-only mount + diff -qr (empty) and manifest equality.",
+    "Residual: hdiutil/diskutil emit deprecation warnings (logged). Host was shared/loaded during tests (load ~2.8-4.9); boot timings measured under load."
+  ],
+  "generated_utc": "2026-12-16T11:33:30Z",
+  "geometry_and_gpt": {
+    "all_builds": {
+      "build1": {
+        "all_pass": true,
+        "checks_failed": 0,
+        "checks_total": 85,
+        "image_bytes": 64000000,
+        "image_sha256": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783",
+        "problems": []
+      },
+      "build2": {
+        "all_pass": true,
+        "checks_failed": 0,
+        "checks_total": 85,
+        "image_bytes": 64000000,
+        "image_sha256": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783",
+        "problems": []
+      },
+      "build3-mtime": {
+        "all_pass": true,
+        "checks_failed": 0,
+        "checks_total": 85,
+        "image_bytes": 64000000,
+        "image_sha256": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783",
+        "problems": []
+      }
+    },
+    "build1": {
+      "all_pass": true,
+      "backup_gpt": {
+        "alt_lba": 1,
+        "disk_guid": "dfd545ece4ec7ad0c4f0654aa77b23b7",
+        "entries_crc_calc": 494680923,
+        "entries_crc_stored": 494680923,
+        "entries_lba": 124967,
+        "entry_size": 128,
+        "first_usable": 34,
+        "header_crc_calc": 3032288099,
+        "header_crc_stored": 3032288099,
+        "header_size": 92,
+        "last_usable": 124966,
+        "lba": 124999,
+        "my_lba": 124999,
+        "num_entries": 128,
+        "reserved": 0,
+        "revision": 65536,
+        "signature": "EFI PART"
+      },
+      "checks_total": 85,
+      "fat": {
+        "bps": 512,
+        "cluster_count": 31160,
+        "cluster_size": 2048,
+        "data_start_sec": 277,
+        "fat_copies_equal": true,
+        "fatsz": 122,
+        "fs_type": "FAT16   ",
+        "heads": 16,
+        "hidden": 0,
+        "label": "EFI        ",
+        "nfats": 2,
+        "reserved": 1,
+        "root_entries": 512,
+        "serial": "80286eec",
+        "spc": 4,
+        "spt": 32,
+        "total_sectors": 124920
+      },
+      "image_bytes": 64000000,
+      "partition0": {
+        "attributes": 0,
+        "last_lba": 124959,
+        "name_empty": true,
+        "primary_backup_entries_equal": true,
+        "start_lba": 40,
+        "type_guid": "28732ac11ff8d211ba4b00a0c93ec93b",
+        "unique_guid": "4d5aed4f5ebcfeda25b25f31d408d6bf"
+      },
+      "payloads": {
+        "BOOTAA64.EFI": {
+          "cluster": 4,
+          "clusters": 8,
+          "sha256": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f",
+          "size": 15872
+        },
+        "KERNEL.MACHO": {
+          "cluster": 12,
+          "clusters": 5621,
+          "sha256": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8",
+          "size": 11510928
+        },
+        "ROOT.HFS": {
+          "cluster": 5633,
+          "clusters": 8192,
+          "sha256": "51e215d6091369f7eac5633b2c56d1db3e32a0b22418d1d53b0cc11d86735a03",
+          "size": 16777216
+        }
+      },
+      "primary_gpt": {
+        "alt_lba": 124999,
+        "disk_guid": "dfd545ece4ec7ad0c4f0654aa77b23b7",
+        "entries_crc_calc": 494680923,
+        "entries_crc_stored": 494680923,
+        "entries_lba": 2,
+        "entry_size": 128,
+        "first_usable": 34,
+        "header_crc_calc": 704133309,
+        "header_crc_stored": 704133309,
+        "header_size": 92,
+        "last_usable": 124966,
+        "lba": 1,
+        "my_lba": 1,
+        "num_entries": 128,
+        "reserved": 0,
+        "revision": 65536,
+        "signature": "EFI PART"
+      },
+      "protective_mbr": {
+        "sectors": 124999,
+        "start_lba": 1,
+        "type": "0xEE"
+      },
+      "total_sectors": 125000
+    },
+    "check_esp": {
+      "build1": "OK",
+      "build2": "OK",
+      "build3-mtime": "OK"
+    },
+    "original_b1_backup_gpt_inconsistency": {
+      "check_esp": [
+        "/Users/sein/.hermes/cache/scratch/phase0/e00-b1/build1/esp.img",
+        "PROBLEMS: partition 0: primary/backup type or unique GUID differ",
+        "/Users/sein/.hermes/cache/scratch/phase0/e00-b1/build2/esp.img",
+        "PROBLEMS: partition 0: primary/backup type or unique GUID differ"
+      ],
+      "check_esp_results": [
+        "/Users/sein/.hermes/cache/scratch/phase0/e00-b1/build1/esp.img",
+        "PROBLEMS: partition 0: primary/backup type or unique GUID differ",
+        "/Users/sein/.hermes/cache/scratch/phase0/e00-b1/build2/esp.img",
+        "PROBLEMS: partition 0: primary/backup type or unique GUID differ"
+      ],
+      "detail": {
+        "phase0-build1": {
+          "backup": {
+            "disk_guid": "2c9f09e715d4ba46b5b0b251dcd63c40",
+            "entries_crc_calc": 3770168951,
+            "entries_crc_stored": 3770168951,
+            "entries_lba": 124967,
+            "header_crc_calc": 2952647079,
+            "header_crc_stored": 2952647079,
+            "last_lba": 124959,
+            "start_lba": 40,
+            "type_guid": "a2a0d0ebe5b9334487c068b6b72699c7",
+            "unique_guid": "5250b000246325409e7843d7d922fc9f"
+          },
+          "entries_arrays_equal": false,
+          "primary": {
+            "disk_guid": "2c9f09e715d4ba46b5b0b251dcd63c40",
+            "entries_crc_calc": 1617960621,
+            "entries_crc_stored": 1617960621,
+            "entries_lba": 2,
+            "header_crc_calc": 2744414906,
+            "header_crc_stored": 2744414906,
+            "last_lba": 124959,
+            "start_lba": 40,
+            "type_guid": "28732ac11ff8d211ba4b00a0c93ec93b",
+            "unique_guid": "5250b000246325409e7843d7d922fc9f"
+          }
+        },
+        "phase0-build2": {
+          "backup": {
+            "disk_guid": "1d13e4efaf6f1d4baaff51e9213e8e3a",
+            "entries_crc_calc": 3540820303,
+            "entries_crc_stored": 3540820303,
+            "entries_lba": 124967,
+            "header_crc_calc": 1138321584,
+            "header_crc_stored": 1138321584,
+            "last_lba": 124959,
+            "start_lba": 40,
+            "type_guid": "a2a0d0ebe5b9334487c068b6b72699c7",
+            "unique_guid": "7183c549c9dca645bc0f1911a3141d4b"
+          },
+          "entries_arrays_equal": false,
+          "primary": {
+            "disk_guid": "1d13e4efaf6f1d4baaff51e9213e8e3a",
+            "entries_crc_calc": 1405389205,
+            "entries_crc_stored": 1405389205,
+            "entries_lba": 2,
+            "header_crc_calc": 1336986541,
+            "header_crc_stored": 1336986541,
+            "last_lba": 124959,
+            "start_lba": 40,
+            "type_guid": "28732ac11ff8d211ba4b00a0c93ec93b",
+            "unique_guid": "7183c549c9dca645bc0f1911a3141d4b"
+          }
+        }
+      },
+      "summary": "phase0 build1/build2: primary partition type ESP 28732ac1, backup partition type Microsoft Basic Data a2a0d0eb; primary/backup entry arrays differ (each header/array CRC internally valid)"
+    }
+  },
+  "host": {
+    "clang": "Apple clang 21.0.0 (clang-2100.5.3.3)",
+    "kernel": "Darwin 27.3.0 arm64 (T6050)",
+    "lld_link": "Homebrew LLD 23.1.7",
+    "memory_bytes": 51539607552,
+    "model": "Mac17,9",
+    "ncpu": 15,
+    "os": "macOS 27.3 (26C62)",
+    "python": "3.9.6",
+    "raw_host_info": "/Users/sein/Code/phase15-repro/raw/host-info.txt"
+  },
+  "host_validation": {
+    "all_pass": true,
+    "diskutil_list": "/dev/disk9 (disk image):\n   #:                       TYPE NAME                    SIZE       IDENTIFIER\n   0:      GUID_partition_scheme                        +64.0 MB    disk9\n   1:                        EFI EFI                     64.0 MB    disk9s1\n",
+    "files": [
+      "EFI",
+      "EFI/BOOT",
+      "EFI/BOOT/BOOTAA64.EFI",
+      "EFI/BOOT/KERNEL.MACHO",
+      "EFI/BOOT/ROOT.HFS"
+    ],
+    "forbidden_host_files": [],
+    "fsck_hfs_regular_file": {
+      "note": "known regular-file limitation; HFS validity established by read-only mount + diff and manifest equality",
+      "output": "Can't get device block size (Inappropriate ioctl for device)\nrc=8",
+      "rc": 8
+    },
+    "fsck_msdos": {
+      "output": "** /dev/rdisk9s1\n** Phase 1 - Preparing FAT\n** Phase 2 - Checking Directories\n** Phase 3 - Checking for Orphan Clusters\nWarning: 5 files, 34674 KiB free (17337 clusters)\n",
+      "rc": 0
+    },
+    "hfs_forbidden": [],
+    "hfs_mountpoint": "/Volumes/XNURoot",
+    "hfs_sha256_after": "51e215d6091369f7eac5633b2c56d1db3e32a0b22418d1d53b0cc11d86735a03",
+    "hfs_sha256_before": "51e215d6091369f7eac5633b2c56d1db3e32a0b22418d1d53b0cc11d86735a03",
+    "hfs_tree_diff": {
+      "output": "",
+      "rc": 0
+    },
+    "hfs_unchanged": true,
+    "image_sha256_after": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783",
+    "image_sha256_before": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783",
+    "image_unchanged": true,
+    "mount": {
+      "output": "Volume EFI on /dev/disk9s1 mounted\n",
+      "rc": 0
+    },
+    "mountpoint": "/Volumes/EFI",
+    "payloads": {
+      "EFI/BOOT/BOOTAA64.EFI": {
+        "equal": true,
+        "sha256": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f",
+        "size": 15872,
+        "src_sha256": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f"
+      },
+      "EFI/BOOT/KERNEL.MACHO": {
+        "equal": true,
+        "sha256": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8",
+        "size": 11510928,
+        "src_sha256": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8"
+      },
+      "EFI/BOOT/ROOT.HFS": {
+        "equal": true,
+        "sha256": "51e215d6091369f7eac5633b2c56d1db3e32a0b22418d1d53b0cc11d86735a03",
+        "size": 16777216,
+        "src_sha256": "51e215d6091369f7eac5633b2c56d1db3e32a0b22418d1d53b0cc11d86735a03"
+      }
+    },
+    "problems": []
+  },
+  "inputs": {
+    "kernel": {
+      "bytes": 11510928,
+      "path": "/Users/sein/Code/darwin-micro/.worktrees/darwin-micro-work-vz/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric",
+      "sha256": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8"
+    },
+    "loader_c_sha256": "5dd5239a7eea8b1eed7b06e4d36ce3c5a416764c2409de0a621f4ed267ac8f0f",
+    "phase0_probe_img_sha256": "7c02a91d5d356b3da1a7229478fdd60c22b5307d343355bd50a63b42b9725ab0",
+    "reference_scripts_sha256": {
+      "build-deterministic-full.sh": "54d573887ba1cec7b965ec61148d9d2ca32d89be9082901c40fd6956b88a8e4b",
+      "build-esp.py": "bc7d3bad640acf6ea38527709880ae673aef12e448d18c59d6e4aeeabdb0bfa1",
+      "content-manifest.py": "1ea5996279f7864b0e66c5cc5afeba39d4d46e46f97a3b4a3a6a1d2a44307335",
+      "determinize.py": "dd4a82141e058fae2b373feb2726e2c49cce9c64c1b6c2659ce1e43ba35fca02",
+      "root-image.py": "916fb4702ebfa5977940ed86a750886c79b46aa669b692f3ab48e41c2e8d35aa",
+      "run-suite.py": "3dcd9b2d55b10ea1df52ab4d254c3e5ef034e3e3b9d8e3832659311eb36bf117",
+      "run-vz.py": "4f597be8bf0d8ea73fe78c19af1357269055038861a4d7a96b341e85d586bd20",
+      "validate-host.py": "80ef6210570e39c48f66eb6ead2c5d8f758bf1f1bcda6a0f28259a76836ff667",
+      "validate-image.py": "7b751aadcc020edc988af2a57adaf595a912c7271cb9bd347557247edd4ac8c0",
+      "verify-manifests.sh": "d952c327326b21d4552c1d8f65e2a8bdb391fefd29f275197fb749be1209d08b"
+    },
+    "root_tree": "/Users/sein/.hermes/cache/scratch/phase0/shared/root-tree (407 entries)",
+    "root_tree_manifest_digest": "ecb624840ccca0a0fbd835178bb30da0f884dd1001abe0b940ee344942f3baf5",
+    "vars_bin_sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+    "vzprobe_sha256": "71541ce4dc54edc0dc99b7edbdbb99886e5bbc6063a3ae51e105402e107b745d"
+  },
+  "reproducibility": {
+    "all_artifacts_byte_identical": true,
+    "artifacts": {
+      "BOOTAA64.EFI": {
+        "all_equal": true,
+        "bytes": 15872,
+        "cmp_b1_b2": true,
+        "cmp_b1_b3": true,
+        "sha256": {
+          "build1": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f",
+          "build2": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f",
+          "build3-mtime": "73a42b978f7d6f73bb34303524b64ba25d619ef5388b8ac7810702e40e5d619f"
+        }
+      },
+      "esp.img": {
+        "all_equal": true,
+        "bytes": 64000000,
+        "cmp_b1_b2": true,
+        "cmp_b1_b3": true,
+        "sha256": {
+          "build1": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783",
+          "build2": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783",
+          "build3-mtime": "a3d1934cc2c91389019e253ac8b9a6d748ea09e7d1887ec297c23e07e203d783"
+        }
+      },
+      "kernel.development.vzgeneric": {
+        "all_equal": true,
+        "bytes": 11510928,
+        "cmp_b1_b2": true,
+        "cmp_b1_b3": true,
+        "sha256": {
+          "build1": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8",
+          "build2": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8",
+          "build3-mtime": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8"
+        }
+      },
+      "loader.o": {
+        "all_equal": true,
+        "bytes": 31511,
+        "cmp_b1_b2": true,
+        "cmp_b1_b3": true,
+        "sha256": {
+          "build1": "3b6b675c0c1923b522cfa88e9446efbaf864f6352070fe7a72ae85eaea04cfbe",
+          "build2": "3b6b675c0c1923b522cfa88e9446efbaf864f6352070fe7a72ae85eaea04cfbe",
+          "build3-mtime": "3b6b675c0c1923b522cfa88e9446efbaf864f6352070fe7a72ae85eaea04cfbe"
+        }
+      },
+      "root.hfs": {
+        "all_equal": true,
+        "bytes": 16777216,
+        "cmp_b1_b2": true,
+        "cmp_b1_b3": true,
+        "sha256": {
+          "build1": "51e215d6091369f7eac5633b2c56d1db3e32a0b22418d1d53b0cc11d86735a03",
+          "build2": "51e215d6091369f7eac5633b2c56d1db3e32a0b22418d1d53b0cc11d86735a03",
+          "build3-mtime": "51e215d6091369f7eac5633b2c56d1db3e32a0b22418d1d53b0cc11d86735a03"
+        }
+      }
+    },
+    "note": "root.hfs, esp.img, BOOTAA64.EFI, loader.o identical across build1/build2/build3-mtime; kernel fixture identical by input."
+  },
+  "schema": "phase15-repro.deterministic-builder-boot-test.v1",
+  "workspace": "/Users/sein/Code/phase15-repro"
+}

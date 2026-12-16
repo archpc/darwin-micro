@@ -1,0 +1,15 @@
+== canonical hashes
+a5c606165cb32427027eec71f9121f968ffb55f382d5d11649499a51b0fe62d5  /Users/sein/Code/darwin-micro/build/darwin-mu-vz.img
+999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4  /Users/sein/Code/darwin-micro/host/vzprobe/vars.bin
+71541ce4dc54edc0dc99b7edbdbb99886e5bbc6063a3ae51e105402e107b745d  /Users/sein/Code/darwin-micro/host/vzprobe/vzprobe
+== canonical source worktree pe_serial
+21ab5416d4597e1319aa0b47095e3c0796a197b03a1aa5b149a8a23fb2265d1d  /Users/sein/Code/darwin-micro/.worktrees/darwin-micro-work-vz/xnu/pexpert/arm/pe_serial.c
+== isolated pre/post source
+21ab5416d4597e1319aa0b47095e3c0796a197b03a1aa5b149a8a23fb2265d1d  /Users/sein/Code/phase15-serial/work/source-pre/pe_serial.c
+352276ccf77411780b63f26286fe134e6cf571017320265434dace86afcad730  /Users/sein/Code/phase15-serial/darwin-mu/xnu/pexpert/arm/pe_serial.c
+== canonical repo git status
+a0ad856 experiments: add Darwin/mu CLI plugin scaffold for isolated trial
+== canonical image/vars/vzprobe mtimes
+/Users/sein/Code/darwin-micro/build/darwin-mu-vz.img Dec 15 19:38:29 2026 64000000
+/Users/sein/Code/darwin-micro/host/vzprobe/vars.bin Dec 15 13:25:42 2026 131072
+/Users/sein/Code/darwin-micro/host/vzprobe/vzprobe Dec 15 12:03:41 2026 66768

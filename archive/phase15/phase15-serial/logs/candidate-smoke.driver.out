@@ -1,0 +1,90 @@
+{
+  "boot_to_prompt_s": 2.350632,
+  "fixture_ready": true,
+  "fixture_done": true,
+  "prompt_returned_after_fixture": true,
+  "fixture": {
+    "received": 256,
+    "expected": 256,
+    "stream_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+    "file_bytes": 256,
+    "file_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+    "write_errors": 0,
+    "read_errors": 0,
+    "termios_ok": 1,
+    "host_expected_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+    "stream_match": true,
+    "file_match": true
+  },
+  "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+  "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+}
+--- console_probe rc=0 timeout=False dur=0.025
+/usr/libexec/console-probe; echo Z$?
+CONSOLE stderr PASS
+CONSOLE probe PASS: fd0/1/2=console tty=foreground accounts fenv fork-exec-shell
+Z0
+--- console_signal_mask rc=0 timeout=False dur=0.195
+/usr/libexec/console-probe --signal-mask; echo Z$?
+CONSOLE sigsuspend mask PASS
+Z0
+--- pty_probe rc=0 timeout=False dur=0.024
+/usr/libexec/pty-probe; echo Z$?
+PTY_DEVICE /dev/ttys000
+PTY_OUTPUT PTY_CHILD_OK
+PTY PASS
+Z0
+--- socket_probe rc=0 timeout=False dur=0.016
+/usr/libexec/socket-probe; echo Z$?
+SOCKETPAIR r=0 fds=3,4 errno=9
+SOCKET io w=12 r=12 data=SOCKET_DATA
+SOCKETPAIR PASS
+PATH socket lfd=5
+PATH bind=0 listen=0
+PATH connect=0 cfd=6 afd=7
+PATH io w=8 r=8 data=PATH_OK
+PATHNAME PASS
+Z0
+--- rights_probe rc=0 timeout=False dur=0.017
+/usr/libexec/rights-probe; echo Z$?
+RIGHTS sendmsg w=1 fd=5 errno=9
+RIGHTS recvmsg r=1 data=X rfd=6 errno=9
+KQUEUE fd=7 errno=9
+RIGHTS PASS
+Z0
+--- ipc_probe rc=0 timeout=False dur=0.017
+/usr/libexec/ipc-probe; echo Z$?
+IPC sendmsg w=11 recvmsg r=11 data=SENDMSG_OK errno=9
+FORKPTY pid=68 master=5 name=/dev/ttys000 errno=9
+FORKPTY read=68 data=FORKPTY pid=0 master=-1 name=/dev/ttys000 errno=22
+FORKPTY_CHILD
+ status=0
+IPC PASS
+Z0
+--- kevent_probe rc=0 timeout=False dur=0.017
+/usr/libexec/kevent-probe; echo Z$?
+KEV listen br=0 lr=0 lfd=3
+KEV add=0
+KEV connect=0 cfd=5
+KEV wait r=1 ident=3 filter=-1 flags=0x1
+KEV accept afd=6
+KEV PASS
+Z0
+--- select_probe rc=0 timeout=False dur=0.017
+/usr/libexec/select-probe; echo Z$?
+SEL2 listen br=0 lr=0 lfd=3
+SEL2 connect=0 cfd=4
+SEL2 wait n=1 set=8 errno=2
+SEL2 accept afd=5
+SEL2 PASS
+Z0
+--- uio_probe rc=0 timeout=False dur=0.017
+/usr/libexec/uio-probe; echo Z$?
+UIO writev n=5 errno=9
+UIO readv m=5 first=AA rest=BBB errno=9
+UIO PASS
+Z0
+--- uname rc=0 timeout=False dur=0.017
+uname -a; echo Z$?
+Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64
+Z0

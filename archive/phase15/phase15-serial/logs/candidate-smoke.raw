@@ -1,0 +1,163 @@
+LOADER: entering XNU kernel
+XNU-EARLY-BOUNDARY-OK
+Darwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC
+pmap_startup() init/release time: 165 microsec
+vm_page_bootstrap: 11986 free pages, 16686 wired pages
+VM bootstrap: 73 maps, 128 entries and 16 nodes available
+Enable all vm_debug options with boot-arg vm_debug=1
+Maximum number of VM swap files: 5
+compressor              : 0xfffffff02b1da000 - 0xfffffff032214000 (112M)
+ipc_kernel_copy_map     : 0xfffffff032214000 - 0xfffffff032a14000 (8M)
+kmem_io                 : 0xfffffff032a14000 - 0xfffffff072a14000 (1024M)
+mb                      : 0xfffffff072a14000 - 0xfffffff072a54000 (256K)
+zones                   : 0xfffffff072a54000 - 0xfffffff672a54000 (24G)
+ipc_kernel_map          : 0xfffffff672a54000 - 0xfffffff674a54000 (32M)
+zone_meta               : 0xfffffff674a54000 - 0xfffffff67aaa4000 (96M)
+kmem_data_private_range : 0xfffffff67aaa4000 - 0xfffffff83188a000 (6G)
+bsd_pageable            : 0xfffffff83188a000 - 0xfffffff83210c000 (8M)
+gIOKitPageableFixed     : 0xfffffff83210c000 - 0xfffffff89210c000 (1536M)
+kmem_ptr_range_0        : 0xfffffff89210c000 - 0xfffffffa48ef3000 (6G)
+bufferhdr               : 0xfffffffa48ef3000 - 0xfffffffa48f16000 (140K)
+kmem_data_shared_range  : 0xfffffffa48f16000 - 0xfffffffbffcfc000 (6G)
+vm: "vm_compressor_mode" is 2
+Unable to find vm tag  for btlog
+zone_init: map VM    0xfffffff072a54000:0xfffffff1590b9000 (3686M, 3686M usable)
+zone_init: map RO    0xfffffff1590b9000:0xfffffff1a5d90000 (1228M, 1228M usable)
+zone_init: map GEN0  0xfffffff1a5d90000:0xfffffff28c3f5000 (3686M, 3686M usable)
+zone_init: map GEN1  0xfffffff28c3f5000:0xfffffff372a5a000 (3686M, 3686M usable)
+zone_init: map GEN2  0xfffffff372a5a000:0xfffffff4590c0000 (3686M, 3686M usable)
+zone_init: map GEN3  0xfffffff4590c0000:0xfffffff53f726000 (3686M, 3686M usable)
+zone_init: map DATA  0xfffffff53f726000:0xfffffff672a54000 (4915M, 4915M usable)
+zone_init: metadata  0xfffffff674a64000:0xfffffff67aa64000 (96M)
+zone_init: metabits  0xfffffff67aa64000:0xfffffff67aa94000 (192K)
+zone_init: extra     0:0 (0B)
+VM bootstrap done: 71 maps, 104 entries and 12 nodes left
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+OSLog stream configured: stream: 8192 bytes, cache: 2112 bytes
+OSLog stream verification: 0
+Long logs support configured: size: 16384
+Firehose configured: 16 chunks, 8 io pages
+Log queues configured: slot count: 9, per-slot size: 32768, total size: 294912
+[trap_telemetry] trap_telemetry_init
+mig_table_max_displ = 90 mach_kobj_count = 381
+debug_log_init: Error!! gPanicBase is still not initialized
+iBoot version: 
+iBoot Stage 2 version: 
+PE_init_iokit: before InitIOKit
+PE_init_iokit: before ConfigureIOKit
+PE_init_iokit: after ConfigureIOKit
+vm: creating swapout thread
+vm: creating swapfile creation thread
+vm: creating swapfile GC thread
+lockdown_mode: error getting state from nvram
+lockdown_mode: lockdown mode in nvram is off
+StartIOKitMatching: before startIOServiceMatching
+StartIOKitMatching: after startIOServiceMatching ok=1
+startup: after PE_lockdown_iokit
+startup: after bcm_wait_for_all_cpus
+startup: before bsd_init
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+	The Regents of the University of California. All rights reserved.
+
+MAC Framework successfully initialized
+using 244 buffer headers and 244 cluster IO buffer headers
+VZPlatformExpert: start begin
+IOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf
+IOServicePH::systemPowerChange to 0x30
+IOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf
+VZCPU: initCPU(boot=1)
+VZCPU: registered CPU 0 (MPIDR 0x0)
+VZCPU: before ml_cpu_init_completed (cpus=1)
+VZPlatformExpert: super start returned 1
+VZPlatformExpert: start end
+VZCPU: after ml_cpu_init_completed
+VZCPU: after cpusRunning
+VZCPU: after publish gIOAllCPUInitializedKey
+VZCPU: after registerService
+mbinit: done [0 MB total pool size, (0/0) split]
+New aio workqueue implementation selected
+Added memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000002000000
+BSD root: md0, major 1, minor 0
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)
+hfs: mounted XNURoot on device b(1, 0)
+startup: after bsd_init
+vm: initializing swap
+vm: starting swapout thread
+vm: starting swapfile creation thread
+vm: starting swapfile GC thread
+VM Swap Subsystem is ON
+load_init_program: attempting to load /usr/appleinternal/sbin/launchd.development
+load_init_program: attempting to load /sbin/launchd
+load_init_program: /sbin/launchd exec succeeded
+init: PID 1 ready
+vnode_create_internal: alias vnode (vid = 80054833) is in state of change (start) v_flags = 0x820 v_numoutput = 0
+vnode_create_internal: alias vnode (vid = 80054833), is in state of change (end) v_flags = 0x820 v_numoutput = 0
+init: HFS RAM root is writable
+rc: startup complete
+init: start pid=2 status=0
+init: startup PASS
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/serial-gate-fixture 256[?2004l
+GATE_FIXTURE_READY
+GATE_FIXTURE_RESULT received=256 expected=256 stream_sha256=ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b file_bytes=256 file_sha256=ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b write_errors=0 read_errors=0 termios_ok=1
+GATE_FIXTURE_DONE
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/console-probe; echo Z$?[?2004l
+CONSOLE stderr PASS
+CONSOLE probe PASS: fd0/1/2=console tty=foreground accounts fenv fork-exec-shell
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/console-probe --signal-mask; echo Z$?[?2004l
+CONSOLE sigsuspend mask PASS
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/pty-probe; echo Z$?[?2004l
+PTY_DEVICE /dev/ttys000
+PTY_OUTPUT PTY_CHILD_OK
+PTY PASS
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/socket-probe; echo Z$?[?2004l
+SOCKETPAIR r=0 fds=3,4 errno=9
+SOCKET io w=12 r=12 data=SOCKET_DATA
+SOCKETPAIR PASS
+PATH socket lfd=5
+PATH bind=0 listen=0
+PATH connect=0 cfd=6 afd=7
+PATH io w=8 r=8 data=PATH_OK
+PATHNAME PASS
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/rights-probe; echo Z$?[?2004l
+RIGHTS sendmsg w=1 fd=5 errno=9
+RIGHTS recvmsg r=1 data=X rfd=6 errno=9
+KQUEUE fd=7 errno=9
+RIGHTS PASS
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/ipc-probe; echo Z$?[?2004l
+IPC sendmsg w=11 recvmsg r=11 data=SENDMSG_OK errno=9
+FORKPTY pid=68 master=5 name=/dev/ttys000 errno=9
+FORKPTY read=68 data=FORKPTY pid=0 master=-1 name=/dev/ttys000 errno=22
+FORKPTY_CHILD
+ status=0
+IPC PASS
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/kevent-probe; echo Z$?[?2004l
+KEV listen br=0 lr=0 lfd=3
+KEV add=0
+KEV connect=0 cfd=5
+KEV wait r=1 ident=3 filter=-1 flags=0x1
+KEV accept afd=6
+KEV PASS
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/select-probe; echo Z$?[?2004l
+SEL2 listen br=0 lr=0 lfd=3
+SEL2 connect=0 cfd=4
+SEL2 wait n=1 set=8 errno=2
+SEL2 accept afd=5
+SEL2 PASS
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/uio-probe; echo Z$?[?2004l
+UIO writev n=5 errno=9
+UIO readv m=5 first=AA rest=BBB errno=9
+UIO PASS
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004huuname -a; echo Z$?[?2004l
+Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h

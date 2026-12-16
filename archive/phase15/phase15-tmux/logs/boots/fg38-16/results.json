@@ -1,0 +1,64 @@
+{
+  "image": "/Users/sein/Code/phase15-tmux/work/boots/fg38-16/image.img",
+  "boot_ok": true,
+  "boot_time": 2.332967708,
+  "chunks": 7,
+  "bytes": 235,
+  "results": [
+    {
+      "cmd": "tmux -V",
+      "rc": 0,
+      "dur": 0.016895708999999925,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1WO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KdG11eCAzLjhhDQ0KWjAN",
+      "out": "tmux -V;echo Z$?\ntmux 3.8a\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "tmux -L fg new-session -d -s x /bin/sh",
+      "rc": 0,
+      "dur": 0.03418858299999972,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGZnIG5ldy1zZXNzaW9uIC1kIC1zIHggL2Jpbi9zaDtlY2hvIFokPxtbPzIwMDRsDQ0NClowDQ==",
+      "out": "tmux -L fg new-session -d -s x /bin/sh;echo Z$?\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "jobs",
+      "rc": 0,
+      "dur": 0.008203291000000057,
+      "timeout": false,
+      "raw_b64": "aghqb2JzO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWjAN",
+      "out": "jobs;echo Z$?\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "tmux -L fg ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": 0,
+      "dur": 0.029657833000000355,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGZnIGxzIDwvZGV2L251bGwgPi90bXAvbCAyPiYxOyBjYXQgL3RtcC9sO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KeDogMSB3aW5kb3dzIChjcmVhdGVkID8pDQ0KWjAN",
+      "out": "tmux -L fg ls </dev/null >/tmp/l 2>&1; cat /tmp/l;echo Z$?\nx: 1 windows (created ?)\nZ0",
+      "chunks": 1
+    },
+    {
+      "cmd": "tmux -L fg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k",
+      "rc": 0,
+      "dur": 0.01705654100000009,
+      "timeout": false,
+      "raw_b64": "dAh0bXV4IC1MIGZnIGtpbGwtc2VydmVyIDwvZGV2L251bGwgPi90bXAvayAyPiYxOyBjYXQgL3RtcC9rO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KWjAN",
+      "out": "tmux -L fg kill-server </dev/null >/tmp/k 2>&1; cat /tmp/k;echo Z$?\nZ0",
+      "chunks": 2
+    },
+    {
+      "cmd": "/usr/libexec/fsinfo",
+      "rc": 0,
+      "dur": 0.010103749999999856,
+      "timeout": false,
+      "raw_b64": "LwgvdXNyL2xpYmV4ZWMvZnNpbmZvO2VjaG8gWiQ/G1s/MjAwNGwNDQ0KYmxvY2tzPTQwOTYgYnNpemU9NDA5NiBiZnJlZT0zNTggYmF2YWlsPTMxOCBmcmVlX2J5dGVzPTE0NjYzNjgNDQpaMA0=",
+      "out": "/usr/libexec/fsinfo;echo Z$?\nblocks=4096 bsize=4096 bfree=358 bavail=318 free_bytes=1466368\nZ0",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

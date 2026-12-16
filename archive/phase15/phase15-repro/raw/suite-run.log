@@ -1,0 +1,16 @@
+suite ls: rc=0 boot=2.3533s cmd=0.0225s pass=True
+suite console-probe: rc=0 boot=2.3560s cmd=0.0193s pass=True
+suite pty-probe: rc=0 boot=2.3554s cmd=0.0173s pass=True
+suite socket-probe: rc=0 boot=2.3356s cmd=0.0159s pass=True
+suite rights-probe: rc=0 boot=2.3517s cmd=0.0185s pass=True
+suite select-probe: rc=0 boot=2.3514s cmd=0.0095s pass=True
+suite kevent-probe: rc=0 boot=2.3454s cmd=0.0162s pass=True
+suite ipc-probe: rc=0 boot=2.3447s cmd=0.0083s pass=True
+suite random-probe: rc=0 boot=2.3575s cmd=0.0296s pass=True
+suite shell-commands-test: rc=0 boot=2.3545s cmd=0.0502s pass=True
+suite session-test: rc=0 boot=2.3692s cmd=0.0764s pass=True
+timed1: boot=2.3861s pass=True
+timed2: boot=2.3719s pass=True
+timed3: boot=2.3738s pass=True
+timed4: boot=2.3657s pass=True
+timed5: boot=2.3523s pass=True

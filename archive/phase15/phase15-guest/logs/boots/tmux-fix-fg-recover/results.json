@@ -1,0 +1,28 @@
+{
+  "image": "/Users/sein/Code/phase15-guest/work/boots/tmux-fix-fg-recover/image.img",
+  "boot_ok": true,
+  "boot_time": 2.353160833,
+  "chunks": 4,
+  "bytes": 109,
+  "results": [
+    {
+      "cmd": "tmux -L fg new-session -d -s x /bin/sh",
+      "rc": null,
+      "dur": 5.073403167,
+      "timeout": true,
+      "raw_b64": "",
+      "out": "",
+      "chunks": 1
+    },
+    {
+      "cmd": "tmux -L fg ls </dev/null >/tmp/l 2>&1; cat /tmp/l",
+      "rc": null,
+      "dur": 6.026656459,
+      "timeout": true,
+      "raw_b64": "",
+      "out": "",
+      "chunks": 1
+    }
+  ],
+  "vars_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b"
+}

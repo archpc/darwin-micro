@@ -1,0 +1,39 @@
+{
+  "determinism": true,
+  "gate_status": "pass",
+  "gate_checks": {
+    "boot_prompt": true,
+    "fixture_ready": true,
+    "all_writes_sent": true,
+    "write_count_gt_10000": true,
+    "bytes_gt_1MiB": true,
+    "elapsed_gt_1800s": true,
+    "receipt_present": true,
+    "receipt_length_match": true,
+    "receipt_stream_sha_match": true,
+    "receipt_file_sha_match": true,
+    "no_guest_read_errors": true,
+    "no_guest_write_errors": true,
+    "termios_ok": true,
+    "fixture_done_marker": true,
+    "prompt_returned": true,
+    "post_gate_ok": true
+  },
+  "gate_gap": {
+    "min": 0.050019000002066605,
+    "median": 0.16393800001242198,
+    "max": 0.3099599999986822,
+    "all_ge_50ms": true
+  },
+  "gate_sizes": {
+    "min": 100,
+    "max": 300,
+    "distinct": [
+      100,
+      300
+    ],
+    "all_le_1024": true
+  },
+  "gate_indep": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+  "gate_expected": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3"
+}

@@ -1,0 +1,791 @@
+{
+  "schema": "phase15-serial-candidate-v1",
+  "generated_utc": "2026-12-16T12:44:23.509026+00:00",
+  "verdict": "PASS",
+  "scope": {
+    "candidate_tree": "/Users/sein/Code/phase15-serial/darwin-mu",
+    "evidence_root": "/Users/sein/Code/phase15-serial",
+    "canonical_repos_touched": false,
+    "sudo_firmware_physical_disk_writes": false,
+    "disposable_images_vars_only": true
+  },
+  "inputs": {
+    "canonical_image": "/Users/sein/Code/darwin-micro/build/darwin-mu-vz.img",
+    "canonical_image_sha256": "a5c606165cb32427027eec71f9121f968ffb55f382d5d11649499a51b0fe62d5",
+    "canonical_vars": "/Users/sein/Code/darwin-micro/host/vzprobe/vars.bin",
+    "canonical_vars_sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+    "vzprobe": "/Users/sein/Code/darwin-micro/host/vzprobe/vzprobe",
+    "vzprobe_sha256": "71541ce4dc54edc0dc99b7edbdbb99886e5bbc6063a3ae51e105402e107b745d",
+    "baseline_kernel_sha256": "fb26a5da5fabc44b75a94470116b82fd06c2c88cd092f6731737be41874288b8",
+    "baseline_source_pe_serial_sha256": "21ab5416d4597e1319aa0b47095e3c0796a197b03a1aa5b149a8a23fb2265d1d"
+  },
+  "source_patches": {
+    "applied_order": [
+      "patches/0001-pe_serial-rx-repost-pa.patch",
+      "patches/0002-pe_serial-rx-fifo-no-drop.patch"
+    ],
+    "source_file": "darwin-mu/xnu/pexpert/arm/pe_serial.c",
+    "pre_patch_sha256": "21ab5416d4597e1319aa0b47095e3c0796a197b03a1aa5b149a8a23fb2265d1d",
+    "post_patch_sha256": "352276ccf77411780b63f26286fe134e6cf571017320265434dace86afcad730",
+    "matches_inv_serial_reference_patched_source": true,
+    "combined_diff": "patches/combined-isolated-pe_serial.diff",
+    "burst_followup_source_changes": "none (isolated RX-ring enlargement experiments reverted; final source bit-identical to gate source)"
+  },
+  "kernel_build": {
+    "build_script": "scripts/build_candidate_kernel.sh",
+    "final_log": "logs/build-candidate-kernel-run3.log",
+    "preserved_failed_attempt_logs": [
+      "logs/build-candidate-kernel.log",
+      "logs/build-candidate-kernel-run2.log"
+    ],
+    "metadata_path_rewrite": "scripts/rewrite_build_paths.py rewrote 1542 generated text build-metadata files from stale canonical paths to isolated tree; no source files outside pe_serial.c were changed",
+    "flags_note": "reused baseline VZGENERIC flags, including -Wno-error=visibility -Wno-error=unused-label recovered from baseline .CFLAGS",
+    "kernel_path": "/Users/sein/Code/phase15-serial/darwin-mu/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric",
+    "kernel_sha256": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a",
+    "kernel_size": 11511000,
+    "pe_serial_o_sha256": "1ea2ba5fd339a0b5f7151073aec17fb976a91d81cdecc60b232c950d17e51cb2",
+    "contains_rx_buf_pa_panic_string": true,
+    "final_component_provenance": "Reverting the follow-up source experiments reproduced pe_serial.o 1ea2ba5f and source 352276cc. To keep the final candidate bit-identical to the passing gate components, kernel binary, candidate image, root image and extracted files were restored from the preserved gate copy work/gate/disk.img (c8a19401) and verified by logs/final-component-gate-match.json."
+  },
+  "candidate_image": {
+    "image_path": "/Users/sein/Code/phase15-serial/work/candidate-image/darwin-mu-vz.img",
+    "image_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "image_size": 64000000,
+    "root_path": "/Users/sein/Code/phase15-serial/work/candidate-image/root32.hfs",
+    "root_sha256": "3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387",
+    "root_size": 33554432,
+    "root_size_mib": 32,
+    "root_base": "baseline console-tree (/Users/sein/Code/darwin-micro/.worktrees/darwin-micro-work/build/root/console-tree) + /usr/libexec/serial-gate-fixture",
+    "fixture_path": "/Users/sein/Code/phase15-serial/work/gate-build/serial-gate-fixture",
+    "fixture_sha256": "5276d97ef303a2b6745fa1645cbb55cc74d0069d811e161f3740737961e6d7a8",
+    "fixture_source": "scripts/serial_gate_fixture.c",
+    "builder_source": "scratch copy of canonical probes/xnu-early loader via scripts/build_candidate_image.sh",
+    "extracted_inner_hashes": {
+      "KERNEL.MACHO": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a",
+      "ROOT.HFS": "3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387",
+      "BOOTAA64.EFI": "23b3874185ba00e9b9cbb34e0b6d3e0081d1844684d90ed2aa88988beefc0abd"
+    },
+    "extracted_hashes_match_built_components": true,
+    "burst_followup_loader_patch": "none (loader.c restored to canonical 5dd5239a; RX ring enlargement experiments reverted)"
+  },
+  "baseline_boundary_reproduction": {
+    "image_src": "/Users/sein/Code/darwin-micro/build/darwin-mu-vz.img",
+    "image_src_sha256": "a5c606165cb32427027eec71f9121f968ffb55f382d5d11649499a51b0fe62d5",
+    "vars_src": "/Users/sein/Code/darwin-micro/host/vzprobe/vars.bin",
+    "vars_src_sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+    "image_before_sha256": "a5c606165cb32427027eec71f9121f968ffb55f382d5d11649499a51b0fe62d5",
+    "vars_before_sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+    "vzprobe_sha256": "71541ce4dc54edc0dc99b7edbdbb99886e5bbc6063a3ae51e105402e107b745d",
+    "boot_to_prompt_s": 2.359314,
+    "writes": [
+      {
+        "i": 1,
+        "char": "a",
+        "t_send": 2.442617,
+        "echoed": true,
+        "received_hex": "61"
+      },
+      {
+        "i": 2,
+        "char": "b",
+        "t_send": 2.612476,
+        "echoed": true,
+        "received_hex": "086162"
+      },
+      {
+        "i": 3,
+        "char": "c",
+        "t_send": 2.754117,
+        "echoed": true,
+        "received_hex": "63"
+      },
+      {
+        "i": 4,
+        "char": "d",
+        "t_send": 2.949803,
+        "echoed": true,
+        "received_hex": "64"
+      },
+      {
+        "i": 5,
+        "char": "e",
+        "t_send": 3.107065,
+        "echoed": true,
+        "received_hex": "65"
+      },
+      {
+        "i": 6,
+        "char": "f",
+        "t_send": 3.293815,
+        "echoed": true,
+        "received_hex": "66"
+      },
+      {
+        "i": 7,
+        "char": "g",
+        "t_send": 3.479391,
+        "echoed": true,
+        "received_hex": "67"
+      },
+      {
+        "i": 8,
+        "char": "h",
+        "t_send": 3.739488,
+        "echoed": true,
+        "received_hex": "68"
+      },
+      {
+        "i": 9,
+        "char": "i",
+        "t_send": 3.996348,
+        "echoed": true,
+        "received_hex": "69"
+      },
+      {
+        "i": 10,
+        "char": "j",
+        "t_send": 4.206751,
+        "echoed": true,
+        "received_hex": "6a"
+      },
+      {
+        "i": 11,
+        "char": "k",
+        "t_send": 4.313815,
+        "echoed": true,
+        "received_hex": "6b"
+      },
+      {
+        "i": 12,
+        "char": "l",
+        "t_send": 4.426398,
+        "echoed": true,
+        "received_hex": "6c"
+      },
+      {
+        "i": 13,
+        "char": "m",
+        "t_send": 4.528401,
+        "echoed": true,
+        "received_hex": "6d"
+      },
+      {
+        "i": 14,
+        "char": "n",
+        "t_send": 4.69146,
+        "echoed": true,
+        "received_hex": "6e"
+      },
+      {
+        "i": 15,
+        "char": "o",
+        "t_send": 4.900007,
+        "echoed": true,
+        "received_hex": "6f"
+      },
+      {
+        "i": 16,
+        "char": "p",
+        "t_send": 5.109068,
+        "echoed": true,
+        "received_hex": "70"
+      },
+      {
+        "i": 17,
+        "char": "q",
+        "t_send": 5.210997,
+        "echoed": false,
+        "received_hex": ""
+      },
+      {
+        "i": 18,
+        "char": "r",
+        "t_send": 5.466343,
+        "echoed": false,
+        "received_hex": ""
+      },
+      {
+        "i": 19,
+        "char": "s",
+        "t_send": 5.617698,
+        "echoed": false,
+        "received_hex": ""
+      },
+      {
+        "i": 20,
+        "char": "t",
+        "t_send": 5.836337,
+        "echoed": false,
+        "received_hex": ""
+      }
+    ],
+    "accepted_writes": 16,
+    "accepted_chars": "abcdefghijklmnop",
+    "image_after_sha256": "a5c606165cb32427027eec71f9121f968ffb55f382d5d11649499a51b0fe62d5",
+    "vars_after_sha256": "fbc77712c8523a34fe2d0d95e8b3e4a83e283c40f8b24f86ed06fe068ad4dc4b",
+    "image_unchanged": true
+  },
+  "candidate_baseline_probes": {
+    "image_src": "/Users/sein/Code/phase15-serial/work/candidate-image/darwin-mu-vz.img",
+    "image_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "vars_src_sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+    "boot_to_prompt_s": 2.350632,
+    "fixture_ready": true,
+    "fixture_done": true,
+    "prompt_returned_after_fixture": true,
+    "fixture_receipt_raw": "\r\nGATE_FIXTURE_RESULT received=256 expected=256 stream_sha256=ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b file_bytes=256 file_sha256=ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b write_errors=0 read_errors=0 termios_ok=1\r\nGATE_FIXTURE_DONE",
+    "fixture": {
+      "received": 256,
+      "expected": 256,
+      "stream_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+      "file_bytes": 256,
+      "file_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+      "write_errors": 0,
+      "read_errors": 0,
+      "termios_ok": 1,
+      "host_expected_sha256": "ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b",
+      "stream_match": true,
+      "file_match": true
+    },
+    "probes": [
+      {
+        "cmd": "/usr/libexec/console-probe",
+        "rc": 0,
+        "timeout": false,
+        "dur": 0.025319167000000142,
+        "out": "/usr/libexec/console-probe; echo Z$?\nCONSOLE stderr PASS\nCONSOLE probe PASS: fd0/1/2=console tty=foreground accounts fenv fork-exec-shell\nZ0",
+        "raw_hex": "2f082f7573722f6c6962657865632f636f6e736f6c652d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a434f4e534f4c452073746465727220504153530d0d0a434f4e534f4c452070726f626520504153533a206664302f312f323d636f6e736f6c65207474793d666f726567726f756e64206163636f756e74732066656e7620666f726b2d657865632d7368656c6c0d0d0a5a300d",
+        "tag": "console_probe"
+      },
+      {
+        "cmd": "/usr/libexec/console-probe --signal-mask",
+        "rc": 0,
+        "timeout": false,
+        "dur": 0.1949840829999996,
+        "out": "/usr/libexec/console-probe --signal-mask; echo Z$?\nCONSOLE sigsuspend mask PASS\nZ0",
+        "raw_hex": "2f082f7573722f6c6962657865632f636f6e736f6c652d70726f6265202d2d7369676e616c2d6d61736b3b206563686f205a243f1b5b3f323030346c0d0d0d0a434f4e534f4c452073696773757370656e64206d61736b20504153530d0d0a5a300d",
+        "tag": "console_signal_mask"
+      },
+      {
+        "cmd": "/usr/libexec/pty-probe",
+        "rc": 0,
+        "timeout": false,
+        "dur": 0.024484583000000004,
+        "out": "/usr/libexec/pty-probe; echo Z$?\nPTY_DEVICE /dev/ttys000\nPTY_OUTPUT PTY_CHILD_OK\nPTY PASS\nZ0",
+        "raw_hex": "2f082f7573722f6c6962657865632f7074792d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a5054595f444556494345202f6465762f747479733030300d0d0a5054595f4f5554505554205054595f4348494c445f4f4b0d0d0d0a50545920504153530d0d0a5a300d",
+        "tag": "pty_probe"
+      },
+      {
+        "cmd": "/usr/libexec/socket-probe",
+        "rc": 0,
+        "timeout": false,
+        "dur": 0.016092249999999808,
+        "out": "/usr/libexec/socket-probe; echo Z$?\nSOCKETPAIR r=0 fds=3,4 errno=9\nSOCKET io w=12 r=12 data=SOCKET_DATA\nSOCKETPAIR PASS\nPATH socket lfd=5\nPATH bind=0 listen=0\nPATH connect=0 cfd=6 afd=7\nPATH io w=8 r=8 data=PATH_OK\nPATHNAME PASS\nZ0",
+        "raw_hex": "2f082f7573722f6c6962657865632f736f636b65742d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a534f434b45545041495220723d30206664733d332c34206572726e6f3d390d0d0a534f434b455420696f20773d313220723d313220646174613d534f434b45545f444154410d0d0a534f434b45545041495220504153530d0d0a5041544820736f636b6574206c66643d350d0d0a504154482062696e643d30206c697374656e3d300d0d0a5041544820636f6e6e6563743d30206366643d36206166643d370d0d0a5041544820696f20773d3820723d3820646174613d504154485f4f4b0d0d0a504154484e414d4520504153530d0d0a5a300d",
+        "tag": "socket_probe"
+      },
+      {
+        "cmd": "/usr/libexec/rights-probe",
+        "rc": 0,
+        "timeout": false,
+        "dur": 0.016794417000000283,
+        "out": "/usr/libexec/rights-probe; echo Z$?\nRIGHTS sendmsg w=1 fd=5 errno=9\nRIGHTS recvmsg r=1 data=X rfd=6 errno=9\nKQUEUE fd=7 errno=9\nRIGHTS PASS\nZ0",
+        "raw_hex": "2f082f7573722f6c6962657865632f7269676874732d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a5249474854532073656e646d736720773d312066643d35206572726e6f3d390d0d0a52494748545320726563766d736720723d3120646174613d58207266643d36206572726e6f3d390d0d0a4b51554555452066643d37206572726e6f3d390d0d0a52494748545320504153530d0d0a5a300d",
+        "tag": "rights_probe"
+      },
+      {
+        "cmd": "/usr/libexec/ipc-probe",
+        "rc": 0,
+        "timeout": false,
+        "dur": 0.017298666999999934,
+        "out": "/usr/libexec/ipc-probe; echo Z$?\nIPC sendmsg w=11 recvmsg r=11 data=SENDMSG_OK errno=9\nFORKPTY pid=68 master=5 name=/dev/ttys000 errno=9\nFORKPTY read=68 data=FORKPTY pid=0 master=-1 name=/dev/ttys000 errno=22\nFORKPTY_CHILD\n status=0\nIPC PASS\nZ0",
+        "raw_hex": "2f082f7573722f6c6962657865632f6970632d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a4950432073656e646d736720773d313120726563766d736720723d313120646174613d53454e444d53475f4f4b206572726e6f3d390d0d0a464f524b505459207069643d3638206d61737465723d35206e616d653d2f6465762f74747973303030206572726e6f3d390d0d0a464f524b50545920726561643d363820646174613d464f524b505459207069643d30206d61737465723d2d31206e616d653d2f6465762f74747973303030206572726e6f3d32320d0d0d0a464f524b5054595f4348494c440d0d0d0a207374617475733d300d0d0a49504320504153530d0d0a5a300d",
+        "tag": "ipc_probe"
+      },
+      {
+        "cmd": "/usr/libexec/kevent-probe",
+        "rc": 0,
+        "timeout": false,
+        "dur": 0.01664870900000004,
+        "out": "/usr/libexec/kevent-probe; echo Z$?\nKEV listen br=0 lr=0 lfd=3\nKEV add=0\nKEV connect=0 cfd=5\nKEV wait r=1 ident=3 filter=-1 flags=0x1\nKEV accept afd=6\nKEV PASS\nZ0",
+        "raw_hex": "2f082f7573722f6c6962657865632f6b6576656e742d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a4b4556206c697374656e2062723d30206c723d30206c66643d330d0d0a4b4556206164643d300d0d0a4b455620636f6e6e6563743d30206366643d350d0d0a4b4556207761697420723d31206964656e743d332066696c7465723d2d3120666c6167733d3078310d0d0a4b455620616363657074206166643d360d0d0a4b455620504153530d0d0a5a300d",
+        "tag": "kevent_probe"
+      },
+      {
+        "cmd": "/usr/libexec/select-probe",
+        "rc": 0,
+        "timeout": false,
+        "dur": 0.017122542000000074,
+        "out": "/usr/libexec/select-probe; echo Z$?\nSEL2 listen br=0 lr=0 lfd=3\nSEL2 connect=0 cfd=4\nSEL2 wait n=1 set=8 errno=2\nSEL2 accept afd=5\nSEL2 PASS\nZ0",
+        "raw_hex": "2f082f7573722f6c6962657865632f73656c6563742d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a53454c32206c697374656e2062723d30206c723d30206c66643d330d0d0a53454c3220636f6e6e6563743d30206366643d340d0d0a53454c322077616974206e3d31207365743d38206572726e6f3d320d0d0a53454c3220616363657074206166643d350d0d0a53454c3220504153530d0d0a5a300d",
+        "tag": "select_probe"
+      },
+      {
+        "cmd": "/usr/libexec/uio-probe",
+        "rc": 0,
+        "timeout": false,
+        "dur": 0.01694995900000018,
+        "out": "/usr/libexec/uio-probe; echo Z$?\nUIO writev n=5 errno=9\nUIO readv m=5 first=AA rest=BBB errno=9\nUIO PASS\nZ0",
+        "raw_hex": "2f082f7573722f6c6962657865632f75696f2d70726f62653b206563686f205a243f1b5b3f323030346c0d0d0d0a55494f20777269746576206e3d35206572726e6f3d390d0d0a55494f207265616476206d3d352066697273743d414120726573743d424242206572726e6f3d390d0d0a55494f20504153530d0d0a5a300d",
+        "tag": "uio_probe"
+      },
+      {
+        "cmd": "uname -a",
+        "rc": 0,
+        "timeout": false,
+        "dur": 0.01675283400000005,
+        "out": "uname -a; echo Z$?\nDarwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64\nZ0",
+        "raw_hex": "7508756e616d65202d613b206563686f205a243f1b5b3f323030346c0d0d0d0a44617277696e206c6f63616c686f73742032372e332e302044617277696e204b65726e656c2056657273696f6e2032372e332e303a20547565204465632031352031393a33383a30362045535420323032363b207365696e3a786e752d31323337372e3130312e31352d32342d673063376666333832332d64697274792f4255494c442f6f626a2f444556454c4f504d454e545f41524d36345f565a47454e455249432061726d36340d0d0a5a300d",
+        "tag": "uname"
+      }
+    ],
+    "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+  },
+  "burst_smoke": {
+    "image_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "tests": [
+      {
+        "bytes": 300,
+        "ready": true,
+        "done": true,
+        "prompt": true,
+        "host_sha256": "ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127",
+        "receipt": "GATE_FIXTURE_RESULT received=300 expected=300 stream_sha256=ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127 file_bytes=300 file_sha256=ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127 write_errors=0 read_errors=0 termios_ok=1\r\nGATE_FIXTURE_DONE",
+        "received": 300,
+        "expected": 300,
+        "stream_sha256": "ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127",
+        "file_bytes": 300,
+        "file_sha256": "ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127",
+        "write_errors": 0,
+        "read_errors": 0,
+        "termios_ok": 1,
+        "match": true
+      },
+      {
+        "bytes": 4096,
+        "host_sha256": "d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2",
+        "guard_reject": true,
+        "rejected": true,
+        "exception": "HostWriteTooLarge",
+        "message": "single host write of 4096 B exceeds proven limit 1024 B; pass chunked=True to split it",
+        "match": true
+      }
+    ],
+    "boot_to_prompt_s": 2.349407,
+    "post_tests": [
+      {
+        "after_bytes": 300,
+        "rc": 0,
+        "pass": true
+      }
+    ],
+    "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+  },
+  "burst_reproduction": {
+    "schema": "phase15-serial-burst-reproduction-v1",
+    "generated_utc": "2026-12-16T12:42:11.139671+00:00",
+    "image_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "result": "raw single host writes >1024 B fail; <=1024 B pass",
+    "cases": [
+      {
+        "bytes": 1024,
+        "host_sha256": "ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3",
+        "raw_single_write": true,
+        "boot_to_prompt_s": 2.353124,
+        "fixture_ready": true,
+        "done_within_timeout": true,
+        "elapsed_s": 0.010985,
+        "receipt": {
+          "received": 1024,
+          "expected": 1024,
+          "stream_sha256": "ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3",
+          "file_bytes": 1024,
+          "file_sha256": "ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3",
+          "write_errors": 0,
+          "read_errors": 0,
+          "termios_ok": 1
+        },
+        "match_full": true,
+        "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+        "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+      },
+      {
+        "bytes": 1025,
+        "host_sha256": "0836be4258ba7d557495860617936cf489389450529eb9a7871412be44dd4a22",
+        "raw_single_write": true,
+        "boot_to_prompt_s": 2.347176,
+        "fixture_ready": true,
+        "done_within_timeout": false,
+        "elapsed_s": 3.004667,
+        "receipt": null,
+        "match_full": false,
+        "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+        "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+      },
+      {
+        "bytes": 2048,
+        "host_sha256": "6e96b8a0c57da1fc5d223f2a776da3803322c7fb3b3ec7902567f76834e98cf9",
+        "raw_single_write": true,
+        "boot_to_prompt_s": 2.347395,
+        "fixture_ready": true,
+        "done_within_timeout": false,
+        "done_after_extra_1024": true,
+        "extra_bytes": 1024,
+        "expected_if_tail_dropped_sha256": "a0503562556d8b7f9b9724b79200d259457d8852ed1ba092bbe4414a02acae1a",
+        "elapsed_s": 1.524285,
+        "receipt": {
+          "received": 2048,
+          "expected": 2048,
+          "stream_sha256": "a0503562556d8b7f9b9724b79200d259457d8852ed1ba092bbe4414a02acae1a",
+          "file_bytes": 2048,
+          "file_sha256": "a0503562556d8b7f9b9724b79200d259457d8852ed1ba092bbe4414a02acae1a",
+          "write_errors": 0,
+          "read_errors": 0,
+          "termios_ok": 1
+        },
+        "match_full": false,
+        "match_first1024_plus_extra": true,
+        "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+        "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+      },
+      {
+        "bytes": 4096,
+        "host_sha256": "d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2",
+        "raw_single_write": true,
+        "boot_to_prompt_s": 2.35298,
+        "fixture_ready": true,
+        "done_within_timeout": false,
+        "elapsed_s": 3.008457,
+        "receipt": null,
+        "match_full": false,
+        "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+        "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+      },
+      {
+        "bytes": 8192,
+        "host_sha256": "b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc",
+        "raw_single_write": true,
+        "boot_to_prompt_s": 2.352477,
+        "fixture_ready": true,
+        "done_within_timeout": false,
+        "elapsed_s": 3.001848,
+        "receipt": null,
+        "match_full": false,
+        "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+        "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178"
+      }
+    ],
+    "boundary_measured": {
+      "max_passing_raw_single_write": 1024,
+      "min_failing_raw_single_write": 1025,
+      "tail_drop_proven_at_2048": true
+    }
+  },
+  "bounded_serial_contract": {
+    "documented_max_single_host_write_bytes": 1024,
+    "documented_min_chunk_delay_s": 0.05,
+    "cause": "Host-side VZ FileHandle serial attachment truncates/drops bytes beyond 1024 B in a single host write. Guest RX descriptor/FIFO enlargement experiments (16x1024 B descriptors = 16 KiB ring; 16x2048 B = 32 KiB ring; 64x64 B descriptors = 4 KiB ring) left the 1024/1025 B cliff unchanged, so the cause is host serial input chunking, not the guest fixture read size (4096 B) or RX FIFO. The unavoidable tail drop was proven at 2048 B: guest received first 1024 B of the original write + a later 1024 B extra, with exact SHA a0503562...",
+    "evidence": {
+      "raw_reproduction": "logs/burst-reproduction.result.json",
+      "raw_single_write_results": {
+        "1024": "pass, exact receipt",
+        "1025": "fail (no receipt within 3 s)",
+        "2048": "fail (only first 1024 B delivered; tail drop proven)",
+        "4096": "fail (no receipt within 3 s)",
+        "8192": "fail (no receipt within 3 s)"
+      },
+      "controller_regression": "logs/boundary-regression.result.json",
+      "controller_regression_status": "pass",
+      "single_passes": [
+        "256",
+        "300",
+        "1024",
+        "1024_repeat"
+      ],
+      "single_rejections": [
+        "1025",
+        "2048",
+        "4096",
+        "8192"
+      ],
+      "split_passes": [
+        "2048_2x1024",
+        "4096_4x1024",
+        "8192_8x1024",
+        "4096_16x256",
+        "8192_chunk300"
+      ],
+      "pacing_observed": "1000 B chunks: 0/2/5 ms gaps lost data; 10/15/20/30/50 ms gaps completed with exact SHA. Default 50 ms used for safety."
+    },
+    "enforcement": "scripts/serial_driver.py rejects any single send() >1024 B with HostWriteTooLarge before writing to the VM; send(..., chunked=True) splits into <=1024 B chunks and requires chunk_delay >= 0.05 s. Over-limit writes therefore neither corrupt the guest nor hang the fixture/VM. Fixture and kernel are unchanged from the gate, so the prior 12,000-write sustained gate remains valid and is matched by logs/final-component-gate-match.json.",
+    "regression_script": "scripts/serial_boundary_regression.py",
+    "reproduction_script": "scripts/burst_reproduction.py",
+    "gate_script_guard": "scripts/sustained_gate.py rejects planned writes >1024 B"
+  },
+  "final_component_gate_match": {
+    "schema": "phase15-serial-final-component-gate-match-v1",
+    "reason_prior_gate_still_valid": "Kernel, fixture, source, loader source, root image and candidate image hashes are identical to the components used by the passing 12,000-write / 1,204,800-byte / 1,919.9 s sustained gate. This follow-up changed only controller/evidence scripts and added bounded single-write enforcement.",
+    "components": {
+      "candidate_image": {
+        "path": "work/candidate-image/darwin-mu-vz.img",
+        "sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+        "expected": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+        "matches_prior_gate_component": true
+      },
+      "kernel": {
+        "path": "darwin-mu/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/kernel.development.vzgeneric",
+        "sha256": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a",
+        "expected": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a",
+        "matches_prior_gate_component": true
+      },
+      "extracted_KERNEL.MACHO": {
+        "path": "work/candidate-extract/EFI/BOOT/KERNEL.MACHO",
+        "sha256": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a",
+        "expected": "111d155e9915120a8cbe7972f41c9eeb868d682f7da691c5d18e03213d45943a",
+        "matches_prior_gate_component": true
+      },
+      "root32.hfs": {
+        "path": "work/candidate-image/root32.hfs",
+        "sha256": "3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387",
+        "expected": "3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387",
+        "matches_prior_gate_component": true
+      },
+      "extracted_ROOT.HFS": {
+        "path": "work/candidate-extract/EFI/BOOT/ROOT.HFS",
+        "sha256": "3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387",
+        "expected": "3d3a4ba3b368e1d3cd85a8161bc38a9cb7cf81698eefa4ba260ce0d852225387",
+        "matches_prior_gate_component": true
+      },
+      "gate_fixture": {
+        "path": "work/gate-build/serial-gate-fixture",
+        "sha256": "5276d97ef303a2b6745fa1645cbb55cc74d0069d811e161f3740737961e6d7a8",
+        "expected": "5276d97ef303a2b6745fa1645cbb55cc74d0069d811e161f3740737961e6d7a8",
+        "matches_prior_gate_component": true
+      },
+      "pe_serial.c": {
+        "path": "darwin-mu/xnu/pexpert/arm/pe_serial.c",
+        "sha256": "352276ccf77411780b63f26286fe134e6cf571017320265434dace86afcad730",
+        "expected": "352276ccf77411780b63f26286fe134e6cf571017320265434dace86afcad730",
+        "matches_prior_gate_component": true
+      },
+      "extracted_BOOTAA64.EFI": {
+        "path": "work/candidate-extract/EFI/BOOT/BOOTAA64.EFI",
+        "sha256": "23b3874185ba00e9b9cbb34e0b6d3e0081d1844684d90ed2aa88988beefc0abd",
+        "expected": "23b3874185ba00e9b9cbb34e0b6d3e0081d1844684d90ed2aa88988beefc0abd",
+        "matches_prior_gate_component": true
+      },
+      "loader.c": {
+        "path": "work/image-build/xnu-early/loader.c",
+        "sha256": "5dd5239a7eea8b1eed7b06e4d36ce3c5a416764c2409de0a621f4ed267ac8f0f",
+        "expected": "5dd5239a7eea8b1eed7b06e4d36ce3c5a416764c2409de0a621f4ed267ac8f0f",
+        "matches_prior_gate_component": true
+      },
+      "pe_serial.o": {
+        "path": "darwin-mu/xnu/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC/pexpert/DEVELOPMENT/pe_serial.o",
+        "sha256": "1ea2ba5fd339a0b5f7151073aec17fb976a91d81cdecc60b232c950d17e51cb2",
+        "expected": "1ea2ba5fd339a0b5f7151073aec17fb976a91d81cdecc60b232c950d17e51cb2",
+        "matches_prior_gate_component": true
+      }
+    },
+    "all_components_match": true,
+    "gate_result": {
+      "status": "pass",
+      "all_checks_pass": true,
+      "writes_sent": 12000,
+      "bytes_sent": 1204800,
+      "first_write_to_receipt_s": 1919.91509,
+      "receipt_stream_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+      "receipt_file_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+      "image_src_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+      "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+      "image_matches_final_candidate": true,
+      "image_after_matches_final_candidate": true
+    },
+    "independent_verification": {
+      "all_checks_pass": true,
+      "candidate_image_sha256_now": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+      "matches_final_candidate": true
+    },
+    "gate_disk_img_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "gate_disk_img_matches_final_candidate": true,
+    "pass": true
+  },
+  "sustained_gate": {
+    "run_name": "gate",
+    "status": "pass",
+    "started_utc": "2026-12-16T11:36:51.687616+00:00",
+    "host_info": {
+      "platform": "macOS arm64 Darwin 27.3",
+      "vzprobe": "/Users/sein/Code/darwin-micro/host/vzprobe/vzprobe",
+      "vzprobe_sha256": "71541ce4dc54edc0dc99b7edbdbb99886e5bbc6063a3ae51e105402e107b745d",
+      "image_src": "/Users/sein/Code/phase15-serial/work/candidate-image/darwin-mu-vz.img",
+      "image_src_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+      "image_before_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+      "vars_src": "/Users/sein/Code/darwin-micro/host/vzprobe/vars.bin",
+      "vars_src_sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4",
+      "vars_before_sha256": "999d6b5dd28fda9c4080fd5af497b7996acbde5c910e383b8ce8ce03df56a4e4"
+    },
+    "plan": {
+      "writes": 12000,
+      "pacing_interval_s": 0.16,
+      "burst_every": 500,
+      "burst_size": 300,
+      "base_size": 100,
+      "total_bytes": 1204800,
+      "burst_writes": 24,
+      "pattern_formula": "byte(i) = (i*73 + (i>>8)*29 + 17) & 0xff",
+      "pattern_distinct_values": 256,
+      "expected_file": "/Users/sein/Code/phase15-serial/work/gate/expected-stream.bin",
+      "expected_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3"
+    },
+    "spawn_monotonic_s": 70529.152683458,
+    "spawn_wall_utc": "2026-12-16T11:36:51.734145+00:00",
+    "boot_to_prompt_s": 2.355047,
+    "boot_prompt_ok": true,
+    "prompt_seen_wall_utc": "2026-12-16T11:36:54.089192+00:00",
+    "fixture_ready_ok": true,
+    "fixture_ready_t_s": 2.364985,
+    "fixture_ready_wall_utc": "2026-12-16T11:36:54.099130+00:00",
+    "first_write_monotonic_s": 70531.517685,
+    "first_write_t_since_spawn_s": 2.365001,
+    "first_write_wall_utc": "2026-12-16T11:36:54.099139+00:00",
+    "writes_sent": 12000,
+    "bytes_sent": 1204800,
+    "send_errors": 0,
+    "last_write_monotonic_s": 72451.427901,
+    "last_write_t_since_spawn_s": 1922.275218,
+    "last_write_wall_utc": "2026-12-16T12:08:54.009482+00:00",
+    "send_elapsed_s": 1919.910216,
+    "write_process_alive_after_send": true,
+    "fixture_done_ok": true,
+    "fixture_done_t_since_spawn_s": 1922.28009,
+    "fixture_done_wall_utc": "2026-12-16T12:08:54.014358+00:00",
+    "receipt": {
+      "received": 1204800,
+      "expected": 1204800,
+      "stream_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+      "file_bytes": 1204800,
+      "file_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+      "write_errors": 0,
+      "read_errors": 0,
+      "termios_ok": 1,
+      "raw_receipt": "GATE_FIXTURE_RESULT received=1204800 expected=1204800 stream_sha256=ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3 file_bytes=1204800 file_sha256=ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3 write_errors=0 read_errors=0 termios_ok=1"
+    },
+    "receipt_received_monotonic_s": 72451.432775,
+    "receipt_received_t_since_spawn_s": 1922.280092,
+    "receipt_wall_utc": "2026-12-16T12:08:54.014358+00:00",
+    "first_write_to_receipt_s": 1919.91509,
+    "prompt_returned_after_fixture": true,
+    "prompt_returned_t_since_spawn_s": 1922.280645,
+    "post_gate_command_ok": true,
+    "post_gate_output": "echo POST_GATE_OK\nPOST_GATE_OK\n#                                                                                darwin# ",
+    "post_gate_t_since_spawn_s": 1922.293906,
+    "first_write_to_post_gate_s": 1919.928905,
+    "end_monotonic_s": 72451.446611,
+    "end_t_since_spawn_s": 1922.293928,
+    "end_wall_utc": "2026-12-16T12:08:54.028193+00:00",
+    "vm_elapsed_s": 1922.293929,
+    "checks": {
+      "boot_prompt": true,
+      "fixture_ready": true,
+      "all_writes_sent": true,
+      "write_count_gt_10000": true,
+      "bytes_gt_1MiB": true,
+      "elapsed_gt_1800s": true,
+      "receipt_present": true,
+      "receipt_length_match": true,
+      "receipt_stream_sha_match": true,
+      "receipt_file_sha_match": true,
+      "no_guest_read_errors": true,
+      "no_guest_write_errors": true,
+      "termios_ok": true,
+      "fixture_done_marker": true,
+      "prompt_returned": true,
+      "post_gate_ok": true
+    },
+    "failures": [],
+    "throughput_bytes_per_s": 627.529,
+    "throughput_writes_per_s": 6.2503,
+    "image_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "vars_after_sha256": "b5dbda36f18056fbdddb6f8639b9b9f027097045451b138ef0897c8fb4589178",
+    "image_unchanged": true
+  },
+  "gate_independent_verification": {
+    "gate_status": "pass",
+    "pattern_bytes_file": 1204800,
+    "pattern_sha256_python": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+    "pattern_sha256_shasum": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+    "guest_stream_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+    "guest_file_sha256": "ba617723cc06bd85391d3ca0e43128adfd661e8487767ebf9e514bbde4933cc3",
+    "files_match_host": true,
+    "write_log_entries": 12000,
+    "write_indices_contiguous": true,
+    "write_sizes_sum": 1204800,
+    "write_size_min": 100,
+    "write_size_max": 300,
+    "sizes_100": 11976,
+    "sizes_300": 24,
+    "t_first_write_wall": "2026-12-16T11:36:54.099139+00:00",
+    "t_last_write_wall": "2026-12-16T12:08:54.009468+00:00",
+    "span_first_to_last_s": 1919.910201,
+    "max_send_lag_s": 0.150089,
+    "max_write_call_s": 0.000164,
+    "nonzero_lag_writes": 11813,
+    "raw_has_ready": true,
+    "raw_has_done": true,
+    "raw_has_result": true,
+    "raw_has_post_gate_ok": true,
+    "raw_bytes": 5892,
+    "candidate_image_sha256_now": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "gate_disk_img_after_sha256": "c8a19401a5e45fe8a51c8295487ef9e99d90003e930b2efc9b14b0b01f38a0c6",
+    "gate_image_unchanged": true,
+    "all_checks_pass": true
+  },
+  "residual_issues": [
+    "Bounded serial single-write contract: a single host write >1024 B is silently truncated/dropped by the host VZ FileHandle serial attachment on macOS 27.3 (raw reproduction: 1024 B passes; 1025, 2048, 4096 and 8192 B fail; 2048 B tail drop proven by SHA). Guest RX descriptor/queue enlargement (16x1024 B, 16x2048 B, 64x64 B) did not move the 1024 B cliff, so an in-guest fix is not possible for a single >1024 B write. The controller now rejects >1024 B single writes before transmission and performs larger transfers as <=1024 B chunks with >=0.05 s spacing; regression passes single 256/300/1024 B, rejects 1025/2048/4096/8192 B cleanly, and passes split 2048/4096/8192 B with exact digests.",
+    "Candidate image uses a 32 MiB HFS+ RAM root (baseline tree + gate fixture); root contents are ephemeral per boot and image SHA-256 stayed unchanged across boots while EFI vars mutated as expected.",
+    "Candidate kernel banner timestamp still reads Tue Dec 15 19:38:06 EST 2026; kernel binary is bit-identical to the gate kernel and contains the new rx-buf-pa path, but version.c was not regenerated during the isolated make.",
+    "Sustained gate was not rerun because kernel, fixture, source and image are bit-identical to the passing gate components (logs/final-component-gate-match.json verifies every component hash); only controller/evidence scripts changed and added the bounded write guard.",
+    "Sustained gate itself exercised 12,000 writes (11,976 x 100 B, 24 x 300 B); boundary regression extends verified single-write coverage to 1024 B and split coverage to 8 KiB.",
+    "No IRQ path exists (has_irq=false); verification covers only the polled serial_keyboard_poll path.",
+    "Known latent issue not changed (out of scope): vz_serial_setup() sets vz_rx_seen = vz_rx_used->idx, which could skip descriptors consumed between loader init and XNU setup.",
+    "Loader binary was rebuilt from unchanged canonical loader.c; its hash differs from the canonical image loader (build timestamp/identity), so the candidate image is not byte-identical to the canonical image even apart from kernel/root.",
+    "SHA-256 guest verification uses the pinned BearSSL SHA-2 core compiled into the disposable fixture; no guest sha256sum/cksum utility was added to the root tree.",
+    "Split chunks must be paced; 0/2/5 ms gaps between 1024 B chunks coalesced and lost data, while 10/20/30/50 ms completed. The controller requires >=50 ms spacing; callers bypassing serial_driver.py send() are outside the enforced contract."
+  ],
+  "proposed_integration": {
+    "commit_subject": "xnu: fix VZGENERIC virtio-console RX repost PA and FIFO overflow",
+    "patch_list_in_order": [
+      "0001-pe_serial-rx-repost-pa.patch",
+      "0002-pe_serial-rx-fifo-no-drop.patch"
+    ],
+    "files": [
+      "xnu/pexpert/arm/pe_serial.c"
+    ],
+    "notes": "Apply to pinned XNU source; no loader change required (loader already emits rx-buf-pa). 0001 fixes descriptor repost VA->PA; 0002 leaves an over-capacity used entry pending instead of dropping bytes from the 256-byte RX FIFO. Host-side single-write contract is bounded at 1024 B and enforced by the controller/evidence scripts, not by a kernel change."
+  },
+  "artifacts": {
+    "report": "REPORT.md",
+    "results": "results.json",
+    "sha256_manifest": "SHA256SUMS",
+    "patches_dir": "patches/",
+    "scripts_dir": "scripts/",
+    "logs_dir": "logs/",
+    "raw_gate_logs": [
+      "logs/gate.serial.raw",
+      "logs/gate.serial.events.jsonl",
+      "logs/gate.writes.jsonl",
+      "logs/gate.vzprobe.stderr",
+      "logs/gate.result.json"
+    ],
+    "boundary_logs": [
+      "logs/boundary-regression.result.json",
+      "logs/boundary-regression.raw",
+      "logs/boundary-regression.events.jsonl",
+      "logs/burst-reproduction.result.json",
+      "logs/final-component-gate-match.json"
+    ]
+  }
+}

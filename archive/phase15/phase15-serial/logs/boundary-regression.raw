@@ -1,0 +1,142 @@
+LOADER: entering XNU kernel
+XNU-EARLY-BOUNDARY-OK
+Darwin Kernel Version 27.3.0: Tue Dec 15 19:38:06 EST 2026; sein:xnu-12377.101.15-24-g0c7ff3823-dirty/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC
+pmap_startup() init/release time: 150 microsec
+vm_page_bootstrap: 11989 free pages, 16683 wired pages
+VM bootstrap: 73 maps, 128 entries and 16 nodes available
+Enable all vm_debug options with boot-arg vm_debug=1
+Maximum number of VM swap files: 5
+ipc_kernel_map          : 0xfffffff05083c000 - 0xfffffff05283c000 (32M)
+gIOKitPageableFixed     : 0xfffffff05283c000 - 0xfffffff0b283c000 (1536M)
+bufferhdr               : 0xfffffff0b283c000 - 0xfffffff0b285f000 (140K)
+mb                      : 0xfffffff0b285f000 - 0xfffffff0b289f000 (256K)
+ipc_kernel_copy_map     : 0xfffffff0b289f000 - 0xfffffff0b309f000 (8M)
+zone_meta               : 0xfffffff0b309f000 - 0xfffffff0b90ef000 (96M)
+kmem_ptr_range_0        : 0xfffffff0b90ef000 - 0xfffffff263760000 (6G)
+zones                   : 0xfffffff263760000 - 0xfffffff863760000 (24G)
+bsd_pageable            : 0xfffffff863760000 - 0xfffffff863fe2000 (8M)
+kmem_io                 : 0xfffffff863fe2000 - 0xfffffff8a3fe2000 (1024M)
+kmem_data_private_range : 0xfffffff8a3fe2000 - 0xfffffffa4e652000 (6G)
+kmem_data_shared_range  : 0xfffffffa4e652000 - 0xfffffffbf8cc2000 (6G)
+compressor              : 0xfffffffbf8cc2000 - 0xfffffffbffcfc000 (112M)
+vm: "vm_compressor_mode" is 2
+Unable to find vm tag  for btlog
+zone_init: map VM    0xfffffff263760000:0xfffffff349dc5000 (3686M, 3686M usable)
+zone_init: map RO    0xfffffff349dc5000:0xfffffff396a9c000 (1228M, 1228M usable)
+zone_init: map GEN0  0xfffffff396a9c000:0xfffffff47d101000 (3686M, 3686M usable)
+zone_init: map GEN1  0xfffffff47d101000:0xfffffff563766000 (3686M, 3686M usable)
+zone_init: map GEN2  0xfffffff563766000:0xfffffff649dcc000 (3686M, 3686M usable)
+zone_init: map GEN3  0xfffffff649dcc000:0xfffffff730432000 (3686M, 3686M usable)
+zone_init: map DATA  0xfffffff730432000:0xfffffff863760000 (4915M, 4915M usable)
+zone_init: metadata  0xfffffff0b30af000:0xfffffff0b90af000 (96M)
+zone_init: metabits  0xfffffff0b90af000:0xfffffff0b90df000 (192K)
+zone_init: extra     0:0 (0B)
+VM bootstrap done: 71 maps, 104 entries and 12 nodes left
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+OSLog stream configured: stream: 8192 bytes, cache: 2112 bytes
+OSLog stream verification: 0
+Long logs support configured: size: 16384
+Firehose configured: 16 chunks, 8 io pages
+Log queues configured: slot count: 9, per-slot size: 32768, total size: 294912
+[trap_telemetry] trap_telemetry_init
+mig_table_max_displ = 90 mach_kobj_count = 381
+debug_log_init: Error!! gPanicBase is still not initialized
+iBoot version: 
+iBoot Stage 2 version: 
+PE_init_iokit: before InitIOKit
+PE_init_iokit: before ConfigureIOKit
+PE_init_iokit: after ConfigureIOKit
+vm: creating swapout thread
+vm: creating swapfile creation thread
+vm: creating swapfile GC thread
+lockdown_mode: error getting state from nvram
+lockdown_mode: lockdown mode in nvram is off
+StartIOKitMatching: before startIOServiceMatching
+StartIOKitMatching: after startIOServiceMatching ok=1
+startup: after PE_lockdown_iokit
+startup: after bcm_wait_for_all_cpus
+startup: before bsd_init
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+	The Regents of the University of California. All rights reserved.
+
+MAC Framework successfully initialized
+using 244 buffer headers and 244 cluster IO buffer headers
+VZPlatformExpert: start begin
+VZPlatformExpert: super start returned 1
+IOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf
+IOServicePH::systemPowerChange to 0x30
+IOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf
+VZCPU: initCPU(boot=1)
+VZCPU: registered CPU 0 (MPIDR 0x0)
+VZCPU: before ml_cpu_init_completed (cpus=1)
+VZPlatformExpert: start end
+VZCPU: after ml_cpu_init_completed
+VZCPU: after cpusRunning
+VZCPU: after publish gIOAllCPUInitializedKey
+VZCPU: after registerService
+mbinit: done [0 MB total pool size, (0/0) split]
+New aio workqueue implementation selected
+Added memory device md0/rmd0 (01000000/09000000) at FFFFFFF009000000 for 0000000002000000
+BSD root: md0, major 1, minor 0
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)
+hfs: mounted XNURoot on device b(1, 0)
+startup: after bsd_init
+vm: initializing swap
+vm: starting swapout thread
+vm: starting swapfile creation thread
+vm: starting swapfile GC thread
+VM Swap Subsystem is ON
+load_init_program: attempting to load /usr/appleinternal/sbin/launchd.development
+load_init_program: attempting to load /sbin/launchd
+load_init_program: /sbin/launchd exec succeeded
+init: PID 1 ready
+vnode_create_internal: alias vnode (vid = 78184958) is in state of change (start) v_flags = 0x820 v_numoutput = 0
+vnode_create_internal: alias vnode (vid = 78184958), is in state of change (end) v_flags = 0x820 v_numoutput = 0
+init: HFS RAM root is writable
+rc: startup complete
+init: start pid=2 status=0
+init: startup PASS
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004heecho REJECTION_ALIVE; echo Z$?[?2004l
+REJECTION_ALIVE
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/serial-gate-fixture 256[?2004l
+GATE_FIXTURE_READY
+GATE_FIXTURE_RESULT received=256 expected=256 stream_sha256=ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b file_bytes=256 file_sha256=ce2b0746f37ed0a3fd2e009584d68ee2715b8ed14da404512a00bfc857a6432b write_errors=0 read_errors=0 termios_ok=1
+GATE_FIXTURE_DONE
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/serial-gate-fixture 300[?2004l
+GATE_FIXTURE_READY
+GATE_FIXTURE_RESULT received=300 expected=300 stream_sha256=ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127 file_bytes=300 file_sha256=ff341e1436ad5f83574e1756a770271599f90f41108856b75b8d973ed7b70127 write_errors=0 read_errors=0 termios_ok=1
+GATE_FIXTURE_DONE
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/serial-gate-fixture 1024[?2004l
+GATE_FIXTURE_READY
+GATE_FIXTURE_RESULT received=1024 expected=1024 stream_sha256=ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3 file_bytes=1024 file_sha256=ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3 write_errors=0 read_errors=0 termios_ok=1
+GATE_FIXTURE_DONE
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/serial-gate-fixture 1024[?2004l
+GATE_FIXTURE_READY
+GATE_FIXTURE_RESULT received=1024 expected=1024 stream_sha256=ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3 file_bytes=1024 file_sha256=ae5a1e8e04386e23d681ac87edefe9d7b8384aa5b2f1e8d9c80b7bc315246ea3 write_errors=0 read_errors=0 termios_ok=1
+GATE_FIXTURE_DONE
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/serial-gate-fixture 2048[?2004l
+GATE_FIXTURE_READY
+GATE_FIXTURE_RESULT received=2048 expected=2048 stream_sha256=6e96b8a0c57da1fc5d223f2a776da3803322c7fb3b3ec7902567f76834e98cf9 file_bytes=2048 file_sha256=6e96b8a0c57da1fc5d223f2a776da3803322c7fb3b3ec7902567f76834e98cf9 write_errors=0 read_errors=0 termios_ok=1
+GATE_FIXTURE_DONE
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/serial-gate-fixture 4096[?2004l
+GATE_FIXTURE_READY
+GATE_FIXTURE_RESULT received=4096 expected=4096 stream_sha256=d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2 file_bytes=4096 file_sha256=d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2 write_errors=0 read_errors=0 termios_ok=1
+GATE_FIXTURE_DONE
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/serial-gate-fixture 8192[?2004l
+GATE_FIXTURE_READY
+GATE_FIXTURE_RESULT received=8192 expected=8192 stream_sha256=b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc file_bytes=8192 file_sha256=b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc write_errors=0 read_errors=0 termios_ok=1
+GATE_FIXTURE_DONE
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/serial-gate-fixture 4096[?2004l
+GATE_FIXTURE_READY
+GATE_FIXTURE_RESULT received=4096 expected=4096 stream_sha256=d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2 file_bytes=4096 file_sha256=d01bd9c5905425750da6c462634129f19ac6fd291228e2772b54f3fc58c755d2 write_errors=0 read_errors=0 termios_ok=1
+GATE_FIXTURE_DONE
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h//usr/libexec/serial-gate-fixture 8192[?2004l
+GATE_FIXTURE_READY
+GATE_FIXTURE_RESULT received=8192 expected=8192 stream_sha256=b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc file_bytes=8192 file_sha256=b857e4b4628d9af7892b773ee807f1a6dc106d1fff6184c5d77e9e5e8d04f0cc write_errors=0 read_errors=0 termios_ok=1
+GATE_FIXTURE_DONE
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004heecho POST_REGRESSION_OK; echo Z$?[?2004l
+POST_REGRESSION_OK
+Z0
+[1m[7m#[m[1m[0m                                                                                [0m[m[m[Jdarwin# [K[?2004h
