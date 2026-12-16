@@ -83,7 +83,10 @@ experimental Apple Container runtime plugin.
 - `host/vzprobe/` — Swift Virtualization.framework host harness.
 - `patches/` — XNU VZGENERIC scaffold and tmux kqueue patch.
 - `docs/` — decisions, VZ contract, tmux rationale, Apple Container notes,
-  provenance and release notes.
+  provenance and release notes; see [docs/README.md](docs/README.md) for the
+  full index.
+- `docs/architecture.md`, `docs/verification.md` — architecture overview and
+  release verification guide.
 - `release/0.1.0/` — release evidence and receipts.
 - `tests/` — native guest, transcript, harness and plugin regression tests.
 
