@@ -14,7 +14,7 @@ OUT=${OUT:-$ROOT/build/darwin-mu-vz.img}
 [ -f "$KERNEL" ] || { echo "missing kernel: $KERNEL" >&2; exit 1; }
 [ -d "$ROOT_TREE" ] || { echo "missing root tree: $ROOT_TREE" >&2; exit 1; }
 mkdir -p "$ROOT/build" "$WORK/build/root"
-python3 "$WORK/support/root-image.py" --tree "$ROOT_TREE" \
+python3 "$ROOT/support/root-image.py" --tree "$ROOT_TREE" \
   --output "$WORK/build/root/console.hfs" --size "$ROOT_SIZE" >/dev/null
 KERNEL="$KERNEL" ROOT_IMAGE="$WORK/build/root/console.hfs" \
   sh "$ROOT/probes/xnu-early/build.sh" >/dev/null

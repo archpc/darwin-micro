@@ -72,7 +72,10 @@ Trace captured over virtio-console from `BOOTAA64.EFI` under VZGenericPlatform:
 
 ## PSCI CPU_ON probe result (2026-12-15)
 
-- CPU0 `MPIDR_EL1 = 0x80000000`; `AFFINITY_INFO(1)` = 1 (OFF) before start.
+- CPU0 `MPIDR_EL1 = 0x80000000` in the EFI probe. The kernel `VZCPU` log
+  prints the CPU affinity value (`MPIDR 0x0` for CPU0), not the full MPIDR
+  register; this label difference is terminology, not a topology mismatch.
+  `AFFINITY_INFO(1)` = 1 (OFF) before start.
 - `CPU_ON(0xC4000003, target=1, entry=0x8e5877f8, ctx=0x1234)` returns 0.
 - `AFFINITY_INFO(1)` = 2 (ON_PENDING); `AFFINITY_INFO(0x80000001)` = 0 (ON).
 - Target affinity is the full MPIDR value (`0x80000001` for CPU1).

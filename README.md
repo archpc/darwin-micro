@@ -47,15 +47,16 @@ experimental Apple Container runtime plugin.
   explicit errors. See its README for the exact boundary.
 - tmux `next-3.9` with the minimal Darwin kqueue patch
   (`patches/tmux-allow-kqueue-darwin.patch`) is built reproducibly by
-  `scripts/build-tmux.sh`; detached sessions, panes, capture-pane, kill-server
-  and PTY-backed interactive attach/detach are verified (milestone 012).
-  Direct foreground tmux on `/dev/console` remains a known nonblocking
-  compatibility defect.
+  `scripts/build-tmux.sh`; historical milestone 012 raw evidence covers a
+  PTY-backed interactive session, detach, capture-pane, and kill-server.
+  Detached-session/pane claims are not part of the verified 0.1.0 baseline
+  until separately re-evidenced. Direct foreground tmux on `/dev/console`
+  remains a known nonblocking compatibility defect.
 
 ## 0.1.0 measurements (raw evidence in `release/0.1.0/evidence/`)
 
 - 20/20 consecutive fresh-state boots reached `darwin#` with rc=0 `uname -a`:
-  median 2.346 s, p95 2.352 s, min 2.338 s, max 2.357 s (host wall clock).
+  median 2.330 s, p95 2.331 s, min 2.328 s, max 2.340 s (host wall clock).
 - Idle host `vzprobe` RSS while at the prompt: 12,400 KiB.
 - Kernel: 11,510,928 bytes; rootfs: 16,777,216 bytes; EFI image:
   64,000,000 bytes; root tree: 368 files (10,834,150 bytes content).

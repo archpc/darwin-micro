@@ -11,9 +11,10 @@ select read/write, and readv/writev all pass.
 
 Under the forced-select backend, tmux's initial client/server protocol stalls:
 the client queues identify and command messages, but its event loop does not
-dispatch the peer write callback. With kqueue enabled, detached sessions,
-external non-tty clients, and PTY-backed interactive sessions, panes,
-attach/detach and server shutdown work.
+dispatch the peer write callback. With kqueue enabled, the historical
+milestone 012 raw log verifies a PTY-backed interactive session, detach,
+capture-pane, and server shutdown. Detached-session/pane workflows are not
+proven by that log.
 
 ## Patch
 
@@ -43,18 +44,16 @@ The binary is staged into `build/root/console-tree/opt/homebrew/bin/tmux-src`
 for tests only; the baseline root image remains tmux-free. The stripped patched
 binary plus `probes/userspace/tmux-pty-test.c` produced milestone 012.
 
-## Verified behavior
+## Verified behavior (historical milestone 012 raw log)
 
 - `tmux-pty-test`: `forkpty` on `/dev/ttys000`; interactive `new-session`
   rendered status bar; pane printed `PTY_OK`; `C-b d` detached; client exited 0;
   server persisted; `capture-pane -p` returned `PTY_OK`; `kill-server`
   succeeded.
-- `tmux new-session -d` works in the guest.
-- External `tmux ls` / `capture-pane` work with stdin/stdout redirected away
-  from the serial console (`</dev/null >/tmp/out 2>&1`).
-- Pane workflow verified: `split-window` creates `%1`, `list-panes` reports
-  `%0:sh` and `%1:sh`, and `capture-pane -p -t t:0.1` returns `PANE1`;
-  `kill-server` succeeds.
+- Historical `serial-012.log` does **not** contain `new-session -d`, external
+  `tmux ls`, `split-window`, `list-panes`, `%0:sh`/`%1:sh`, or `PANE1`
+  evidence. Those detached-session/pane claims are not part of the verified
+  0.1.0 baseline and must be re-evidenced before being claimed.
 
 ## Known caveat
 

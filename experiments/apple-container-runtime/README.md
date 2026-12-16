@@ -30,7 +30,9 @@ The runtime boots `build/darwin-mu-vz.img` through the existing `vzprobe`
 Virtualization.framework harness, using fresh EFI state and a read-only image
 attachment. Guest commands use a serial-console marker protocol with real
 guest exit statuses; init/exec processes inherit Container API stdio file
-descriptors. `sandbox` state is returned with the bundle's `config.json`.
+descriptors. `sandbox` state is returned from the bundle's
+`runtime-configuration.json` (`containerConfiguration`, with legacy
+`config.json` fallback for the self-test).
 
 ## Invocation and verification
 

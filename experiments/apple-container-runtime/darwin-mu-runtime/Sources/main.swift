@@ -266,6 +266,7 @@ final class RuntimeState {
     let lock = NSLock()
     var guest: SerialGuest?
     var booted = false
+    var started = false
     var processes: [String: ProcessRecord] = [:]
     var containerConfig: Any?
     var startedAt: Date?
@@ -286,9 +287,16 @@ final class RuntimeState {
         } else {
             self.vzprobe = repoRoot.appendingPathComponent("host/vzprobe/vzprobe")
         }
-        if let c = try? Data(contentsOf: root.appendingPathComponent("config.json")),
-           let obj = try? JSONSerialization.jsonObject(with: c) {
-            containerConfig = obj
+        if let c = [
+            root.appendingPathComponent("runtime-configuration.json"),
+            root.appendingPathComponent("config.json"),
+        ].compactMap({ try? Data(contentsOf: $0) }).first,
+           let obj = try? JSONSerialization.jsonObject(with: c) as? [String: Any] {
+            if let config = obj["containerConfiguration"] as? [String: Any] {
+                containerConfig = config
+            } else if obj["initProcess"] is [String: Any] {
+                containerConfig = obj
+            }
         }
     }
 
@@ -352,6 +360,7 @@ final class RuntimeState {
             lock.unlock()
             throw PluginError.state("sandbox is not booted")
         }
+        if id == uuid { started = true }
         lock.unlock()
         DispatchQueue.global(qos: .userInitiated).async {
             var command = ""
@@ -401,7 +410,7 @@ final class RuntimeState {
 
     func snapshotJSON() -> Data {
         lock.lock()
-        let status = booted ? "running" : "stopped"
+        let status = (booted && started) ? "running" : "stopped"
         let cfg = containerConfig
         lock.unlock()
         var containerList: [[String: Any]] = []
@@ -425,6 +434,7 @@ final class RuntimeState {
         guest?.stop()
         guest = nil
         booted = false
+        started = false
         for (id, var rec) in processes where rec.exitCode == nil {
             rec.exitCode = 143
             rec.exitedAt = Date()

@@ -31,7 +31,12 @@ The release fixes the confirmed review findings:
 
 Historical numbered reports and immutable snapshots remain in
 `~/Desktop/darwin-mu/`. They are historical evidence, not retroactive
-release evidence. Known anomalies in the historical set:
+release evidence. An independent follow-up audit confirmed that historical
+milestone evidence supports only milestones 005–012 in part; milestone 014
+and the old timing claim were superseded by the fresh-state release evidence
+here. The follow-up also corrected tmux overclaims, the CPU affinity-label
+clarification, the runtime plugin's `runtime-configuration.json` input, and
+repo-relative packaging paths.
 
 | Milestone | Historical evidence | 0.1.0 status |
 |---|---|---|

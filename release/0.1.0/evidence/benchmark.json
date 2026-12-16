@@ -11,146 +11,146 @@
     {
       "run": 1,
       "ok": true,
-      "boot_seconds": 2.3495267500000003,
+      "boot_seconds": 2.331101166,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 2,
       "ok": true,
-      "boot_seconds": 2.351645333,
+      "boot_seconds": 2.329475875,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 3,
       "ok": true,
-      "boot_seconds": 2.3501371659999997,
+      "boot_seconds": 2.3283246250000005,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 4,
       "ok": true,
-      "boot_seconds": 2.351345084,
+      "boot_seconds": 2.3294563749999995,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 5,
       "ok": true,
-      "boot_seconds": 2.3509122079999987,
+      "boot_seconds": 2.330380667,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 6,
       "ok": true,
-      "boot_seconds": 2.350890250000001,
+      "boot_seconds": 2.3301190419999998,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 7,
       "ok": true,
-      "boot_seconds": 2.3485615000000006,
+      "boot_seconds": 2.3312190830000006,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 8,
       "ok": true,
-      "boot_seconds": 2.3483784580000027,
+      "boot_seconds": 2.3299931670000014,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 9,
       "ok": true,
-      "boot_seconds": 2.3408485409999997,
+      "boot_seconds": 2.3294615830000005,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 10,
       "ok": true,
-      "boot_seconds": 2.344888042000001,
+      "boot_seconds": 2.3287647500000013,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 11,
       "ok": true,
-      "boot_seconds": 2.34489825,
+      "boot_seconds": 2.3290905839999994,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 12,
       "ok": true,
-      "boot_seconds": 2.3472072500000003,
+      "boot_seconds": 2.3294185420000026,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 13,
       "ok": true,
-      "boot_seconds": 2.3452933330000008,
+      "boot_seconds": 2.3300920420000004,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 14,
       "ok": true,
-      "boot_seconds": 2.3378935000000034,
+      "boot_seconds": 2.329687458000002,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 15,
       "ok": true,
-      "boot_seconds": 2.340169875000001,
+      "boot_seconds": 2.3296060829999945,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 16,
       "ok": true,
-      "boot_seconds": 2.3453524589999972,
+      "boot_seconds": 2.330027708000003,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 17,
       "ok": true,
-      "boot_seconds": 2.3571619160000026,
+      "boot_seconds": 2.331013249999998,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 18,
       "ok": true,
-      "boot_seconds": 2.344288000000006,
+      "boot_seconds": 2.3396063750000025,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 19,
       "ok": true,
-      "boot_seconds": 2.338037875000005,
+      "boot_seconds": 2.3311444160000008,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     },
     {
       "run": 20,
       "ok": true,
-      "boot_seconds": 2.343531042000002,
+      "boot_seconds": 2.3283867080000036,
       "rc": 0,
       "output": "Darwin localhost 27.3.0 Darwin Kernel Version 27.3.0: Tue Dec 15 00:00:00 UTC 2026; sein:xnu-12377.101.15-25-gfe7b2b36b/BUILD/obj/DEVELOPMENT_ARM64_VZGENERIC arm64"
     }
   ],
-  "median_seconds": 2.3462798544999988,
-  "min_seconds": 2.3378935000000034,
-  "max_seconds": 2.3571619160000026,
-  "p95_seconds": 2.351645333
+  "median_seconds": 2.329840312500002,
+  "min_seconds": 2.3283246250000005,
+  "max_seconds": 2.3396063750000025,
+  "p95_seconds": 2.3312190830000006
 }

@@ -84,13 +84,16 @@ class PluginTests(unittest.TestCase):
     def test_plugin_route_selftest(self):
         with tempfile.TemporaryDirectory() as td:
             config = {
-                "id": "mu-test-routes",
-                "initProcess": {
-                    "executable": "/bin/uname", "arguments": ["-a"],
-                    "environment": [], "workingDirectory": "/",
+                "runtimeData": None,
+                "containerConfiguration": {
+                    "id": "mu-test-routes",
+                    "initProcess": {
+                        "executable": "/bin/uname", "arguments": ["-a"],
+                        "environment": [], "workingDirectory": "/",
+                    },
                 },
             }
-            (pathlib.Path(td) / "config.json").write_text(json.dumps(config))
+            (pathlib.Path(td) / "runtime-configuration.json").write_text(json.dumps(config))
             result = subprocess.run(
                 [str(self.plugin), "selftest-routes", "--root", td, "--uuid", "mu-test-routes"],
                 capture_output=True, text=True, timeout=60,

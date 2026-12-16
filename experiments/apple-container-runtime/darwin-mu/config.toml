@@ -1,11 +1,3 @@
-abstract = "Experimental Darwin/mu runtime plugin"
+abstract = "Darwin/mu guest serial controller (standalone test harness; not an XPC runtime plugin)"
 author = "Darwin/mu"
 version = 0.1
-
-[servicesConfig]
-loadAtBoot = false
-runAtLoad = false
-defaultArguments = []
-
-[[servicesConfig.services]]
-type = "runtime"
