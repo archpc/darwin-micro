@@ -1,0 +1,27 @@
+--- a/pexpert/arm/pe_serial.c
++++ b/pexpert/arm/pe_serial.c
+@@ -974,17 +974,18 @@
+ 	}
+ 	while (vz_rx_seen != vz_rx_used->idx) {
+ 		struct vz_used_elem e = vz_rx_used->ring[vz_rx_seen & 15];
++		uint32_t len = e.len > 64 ? 64 : e.len;
++		if (e.id < 16 && len > (uint32_t)(sizeof(vz_rx_fifo) - vz_rx_count)) {
++			break;
++		}
+ 		vz_rx_seen++;
+ 		if (e.id >= 16) {
+ 			continue;
+ 		}
+-		uint32_t len = e.len > 64 ? 64 : e.len;
+ 		for (uint32_t i = 0; i < len; i++) {
+-			if (vz_rx_count < sizeof(vz_rx_fifo)) {
+-				vz_rx_fifo[vz_rx_tail] = vz_rxbuf[e.id * 64 + i];
+-				vz_rx_tail = (uint16_t)((vz_rx_tail + 1) & 255);
+-				vz_rx_count++;
+-			}
++			vz_rx_fifo[vz_rx_tail] = vz_rxbuf[e.id * 64 + i];
++			vz_rx_tail = (uint16_t)((vz_rx_tail + 1) & 255);
++			vz_rx_count++;
+ 		}
+ 		volatile struct vz_desc *rdesc = (volatile struct vz_desc *)((uintptr_t)vz_rx_avail - 256);
+ 		rdesc[e.id].addr = vz_rxbuf_pa + (uint64_t)e.id * 64;

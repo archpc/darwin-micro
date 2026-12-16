@@ -1,0 +1,30 @@
+--- a/pexpert/arm/pe_serial.c
++++ b/pexpert/arm/pe_serial.c
+@@ -917,6 +917,7 @@
+ static volatile struct vz_used *vz_rx_used;
+ static volatile uint16_t *vz_rx_notify;
+ static uint8_t *vz_rxbuf;
++static uint64_t vz_rxbuf_pa;
+ static uint16_t vz_rx_post;
+ static uint16_t vz_rx_seen;
+ static uint8_t vz_rx_fifo[256];
+@@ -986,7 +987,7 @@
+ 			}
+ 		}
+ 		volatile struct vz_desc *rdesc = (volatile struct vz_desc *)((uintptr_t)vz_rx_avail - 256);
+-		rdesc[e.id].addr = (uint64_t)(uintptr_t)(vz_rxbuf + e.id * 64);
++		rdesc[e.id].addr = vz_rxbuf_pa + (uint64_t)e.id * 64;
+ 		rdesc[e.id].len = 64;
+ 		rdesc[e.id].flags = 2;
+ 		rdesc[e.id].next = 0;
+@@ -1078,6 +1079,10 @@
+ 		panic("vz serial: missing rx-buf-va");
+ 	}
+ 	vz_rxbuf = (uint8_t *)(uintptr_t)*(const uint64_t *)prop;
++	if (SecureDTGetProperty(devicetree_node, "rx-buf-pa", &prop, &size) != kSuccess || size != 8) {
++		panic("vz serial: missing rx-buf-pa");
++	}
++	vz_rxbuf_pa = *(const uint64_t *)prop;
+ 	if (SecureDTGetProperty(devicetree_node, "rx-notify-pa", &prop, &size) != kSuccess || size != 8) {
+ 		panic("vz serial: missing rx-notify-pa");
+ 	}
