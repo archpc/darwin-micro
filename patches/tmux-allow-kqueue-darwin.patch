@@ -2,7 +2,7 @@ diff --git a/osdep-darwin.c b/osdep-darwin.c
 index 57aa7e8..ff2ca1a 100644
 --- a/osdep-darwin.c
 +++ b/osdep-darwin.c
-@@ -104,8 +104,6 @@ osdep_event_init(void)
+@@ -99,8 +99,6 @@ osdep_event_init(void)
  	 * On OS X, kqueue and poll are both completely broken and don't
  	 * work on anything except socket file descriptors (yes, really).
  	 */
